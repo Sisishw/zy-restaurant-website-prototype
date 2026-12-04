@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Z&amp;Y Restaurant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .topic-section[hidden] { display: none; }
+  .topic-section { animation: fade .25s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+</style>
+</head>
+<body data-page="contact">
+<div class="shell">
+<main>
+  <form class="form-wrap" data-toast="Message sent — we’ll be in touch soon.">
+    <div class="form-head"><span class="eyebrow center-rule">Get in touch</span><h1 class="head-3 center">Contact Us</h1></div>
+
+    <div class="form form-group">
+      <label for="topic">What can we assist with?<span class="req">*</span></label>
+      <select class="field" id="topic" required>
+        <option value="" disabled selected hidden>Select one</option>
+        <option value="menu">Menu &amp; Dietary Questions</option>
+        <option value="private">Private Dining &amp; Events</option>
+        <option value="catering">Catering</option>
+        <option value="media">Media &amp; Press Inquiries, Influencer &amp; Brand</option>
+        <option value="partner">Partnerships &amp; Collaborations</option>
+        <option value="others">Others</option>
+      </select>
+      <div class="row-2">
+        <div><label for="ln">Last Name<span class="req">*</span></label><input class="field" id="ln" required></div>
+        <div><label for="fn">First Name<span class="req">*</span></label><input class="field" id="fn" required></div>
+      </div>
+      <label for="em">Email<span class="req">*</span></label><input class="field" id="em" type="email" required>
+      <label for="ph">Phone Number<span class="req">*</span></label><input class="field" id="ph" type="tel" required>
+    </div>
+
+    <!-- Others -->
+    <div class="form form-group topic-section" data-topic="others" hidden>
+      <span class="subhead">Others</span>
+      <label for="o1">Please provide additional details<span class="req">*</span></label>
+      <textarea class="field tall" id="o1"></textarea>
+    </div>
+
+    <!-- Menu & Dietary -->
+    <div class="form form-group topic-section" data-topic="menu" hidden>
+      <span class="subhead">Menu &amp; Dietary Questions</span>
+      <label for="m1">Date of the reservation</label>
+      <div class="date-field"><img src="assets/icons/calendar.svg" alt=""><input class="field" id="m1" type="date"></div>
+      <label for="m2">Name of the reservation</label>
+      <select class="field" id="m2"><option value="" disabled selected hidden>Select one</option><option value="same">Same name as above</option><option value="diff">Different name</option></select>
+      <div id="resNameWrap" hidden style="display:flex;flex-direction:column;gap:4px">
+        <label for="m3">Reservation Name</label><input class="field" id="m3">
+      </div>
+      <label for="m4">Dietary Restrictions Questions/Comments</label>
+      <textarea class="field tall" id="m4"></textarea>
+    </div>
+
+    <!-- Private Dining -->
+    <div class="form form-group topic-section" data-topic="private" hidden>
+      <span class="subhead">Private Dining &amp; Events</span>
+      <label for="p1">Date<span class="req">*</span></label>
+      <div class="date-field"><img src="assets/icons/calendar.svg" alt=""><input class="field" id="p1" type="date"></div>
+      <label for="p2">Time<span class="req">*</span></label>
+      <select class="field" id="p2"><option value="" disabled selected hidden>Select</option><option>11:30am</option><option>12:30pm</option><option>1:30pm</option><option>5:00pm</option><option>6:00pm</option><option>7:00pm</option><option>8:00pm</option></select>
+      <label for="p3">Number of guest <span class="req">*</span></label><input class="field" id="p3" type="number" min="1">
+      <label for="p4">Event Budget<span class="req">*</span></label>
+      <select class="field" id="p4"><option value="" disabled selected hidden>Select one</option><option>3k - 5k</option><option>5k - 7k</option><option>7k - 10k</option><option>10k+</option></select>
+      <label for="p5">Would you like to include beverages?<span class="req">*</span></label>
+      <span class="hint">Corkage Fee: $25 for the first bottle and $35 for the second bottle</span>
+      <select class="field" id="p5"><option value="" disabled selected hidden>Select one</option><option>Yes</option><option>No</option></select>
+      <label for="p6">Additional Details/Comments</label>
+      <textarea class="field tall" id="p6"></textarea>
+    </div>
+
+    <!-- Catering -->
+    <div class="form form-group topic-section" data-topic="catering" hidden>
+      <span class="subhead">Catering</span>
+      <label for="c1">Date<span class="req">*</span></label>
+      <div class="date-field"><img src="assets/icons/calendar.svg" alt=""><input class="field" id="c1" type="date"></div>
+      <label for="c2">Time<span class="req">*</span></label>
+      <select class="field" id="c2"><option value="" disabled selected hidden>Select</option><option>11:30am</option><option>12:30pm</option><option>1:30pm</option><option>5:00pm</option><option>6:00pm</option><option>7:00pm</option></select>
+      <label for="c3">Budget<span class="req">*</span></label>
+      <select class="field" id="c3"><option value="" disabled selected hidden>Select one</option><option>3k - 5k</option><option>5k - 7k</option><option>7k - 10k</option><option>10k+</option></select>
+      <label for="c4">Need help serving?<span class="req">*</span></label>
+      <select class="field" id="c4"><option value="" disabled selected hidden>Select one</option><option>Yes</option><option>No</option></select>
+    </div>
+
+    <!-- Media -->
+    <div class="form form-group topic-section" data-topic="media" hidden>
+      <span class="subhead">Media &amp; Press Inquiries, Influencer &amp; Brand</span>
+      <label for="md1">Which publication or media outlet are you representing?<span class="req">*</span></label><input class="field" id="md1">
+      <label for="md2">Which best describes your professional role?<span class="req">*</span></label>
+      <select class="field" id="md2" data-other="md3wrap"><option value="" disabled selected hidden>Select one</option>
+        <option>Journalist / Reporter</option><option>Editor / Publisher</option><option>Media / Press Representative</option><option>Influencer / Content Creator</option><option>Brand Representative</option><option>Public Relations / Communications Professional</option><option>Marketing Professional</option><option>Talent / Creator Manager</option><option>Agency Representative</option><option>Business Development / Partnerships</option><option>Others</option></select>
+      <div id="md3wrap" hidden style="display:flex;flex-direction:column;gap:4px"><label for="md3">Please specify your professional role</label><input class="field" id="md3"></div>
+      <label for="md4">What is the preferred date?<span class="req">*</span></label>
+      <div class="date-field"><img src="assets/icons/calendar.svg" alt=""><input class="field" id="md4" type="date"></div>
+      <label for="md5">What is the preferred time?<span class="req">*</span></label>
+      <select class="field" id="md5"><option value="" disabled selected hidden>Select</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select>
+      <label for="md6">How many people will be attending?<span class="req">*</span></label><input class="field" id="md6" type="number" min="1">
+    </div>
+
+    <!-- Partnerships -->
+    <div class="form form-group topic-section" data-topic="partner" hidden>
+      <span class="subhead">Partnerships &amp; Collaborations</span>
+      <label for="pt1">What is the business role?<span class="req">*</span></label>
+      <select class="field" id="pt1" data-other="pt2wrap"><option value="" disabled selected hidden>Select one</option>
+        <option>Business Owner / Founder</option><option>Corporate Representative</option><option>Business Development Manager</option><option>Marketing Manager</option><option>Event Organizer</option><option>Supplier / Vendor</option><option>Agency Representative</option><option>Others</option></select>
+      <div id="pt2wrap" hidden style="display:flex;flex-direction:column;gap:4px"><label for="pt2">Please specify your business role</label><input class="field" id="pt2"></div>
+      <label for="pt3">What is the name of the company or organization?<span class="req">*</span></label><input class="field" id="pt3">
+      <label for="pt4">What type of partnership is being proposed?<span class="req">*</span></label>
+      <select class="field" id="pt4"><option value="" disabled selected hidden>Select one</option>
+        <option>Strategic Business Partnership</option><option>Corporate Dining</option><option>Private Events</option><option>Product / Supplier Partnership</option><option>Co-branded Promotion</option><option>Community Partnership</option><option>Franchise / Business Expansion</option><option>Others</option></select>
+      <label for="pt5">What is the preferred date?<span class="req">*</span></label>
+      <div class="date-field"><img src="assets/icons/calendar.svg" alt=""><input class="field" id="pt5" type="date"></div>
+      <label for="pt6">What is the proposed time<span class="req">*</span></label>
+      <select class="field" id="pt6"><option value="" disabled selected hidden>Select</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select>
+      <label for="pt7">Please describe the proposed collaboration<span class="req">*</span></label>
+      <textarea class="field tall" id="pt7"></textarea>
+    </div>
+
+    <div class="btn-row"><button class="btn" type="submit">Submit</button></div>
+  </form>
+</main>
+</div>
+<script src="assets/site.js"></script>
+<script>
+  // Show only the follow-up questions for the chosen topic.
+  const topic = document.getElementById('topic');
+  const sections = document.querySelectorAll('.topic-section');
+  const show = (el, on) => { el.hidden = !on; if (el.id) el.style.display = on ? 'flex' : 'none'; };
+  topic.addEventListener('change', () => sections.forEach(s => s.hidden = s.dataset.topic !== topic.value));
+  document.getElementById('m2').addEventListener('change', e => show(document.getElementById('resNameWrap'), e.target.value === 'diff'));
+  document.querySelectorAll('select[data-other]').forEach(sel => sel.addEventListener('change', () => show(document.getElementById(sel.dataset.other), sel.value === 'Others')));
+  document.querySelectorAll('#resNameWrap, #md3wrap, #pt2wrap').forEach(el => show(el, false));
+  document.querySelector('form').addEventListener('reset', () => setTimeout(() => sections.forEach(s => s.hidden = true)));
+</script>
+</body>
+</html>

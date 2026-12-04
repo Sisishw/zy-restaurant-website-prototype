@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Z&amp;Y Restaurant — A Taste of Szechuan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .hero { display: flex; flex-direction: column; align-items: center; gap: 40px; padding: 40px 0 80px; }
+  .hero-text { width: 800px; max-width: calc(100% - 48px); display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+  .hero-text .mark { width: 40px; height: 37px; object-fit: cover; }
+  .hero-img { width: 100%; padding: 0 60px; }
+  .hero-img { overflow: hidden; }
+  .hero-img .frame { overflow: hidden; height: 680px; background: var(--border); clip-path: inset(6% 4% 6% 4%); transition: clip-path 1.6s var(--ease-out); }
+  body.is-loaded .hero-img .frame { clip-path: inset(0 0 0 0); }
+  .hero-img img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); transition: transform 2.4s var(--ease-out); }
+  body.is-loaded .hero-img img { transform: scale(1); }
+
+  .about-band { background: var(--zny-prim); color: #fff; padding: 120px 24px; display: flex; justify-content: center; }
+  .about-band .inner { width: 800px; display: flex; flex-direction: column; align-items: center; gap: 32px; text-align: center; }
+  .about-band .rule { width: 60px; height: 1px; background: #fff; transform: scaleX(0); transition: transform 1.2s var(--ease-out) .3s; }
+  .about-band .rule.in { transform: scaleX(1); }
+  .about-band a { text-decoration: underline; text-underline-offset: 4px; }
+
+  .three-row { display: flex; gap: 24px; padding: 120px 60px 60px; }
+  .three-row a { flex: 1; height: 300px; overflow: hidden; background: var(--border); }
+  .three-row img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+  .three-row a:hover img { transform: scale(1.04); }
+
+  .reserve { background: var(--paper); display: flex; flex-direction: column; align-items: center; gap: 32px; padding: 96px 24px 96px; border-bottom: 1px solid var(--border); }
+  .reserve .text { width: 640px; max-width: 100%; text-align: center; display: flex; flex-direction: column; gap: 16px; }
+  .reserve .text .head-3 { color: var(--text-1); }
+  .reserve .text .body-3 { color: var(--text-2); }
+
+  .band { height: 400px; overflow: hidden; }
+  .band img { width: 100%; height: calc(100% + 120px); margin-top: -60px; object-fit: cover; transform: translateY(var(--py, 0)); will-change: transform; }
+  .band.flip img { transform: translateY(var(--py, 0)) scaleX(-1); object-position: 50% 61%; }
+
+  .cuisine { display: flex; gap: 80px; align-items: center; padding: 120px 60px; }
+  .menu-tile { position: relative; width: 620px; aspect-ratio: 1; flex-shrink: 0; overflow: hidden; background: var(--border); display: block; }
+  .menu-tile .layer { position: absolute; inset: 0; opacity: .4; transition: opacity .6s var(--ease); }
+  .menu-tile .layer img { transition: transform 1.4s var(--ease-out); }
+  .menu-tile:hover .layer img { transform: scale(1.06); }
+  .menu-tile .layer img { width: 100%; height: 100%; object-fit: cover; }
+  .menu-tile .layer::after { content: ""; position: absolute; inset: 0; background: rgba(190, 17, 39, .65); }
+  .menu-tile:hover .layer { opacity: .6; }
+  .menu-tile .cta { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px; color: #fff; font-size: 32px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; }
+  .menu-tile .cta img { width: 30px; height: 30px; transition: transform .4s var(--ease-out); }
+  .menu-tile:hover .cta img { transform: translateX(6px); }
+  .cuisine-pane { flex: 1; max-width: 620px; display: flex; flex-direction: column; justify-content: flex-end; gap: 40px; align-self: stretch; }
+  .cuisine-pane .head-3 { color: var(--text-1); }
+  .cuisine-pane .body-3 { color: var(--text-2); }
+  .subs { display: flex; gap: 20px; }
+  .subs a { flex: 1; aspect-ratio: 1; overflow: hidden; background: var(--border); }
+  .subs img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+  .subs a:hover img { transform: scale(1.04); }
+
+  @media (max-width: 1100px) {
+    .hero-img { padding: 0 24px; } .hero-img img { height: 50vw; }
+    .three-row { flex-direction: column; padding: 60px 24px; }
+    .cuisine { flex-direction: column; padding: 60px 24px; gap: 40px; }
+    .menu-tile { width: 100%; }
+    .cuisine-pane { max-width: none; }
+  }
+</style>
+</head>
+<body data-page="home">
+<div class="shell">
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <img class="mark" src="assets/home/michelin-icon.png" alt="Michelin Bib Gourmand">
+      <span class="eyebrow center-rule">Est. 2008 · San Francisco Chinatown</span>
+      <h1 class="head-1">A Taste of Szechuan</h1>
+      <p class="head-caption">Founded in 2008, Z&amp;Y Restaurant, the award-winning Chinese culinary destination in San Francisco’s historic Chinatown, offers authentic Szechuan dishes created by Owner and Executive Chef Lijun Han.</p>
+    </div>
+    <div class="hero-img"><div class="frame"><img src="assets/home/hero.png" alt="Szechuan dishes on the table"></div></div>
+  </section>
+
+  <section class="about-band">
+    <div class="inner">
+      <span class="eyebrow light center-rule">Michelin Bib Gourmand since 2012</span>
+      <h2 class="head-3">A Lifelong Dedication to the Art and Tradition of Szechuan Cuisine</h2>
+      <div class="rule"></div>
+      <p class="body-3">Chef Han has served two Chinese presidents and was the former executive chef at the Chinese Consulate-General in San Francisco. With his experience, Chef Han utilizes skillful culinary techniques to showcase compelling Szechuan dishes, which has earned the restaurant a Bib Gourmand Michelin ranking in 2012 and has retained the status since.</p>
+    </div>
+  </section>
+
+  <section class="three-row">
+    <a href="gallery.html"><img src="assets/home/row1.png" alt="Dining room interior"></a>
+    <a href="gallery.html"><img src="assets/home/row2.png" alt="Dining room"></a>
+    <a href="gallery.html"><img src="assets/home/row3.png" alt="Bar seating"></a>
+  </section>
+
+  <section class="reserve">
+    <div class="text">
+      <span class="eyebrow center-rule" style="align-self:center">Dine with us</span>
+      <h2 class="head-3">Reserve a Table</h2>
+      <div class="body-3"><p>Please reserve your table at least one day in advance. We only accept advanced reservations for groups of 4 people or more.</p><p>For smaller groups please call +1 415 981 8988.</p></div>
+    </div>
+    <a class="btn sm" href="reservations.html">Make a reservation</a>
+  </section>
+
+  <div class="band flip" data-parallax><img src="assets/home/band1.png" alt="Mapo tofu"></div>
+
+  <section class="cuisine">
+    <a class="menu-tile" href="menu.html">
+      <div class="layer"><img src="assets/home/menu-tile.png" alt=""></div>
+      <div class="cta">Our menu <img src="assets/home/chevron-right.svg" alt=""></div>
+    </a>
+    <div class="cuisine-pane">
+      <div>
+        <span class="eyebrow">Our cuisine</span>
+        <h2 class="head-3">Explore More</h2>
+        <p class="body-3" style="margin-top:24px">Discover the flavors of Z&amp;Y, from beloved Szechuan classics to signature dishes, available to enjoy at the restaurant or from the comfort of home.</p>
+      </div>
+      <div class="subs">
+        <a href="order.html" aria-label="Order online"><img src="assets/home/sub1.png" alt="Chef at work"></a>
+        <a href="gallery.html" aria-label="Gallery"><img src="assets/home/sub2.png" alt="Signature dish"></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="band" data-parallax><img src="assets/home/band2.png" alt="Chicken with explosive chili pepper"></div>
+</main>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

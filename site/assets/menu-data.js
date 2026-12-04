@@ -1,0 +1,135 @@
+// Menu data for menu.html — from zandyrestaurant.com/menu (Dec 2026).
+// Each dish: [English, Chinese, price, description, tags[]].
+// PHOTOS: drop a JPG into assets/menu/<section-id>/<NN>-<dish-slug>.jpg (NN = order in section)
+// (see assets/menu/photo-list.csv for every expected filename). Missing photos show a placeholder.
+const MENU = [
+  { id: "chefs-specialty", en: "Chef’s Specialty", zh: "廚師推薦菜", items: [
+    ["Stir-fried Crab w/ House Spicy Sauce", "珍寶蟹", "Seasonal", "Fresh Dungeness crab — House Spicy Garlic & Chili, Bi Feng Tang, or Black Pepper.", ["Seasonal"]],
+    ["Fish Filet w/ Flaming Chili Oil", "招牌沸騰魚", "$38.95", "Poached fish fillet in flaming chili oil.", ["Signature", "Live fish $58.95"]],
+    ["Tea Smoked Duck (Half)", "招牌樟茶鴨", "$35.95", "Half duck smoked over tea leaves. Add green onions, sauce and wrappers +$10.", ["Signature"]],
+    ["House Special Fresh Fish Filet", "功夫水煮黑魚片", "$29.95", "Snakehead fillet boiled in a master spicy broth.", ["Live fish $58.95"]],
+    ["Baked Clams in Garlic & White Wine", "蒜蓉白酒焗蛤蜊", "$32.95", "Clams baked with garlic and white wine.", []],
+    ["Braised Oxtail with Red Wine", "紅酒石鍋燒牛尾", "$32.95", "Oxtail braised in red wine, served in a stone pot.", []],
+    ["Mao Xue Wang", "古鎮毛血旺", "$35.95", "Spicy stew of mixed meats, eel, duck blood and bean sprouts.", []],
+    ["Black Pepper Angus Steak Cube", "黑椒安格斯牛扒粒", "$35.95", "Angus beef cubes with black pepper and garlic.", []],
+  ]},
+  { id: "cold-appetizers", en: "Cold Appetizers", zh: "涼盤", items: [
+    ["Szechuan Style Chicken", "川渝口水雞", "$16", "Cold poached chicken in numbing chili oil with peanuts."],
+    ["Couple’s Delight", "老成都夫妻肺片", "$15.95", "Sliced beef shank, tripe and tendon in chili oil."],
+    ["Sesame Bamboo Shoots", "香油春筍絲", "$14", "Bamboo shoot strips in sesame oil."],
+    ["Tiger Skin Jalapeño w/ Preserved Egg", "燒椒皮蛋豆腐", "$14", "Roasted jalapeños and century egg over chilled silken tofu."],
+    ["Sliced Pork w/ Spicy Garlic Sauce", "蒜泥白肉", "$16", "Sliced pork belly with a sweet-spicy garlic sauce."],
+    ["Cherry-Style Yam Bites", "樱桃山药", "$18", "Mountain yam with a fruity sweet-tangy glaze."],
+    ["Poached Chicken in Green Peppercorn", "藤椒鸡", "$16", "Chilled chicken with green Szechuan peppercorn."],
+    ["Pork Kidney with Spicy Chili Oil", "紅油腰花", "$18", "Scored pork kidney in a chili dressing."],
+    ["Sweet & Tangy Avocado", "青椒牛油果", "$12", "Avocado with a sweet-tangy bell pepper vinaigrette."],
+    ["Spicy Beef Jerky", "麻辣牛肉", "$15", "House-cured beef with chili and roasted peppercorns."],
+    ["Spicy Numbing Beef Tendon", "麻辣牛筋", "$15", "Thin-sliced beef tendon in mala chili oil."],
+    ["Spicy Bamboo Shoots", "麻辣春筍絲", "$14", "Bamboo shoots in red chili oil."],
+    ["Chinese Cucumber Salad", "手拍黄瓜", "$15", "Smashed cucumber with garlic and rice vinegar."],
+    ["Bean Jello in Red Chili Sauce", "川北涼粉", "$14", "Mung bean jelly ribbons in garlic chili sauce."],
+  ]},
+  { id: "hot-appetizers", en: "Hot Appetizers & Soups", zh: "小吃", items: [
+    ["Steamed Pork Dumplings", "灌湯小籠包", "$14.95", "Shanghai soup dumplings, five pieces."],
+    ["Spicy Dumplings", "紅油水餃", "$14.95", "Pork dumplings in red chili oil."],
+    ["Pancake w/ Beef", "牛肉捲餅", "$16.95", "Scallion pancake rolled with braised beef and hoisin."],
+    ["Pork & Cabbage Dumplings", "白菜水餃", "$15.95", "Boiled dumplings, eight pieces."],
+    ["Crab Meat with Fish Maw Soup", "蟹肉鱼肚羹", "$25", "Seafood soup with crab and fish maw.", ["Large $45"]],
+    ["Hot and Sour Tofu Soup", "酸辣豆腐湯", "$18", "Classic hot and sour soup.", ["Large $21.95"]],
+    ["Wonton Soup", "雲吞湯", "$18", "Pork wontons in chicken broth.", ["Large $21.95"]],
+    ["Vegetable Egg Rolls", "春卷", "$12.95", "Vegetable spring rolls, three pieces."],
+    ["Green Onion Pancakes", "葱花饼", "$15", "Layered scallion flatbread."],
+    ["West Lake Beef Soup", "西湖牛肉湯", "$18", "Minced beef and egg white soup.", ["Large $21.95"]],
+  ]},
+  { id: "seafood", en: "Seafood", zh: "海鮮", items: [
+    ["Ramen with Fish in Douban Chili Broth", "豆瓣活鱼拉面", "$58.95", "Live fish and noodles in fava bean chili broth."],
+    ["Kung Pao Prawns", "秘制宮保蝦", "$28.95", "Prawns with chilies and peanuts."],
+    ["Spicy Clams", "辣炒花甲", "$29.95", "Clams wok-fried with chilies, ginger and garlic."],
+    ["Fish Fillet in Hot Chili Oil", "功夫水煮黑魚片", "$29.95", "Snakehead fillet in a chili oil broth.", ["Live fish $58.95"]],
+    ["Fish Fillet in Pickled Mustard Broth", "老壇酸菜黑魚片", "$38.95", "Fish fillet with pickled mustard greens and tofu.", ["Live fish $58.95"]],
+    ["Salt & Pepper Prawns", "椒鹽酥皮鳳尾蝦", "$28.95", "Crisp whole prawns with salt, pepper and jalapeño."],
+    ["Creamy Prawns with Honey Walnuts", "核桃大明蝦", "$28.95", "Crisp prawns in a creamy sauce with candied walnuts."],
+    ["Fried Shrimp with Black Truffle", "黑松露炒蝦球", "$28.95", "Shrimp with black truffle paste and vegetables."],
+  ]},
+  { id: "hot-pot", en: "Hot Pot & Clay Pot", zh: "香鍋", items: [
+    ["Grill Fish w/ House Spicy Sauce", "御食園萬州烤魚", "$58.95", "Whole grilled fish in house spicy sauce."],
+    ["Spicy Duck Blood Stew", "紅湯冒菜鴨血", "$32.95", "Duck blood, tripe, intestines and kelp in red broth."],
+    ["Bake Frog w/ Peppercorns", "山椒焗田雞", "$32.95", "Baked frog legs with pickled mountain peppers."],
+    ["Frog w/ Flaming Chili Oil", "極品饞嘴蛙", "$32.95", "Poached frog in flaming chili oil."],
+    ["Chicken w/ Peppercorns in Clear Broth", "椒麻黄毛雞", "$29.95", "Bone-in chicken in green peppercorn broth."],
+    ["Boiled Fish w/ Green Peppercorn", "青花椒水煮魚", "$29.95", "Fish in green peppercorn oil broth.", ["Live fish $58.95"]],
+    ["Spicy Seafood Pot", "麻辣海鮮香鍋", "$38.95", "Dry pot of clams, prawns, octopus and vegetables."],
+    ["Spicy Shrimp in Clay Pot", "麻辣香鍋蝦", "$32.95", "Shell-on prawns with garlic and dried chilies."],
+    ["Wok-Fried Squid Street-Style", "大排檔炒魷魚", "$26.95", "Squid with garlic, scallions and street-style spices."],
+    ["Spicy Cauliflower Mini Flaming Pot", "干鍋有機花菜", "$24.95", "Cauliflower with pork belly and dried chilies."],
+    ["Spicy Beef Mini Flaming Pot", "干鍋肥牛", "$28.95", "Beef brisket with mushrooms and leeks."],
+    ["Beef Stew with Turnip", "石鍋蘿蔔牛腩煲", "$26.95", "Beef flank and turnip in a stone pot."],
+    ["Frog in Mini Flaming Pot", "干锅田鸡", "$32.95", "Frog legs with onions, leeks and dried peppers."],
+  ]},
+  { id: "poultry", en: "Poultry", zh: "雞鴨", items: [
+    ["Peking Roast Duck", "樟茶北京鸭", "$68.95", "Whole roast duck with wrappers, scallions, cucumber and sweet bean paste."],
+    ["Orange-Flavored Chicken", "陳皮雞", "$23.95", "Crisp chicken in dried orange peel sauce."],
+    ["Kung Pao Chicken", "宮保雞丁", "$25", "Diced chicken with chilies, peanuts and bell peppers."],
+    ["Special Soy Sauce Chicken (Half)", "豉油黄毛雞", "$28.95", "Half chicken poached in sweet soy broth."],
+    ["Chicken w/ Explosive Chili Pepper", "飄香辣子雞", "$26.95", "Crisp chicken with dried red chilies and peppercorns."],
+    ["Chicken Minced Meat Lettuce Wrap", "生菜包炒鸡松", "$28", "Minced chicken, water chestnut and mushroom in lettuce cups."],
+    ["Princess Chicken Wings", "干烹雞翅", "$23.95", "Dry-fried wings with garlic, ginger and scallions."],
+  ]},
+  { id: "beef-lamb", en: "Beef & Lamb", zh: "牛羊", items: [
+    ["Slow-Cooked Black Pepper Beef Ribs", "黑椒牛肋骨", "$45", "Short ribs in black pepper sauce."],
+    ["Beef w/ Flaming Chili Oil", "水煮牛肉", "$21.95", "Poached beef in chili oil."],
+    ["Green Onion Beef or Lamb", "蔥爆羊/牛肉", "$24.95", "Beef or lamb with scallions and ginger."],
+    ["Cumin Beef or Lamb", "孜然羊/牛肉", "$24.95", "Beef or lamb with cumin and dried chili."],
+    ["Mongolian Beef", "蒙古牛肉", "$24.95", "Beef with onions and scallions in a dark soy glaze."],
+    ["Sze Chuan Chili Lamb", "小炒黑山羊", "$24.95", "Lamb with fresh green chilies, cilantro and garlic."],
+  ]},
+  { id: "pork", en: "Pork", zh: "豬肉", items: [
+    ["Dong Po Pork Shoulder", "秘制東坡肘子", "$28.95", "Braised pork shoulder in a sweet-spicy red sauce."],
+    ["Shredded Pork w/ Garlic Sauce", "魚香肉絲", "$21.95", "Shredded pork in fish-fragrant garlic sauce."],
+    ["Mu-Shu Pork", "木須肉", "$21.95", "Pork with egg, wood ear, cabbage and hoisin."],
+    ["Ma Po Tofu", "麻婆豆腐", "$21.95", "Tofu and minced pork in chili-bean sauce.", ["With sea cucumber $28"]],
+    ["Stir Fried Pork Kidney", "火爆腰花", "$25.95", "Pork kidney with pickled peppers."],
+    ["Twice-Cooked Pork", "大刀回鍋肉", "$21.95", "Pork belly with leeks and black bean sauce."],
+    ["Wok-Fried Pork with Twisted Chili", "辣椒炒肉", "$25.95", "Pork loin with green chilies."],
+    ["Stir-Fried Pork Kidney with Fresh Chili", "鲜椒脆嫩腰花", "$28", "Pork kidney with fresh red and green chilies."],
+  ]},
+  { id: "vegetables", en: "Vegetables", zh: "素菜", items: [
+    ["Pea Sprouts", "大豆苗", "Seasonal", "Pea shoots, poached in broth or sautéed with garlic.", ["Seasonal"]],
+    ["Dry Sautéed String Beans", "干煸四季豆", "$19.95", "Green beans with garlic, mustard greens and scallions."],
+    ["Stir-Fried Cabbage w/ Chili Pepper", "鐵板手撕包菜", "$19.95", "Cabbage with dried chilies and vinegar."],
+    ["Vegetable Delight", "荷塘小炒", "$21.95", "Lotus root, wood ear, snow peas and carrot in white sauce."],
+    ["Sautéed Shredded Potatoes", "尖椒土豆絲", "$18.95", "Potato strips, tangy with vinegar or savory."],
+    ["Eggplant w/ Garlic Sauce", "魚香茄子", "$19.95", "Eggplant in fish-fragrant garlic sauce."],
+    ["Steamed Napa Cabbage w/ Garlic", "蒜蓉蒸紹菜", "$21.95", "Steamed napa cabbage with garlic oil."],
+    ["Eggplant w/ Basil", "九層塔茄子", "$14.95", ""],
+    ["Thai Basil Braised Eggplant", "九层塔烧茄子", "$19.95", "Eggplant with Thai basil and dark soy."],
+    ["Braised Napa Cabbage with Dried Shrimp", "海米烧白菜", "$20.95", "Napa cabbage braised in dried shrimp broth."],
+  ]},
+  { id: "rice-noodles", en: "Rice & Noodles", zh: "飯麵", items: [
+    ["House Cold Noodle", "四川涼麵", "$14.95", "Chilled noodles in garlic-soy sauce."],
+    ["Chicken Fried Rice", "雞粒蛋炒飯", "$18.95", "With egg, peas and scallions."],
+    ["Shrimp Fried Rice w/ Black Truffle", "黑松露蝦炒飯", "$25.95", "Fried rice with shrimp and black truffle."],
+    ["Egg Fried Rice", "蛋炒飯", "$16.95", "With scallions."],
+    ["Yangzhou Fried Rice", "扬州炒饭", "$22.95", "Shrimp, BBQ pork, egg, peas and carrot."],
+    ["Shrimp Chow Mein", "蝦肉粗炒麵", "$21.95", "Thick noodles with prawns, cabbage and carrot."],
+    ["Beef Chow Mein", "牛肉粗炒麵", "$18.95", "Thick noodles with beef and bean sprouts."],
+    ["Vegetable Chow Mein", "素粗炒麵", "$18.95", "Thick noodles with vegetables."],
+    ["Tan Tan Noodles", "四川擔擔麵", "$15.95", "Sesame-peanut sauce with minced pork."],
+    ["Chongqing Spicy Noodles", "重庆小面", "$18", "Thin noodle soup with chili oil and Sichuan pepper."],
+    ["Steamed Jasmine Rice", "泰國香米", "$3.50", "Per person."],
+  ]},
+  { id: "desserts", en: "Desserts", zh: "甜品", items: [
+    ["Sweet Sticky Rice Ball Soup", "酒釀湯圓", "$16.95", "Sweet rice wine soup with mochi balls."],
+    ["Silky Almond Tofu with Osmanthus", "宫廷桂花杏仁豆腐", "$6.95", "Almond custard with osmanthus syrup."],
+    ["Szechuan Brown Sugar Jelly", "桂花紅糖冰粉", "$6.95", "Chilled jelly in brown sugar syrup."],
+  ]},
+];
+
+window.MENU = MENU;
+window.slugify = (s) => s.toLowerCase().replace(/&/g, " and ").replace(/w\//g, "with ").replace(/[’'()]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+// Photo path for a dish: assets/menu/<section-id>/<NN>-<dish-slug>.jpg  (NN = position in its section)
+window.photoPath = (section, index, en) => `assets/menu/${section.id}/${String(index + 1).padStart(2, "0")}-${window.slugify(en)}.jpg`;
+
+// Short codes shown on each placeholder (e.g. "SF·03") and in photo-list.csv, so photographers can match shots to dishes.
+window.SECTION_CODES = { "chefs-specialty": "CS", "cold-appetizers": "CA", "hot-appetizers": "HA", "seafood": "SF", "hot-pot": "HP", "poultry": "PO", "beef-lamb": "BL", "pork": "PK", "vegetables": "VG", "rice-noodles": "RN", "desserts": "DS" };

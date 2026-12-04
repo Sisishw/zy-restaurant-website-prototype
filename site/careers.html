@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Careers — Z&amp;Y Restaurant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="careers">
+<div class="shell">
+<main>
+  <form class="form-wrap" data-toast="Application submitted — thank you!">
+    <div class="form-head"><span class="eyebrow center-rule">Join our team</span><h1 class="head-3 center">Careers</h1></div>
+    <div class="form form-group">
+      <span class="subhead">Apply</span>
+      <span class="label">Resume Upload<span class="req">*</span></span>
+      <label class="upload"><input type="file" accept=".pdf,.doc,.docx"><img src="assets/icons/plus.svg" alt=""><span>Add a file</span></label>
+      <span class="label">Cover Letter - <span class="opt">Optional</span></span>
+      <label class="upload"><input type="file" accept=".pdf,.doc,.docx"><img src="assets/icons/plus.svg" alt=""><span>Add a file</span></label>
+      <div class="row-2">
+        <div><label for="ln">Last Name<span class="req">*</span></label><input class="field" id="ln" required></div>
+        <div><label for="fn">First Name<span class="req">*</span></label><input class="field" id="fn" required></div>
+      </div>
+      <label for="em">Email<span class="req">*</span></label><input class="field" id="em" type="email" required>
+      <label for="ph">Phone Number<span class="req">*</span></label><input class="field" id="ph" type="tel" required>
+      <div class="row-2">
+        <div><label for="a1">Street Address 1<span class="req">*</span></label><input class="field" id="a1" required></div>
+        <div><label for="a2">Street Address 2</label><input class="field" id="a2"></div>
+      </div>
+      <div class="row-2">
+        <div><label for="city">City<span class="req">*</span></label><input class="field" id="city" required></div>
+        <div><label for="zip">Zip Code<span class="req">*</span></label><input class="field" id="zip" required></div>
+      </div>
+      <label for="st">States<span class="req">*</span></label>
+      <select class="field" id="st" required><option value="" disabled selected hidden>Select</option><option>California</option><option>Nevada</option><option>Oregon</option><option>Washington</option><option>Other</option></select>
+      <label for="sd">Start Date<span class="req">*</span></label>
+      <div class="date-field"><img src="assets/icons/calendar.svg" alt=""><input class="field" id="sd" type="date" required></div>
+    </div>
+    <div class="form form-group">
+      <span class="subhead">Additional Information</span>
+      <label for="why">Why Z&amp;Y?<span class="req">*</span></label>
+      <div class="textarea-wrap"><textarea class="field" id="why" maxlength="250" required></textarea><span class="counter">0/250</span></div>
+      <label for="pos">What position are you looking for?<span class="req">*</span></label>
+      <select class="field" id="pos" required><option value="" disabled selected hidden>Select</option><option>Server</option><option>Host</option><option>Line Cook</option><option>Prep Cook</option><option>Dishwasher</option><option>Manager</option></select>
+      <label for="open">Are you open for other positions?<span class="req">*</span></label>
+      <select class="field" id="open" required><option value="" disabled selected hidden>Select</option><option>Yes</option><option>No</option></select>
+    </div>
+    <div class="btn-row"><button class="btn" type="submit">Submit</button></div>
+  </form>
+</main>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

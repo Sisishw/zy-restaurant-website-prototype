@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Press — Z&amp;Y Restaurant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  /* Image slots are grey placeholders in the Figma file; kept as-is. */
+  .ph { background: var(--input); transition: transform .8s var(--ease-out), filter .4s; }
+  a:hover > .ph { transform: scale(.985); filter: brightness(1.08); }
+  .stories { padding: 120px 0 84px; display: flex; flex-direction: column; gap: 16px; }
+  .ctrl { display: flex; justify-content: flex-end; padding: 10px 32px 0 20px; }
+  .ctrl button { width: 40px; height: 40px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .ctrl button img { width: 40px; height: 40px; }
+  .ctrl button.paused img { opacity: .4; }
+  .track-wrap { overflow: hidden; padding: 20px 0 40px; }
+  .track { display: flex; gap: 24px; width: max-content; animation: scroll 30s linear infinite; }
+  .track.paused { animation-play-state: paused; }
+  .track .ph { width: 362px; height: 502px; border-radius: 20px; flex-shrink: 0; }
+  @keyframes scroll { to { transform: translateX(calc(-50% - 12px)); } }
+
+  :root { --wine: #BE1127; --gold: #fdc0c3; }
+  .ph-note { position: absolute; inset: 0; display: grid; place-items: center; font-size: 11px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: rgba(255,255,255,.85); }
+  .p-ph { position: relative; background: var(--input); overflow: hidden; transition: transform .8s var(--ease-out), filter .4s; }
+  a:hover .p-ph { transform: scale(.985); filter: brightness(1.08); }
+  .meta { font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; }
+  .read { font-size: 13px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; display: inline-flex; gap: 10px; align-items: center; }
+  .read i { font-style: normal; transition: transform .4s var(--ease-out); }
+  a:hover .read i { transform: translateX(6px); }
+  .ttl { font-size: 32px; line-height: 1.2; font-weight: 400; margin: 0; }
+  .dsc { font-size: 18px; line-height: 1.55; }
+
+  /* Section heads */
+  .s-head { max-width: 1320px; margin: 0 auto 56px; display: flex; align-items: flex-end; gap: 32px; }
+  .s-head .t { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+  .s-head h2 { font-size: 64px; line-height: 1; font-weight: 400; letter-spacing: -.02em; margin: 0; }
+  .s-head .all { padding-bottom: 6px; border-bottom: 1px solid currentColor; }
+
+  /* Press releases — dark editorial band */
+  .pr { background: var(--wine); color: #fff; padding: 112px 60px 120px; }
+  .pr .eyebrow { color: var(--gold); }
+  .lead { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: center; }
+  .lead .p-ph { aspect-ratio: 16 / 10; }
+  .lead .txt { display: flex; flex-direction: column; gap: 20px; }
+  .lead .meta { color: var(--gold); }
+  .lead .ttl { font-size: 44px; line-height: 1.12; }
+  .lead .dsc { color: rgba(255,255,255,.72); font-size: 20px; }
+  .pr-list { max-width: 1320px; margin: 88px auto 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(255,255,255,.18); column-gap: 72px; }
+  .pr-item { display: flex; flex-direction: column; gap: 16px; padding: 36px 0 8px; position: relative; }
+  .pr-item + .pr-item::before { content: ""; position: absolute; left: -36px; top: 0; bottom: 0; width: 1px; background: rgba(255,255,255,.18); }
+  .pr-item .top { display: flex; justify-content: space-between; align-items: baseline; }
+  .pr-item .idx { font-size: 44px; line-height: 1; font-weight: 700; color: transparent; -webkit-text-stroke: 1px rgba(253,192,195,.7); }
+  .pr-item .meta { color: rgba(255,255,255,.55); }
+  .pr-item .p-ph { aspect-ratio: 3 / 2; }
+  .pr-item .ttl { font-size: 26px; }
+  .pr-item .dsc { color: rgba(255,255,255,.66); font-size: 17px; }
+
+  /* In the news — magazine layout */
+  .news { padding: 120px 60px 72px; }
+  /* A quiet credit line, not a row of links */
+  .outlets { max-width: 1100px; margin: 0 auto 80px; text-align: center; cursor: default; user-select: none; }
+  .outlets .lbl { display: block; font-size: 17px; font-style: italic; color: var(--secondary-400); margin-bottom: 10px; }
+  .outlets .names { font-size: 26px; line-height: 1.5; color: var(--text-2); }
+  .outlets .names i { font-style: normal; color: var(--zny-prim); margin: 0 .55em; }
+  /* In the News: a strict 12-column grid; rows line up, but each row is shaped differently
+     row 1: wide feature (7) + tall story (5) · row 2: text story + two image stories (4 + 4 + 4) · row 3: pull quote */
+  .mag { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 40px; row-gap: 72px; align-items: stretch; }
+  .story-card { display: flex; flex-direction: column; gap: 16px; }
+  .story-card .meta { color: var(--zny-prim); }
+  .story-card .dsc { color: var(--text-2); font-size: 17px; }
+  .story-card .ttl { font-size: 26px; transition: color .25s; }
+  .story-card:hover .ttl { color: var(--zny-prim); }
+  .s-a { grid-column: span 7; }
+  .s-b { grid-column: span 5; }
+  .s-a .p-ph, .s-b .p-ph { height: 440px; }
+  .s-a .ttl { font-size: 36px; line-height: 1.12; }
+  .s-c, .s-d, .s-e { grid-column: span 4; padding-top: 32px; border-top: 1px solid var(--hairline); }
+  .s-d .p-ph, .s-e .p-ph { aspect-ratio: 3 / 2; }
+  .s-c { background: var(--paper); padding: 40px 36px; border-top: 2px solid var(--zny-prim); }
+  .s-c .ttl { font-size: 30px; font-style: italic; line-height: 1.2; }
+  .s-c .read { margin-top: auto; }
+  .pull { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px; padding: 72px 0 0; border-top: 1px solid var(--hairline); margin: 0; }
+  .pull q { font-size: 40px; line-height: 1.3; font-style: italic; quotes: "“" "”"; max-width: 900px; }
+  .pull cite { font-style: normal; font-size: 13px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--zny-prim); }
+  .news { padding-bottom: 120px; }
+
+  .media { background: var(--paper); padding: 72px 60px; }
+  .media-in { max-width: 1320px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 40px; }
+  .media-in p { max-width: 640px; }
+
+  @media (max-width: 1100px) {
+    .pr, .news, .media { padding-left: 24px; padding-right: 24px; }
+    .s-head { flex-direction: column; align-items: flex-start; } .s-head h2 { font-size: 44px; }
+    .lead, .mag, .pr-list { grid-template-columns: 1fr; gap: 32px; }
+    .pr-item + .pr-item { border-top: 1px solid rgba(255,255,255,.18); } .pr-item + .pr-item::before { display: none; }
+    .mag { row-gap: 48px; }
+    .mag > * { grid-column: 1 / -1 !important; }
+    .s-a .p-ph, .s-b .p-ph { height: auto; aspect-ratio: 3 / 2; }
+    .pull q { font-size: 28px; }
+    .media-in { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body data-page="press">
+<div class="shell">
+<main>
+  <section class="stories">
+    <div class="form-head" data-reveal><span class="eyebrow center-rule">In the press</span><h1 class="head-1 center">The Stories Behind The Spice</h1></div>
+    <div class="ctrl"><button id="pause" aria-label="Pause carousel"><img src="assets/icons/press-arrow.svg" alt=""></button></div>
+    <div class="track-wrap"><div class="track" id="track">
+      <div class="ph"></div><div class="ph"></div><div class="ph"></div><div class="ph"></div><div class="ph"></div>
+      <div class="ph"></div><div class="ph"></div><div class="ph"></div><div class="ph"></div><div class="ph"></div>
+    </div></div>
+  </section>
+
+  <section class="pr">
+    <div class="s-head" data-reveal>
+      <div class="t"><span class="eyebrow">Latest news</span><h2>Press Releases</h2></div>
+      <a class="read all" href="#" data-toast="Opens the press release archive">All releases <i>→</i></a>
+    </div>
+    <a class="lead" href="#" data-toast="Opens the press release" data-reveal>
+      <div class="p-ph"><span class="ph-note">Image</span></div>
+      <div class="txt">
+        <span class="meta">Month DD, YYYY · Featured release</span>
+        <h3 class="ttl">Featured press release title, up to two lines long</h3>
+        <p class="dsc">A short summary of the release goes here — two to three sentences about the news, the people involved and why it matters to our guests.</p>
+        <span class="read">Read the release <i>→</i></span>
+      </div>
+    </a>
+    <div class="pr-list">
+      <a class="pr-item" href="#" data-toast="Opens the press release" data-reveal style="--d:0ms">
+        <div class="top"><span class="idx">02</span><span class="meta">Month DD, YYYY</span></div>
+        <div class="p-ph"><span class="ph-note">Image</span></div>
+        <h3 class="ttl">Press release title</h3>
+        <p class="dsc">A one- or two-sentence summary of the announcement goes here.</p>
+        <span class="read">Read <i>→</i></span>
+      </a>
+      <a class="pr-item" href="#" data-toast="Opens the press release" data-reveal style="--d:90ms">
+        <div class="top"><span class="idx">03</span><span class="meta">Month DD, YYYY</span></div>
+        <div class="p-ph"><span class="ph-note">Image</span></div>
+        <h3 class="ttl">Press release title</h3>
+        <p class="dsc">A one- or two-sentence summary of the announcement goes here.</p>
+        <span class="read">Read <i>→</i></span>
+      </a>
+      <a class="pr-item" href="#" data-toast="Opens the press release" data-reveal style="--d:180ms">
+        <div class="top"><span class="idx">04</span><span class="meta">Month DD, YYYY</span></div>
+        <div class="p-ph"><span class="ph-note">Image</span></div>
+        <h3 class="ttl">Press release title</h3>
+        <p class="dsc">A one- or two-sentence summary of the announcement goes here.</p>
+        <span class="read">Read <i>→</i></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="news">
+    <div class="s-head" data-reveal>
+      <div class="t"><span class="eyebrow">Coverage</span><h2>In the News</h2></div>
+    </div>
+    <div class="outlets" data-reveal><span class="lbl">As featured in</span><p class="names">Michelin Guide<i>·</i>Forbes<i>·</i>SF Chronicle<i>·</i>Eater SF<i>·</i>Thrillist</p></div>
+    <div class="mag">
+      <a class="story-card s-a" href="#" data-toast="Opens the article" data-reveal>
+        <div class="p-ph"><span class="ph-note">Image</span></div>
+        <span class="meta">Publication · Month YYYY</span>
+        <h3 class="ttl">Feature headline, the biggest story about Z&amp;Y</h3>
+        <p class="dsc">Two or three sentences describing the article, with a line or two quoted from the writer.</p>
+        <span class="read">Read the article <i>→</i></span>
+      </a>
+      <a class="story-card s-b" href="#" data-toast="Opens the article" data-reveal>
+        <div class="p-ph"><span class="ph-note">Image</span></div>
+        <span class="meta">Publication · Month YYYY</span>
+        <h3 class="ttl">Article headline goes here</h3>
+        <p class="dsc">A short description of what the article says about Z&amp;Y.</p>
+      </a>
+      <a class="story-card s-c" href="#" data-toast="Opens the article" data-reveal>
+        <span class="meta">Publication · Month YYYY</span>
+        <h3 class="ttl">A text-only story: a review or list where the headline says it all</h3>
+        <p class="dsc">One or two lines of description.</p>
+        <span class="read">Read <i>→</i></span>
+      </a>
+      <a class="story-card s-d" href="#" data-toast="Opens the article" data-reveal>
+        <div class="p-ph"><span class="ph-note">Image</span></div>
+        <span class="meta">Publication · Month YYYY</span>
+        <h3 class="ttl">Article headline goes here</h3>
+        <p class="dsc">A short description of the article, with the main point the writer made.</p>
+      </a>
+      <a class="story-card s-e" href="#" data-toast="Opens the article" data-reveal>
+        <div class="p-ph"><span class="ph-note">Image</span></div>
+        <span class="meta">Publication · Month YYYY</span>
+        <h3 class="ttl">Article headline goes here</h3>
+        <p class="dsc">A short description of the article.</p>
+      </a>
+      <figure class="pull" data-reveal>
+        <q>A pull quote from a review goes here, one memorable line about the food.</q>
+        <cite>Publication name</cite>
+      </figure>
+    </div>
+  </section>
+
+  <section class="media">
+    <div class="media-in" data-reveal>
+      <div style="display:flex;flex-direction:column;gap:10px"><span class="eyebrow">Media inquiries</span><p class="body-24">For interviews, photography or press materials, please get in touch with our team.</p></div>
+      <a class="btn" href="contact.html">Contact us</a>
+    </div>
+  </section>
+</main>
+</div>
+<script src="assets/site.js"></script>
+<script>
+  const btn = document.getElementById('pause'), track = document.getElementById('track');
+  btn.addEventListener('click', () => {
+    const p = track.classList.toggle('paused');
+    btn.classList.toggle('paused', p);
+    btn.setAttribute('aria-label', p ? 'Play carousel' : 'Pause carousel');
+  });
+</script>
+</body>
+</html>

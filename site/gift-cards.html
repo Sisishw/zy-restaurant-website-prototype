@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gift Cards — Z&amp;Y Restaurant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="gift-cards">
+<div class="shell">
+<main>
+  <form class="form-wrap" data-next="checkout.html" data-save="amount">
+    <div class="form-head"><span class="eyebrow center-rule">Give the gift of Szechuan</span><h1 class="head-3 center">Digital Gift Cards</h1></div>
+    <div class="form">
+      <label for="rname">Recipient’s Name<span class="req">*</span></label>
+      <input class="field" id="rname" required>
+      <label for="remail">Recipient’s Email<span class="req">*</span></label>
+      <input class="field" id="remail" type="email" required>
+      <label for="amount">Select Amount<span class="req">*</span></label>
+      <select class="field" id="amount" name="amount" required>
+        <option value="" disabled selected hidden>Select Amount</option>
+        <option value="25">$25.00</option>
+        <option value="50">$50.00</option>
+        <option value="100">$100.00</option>
+        <option value="150">$150.00</option>
+        <option value="200">$200.00</option>
+      </select>
+      <label for="ddate">Date of Delivery - <span class="opt">Optional</span></label>
+      <div class="date-field"><img src="assets/icons/calendar.svg" alt=""><input class="field" id="ddate" type="date"></div>
+    </div>
+    <div class="form">
+      <label for="fname">Full Name<span class="req">*</span></label>
+      <input class="field" id="fname" required>
+      <label for="company">Company - <span class="opt">Optional</span></label>
+      <input class="field" id="company">
+      <label for="email">Email<span class="req">*</span></label>
+      <input class="field" id="email" type="email" required>
+      <label for="msg">Message - <span class="opt">Optional</span></label>
+      <div class="textarea-wrap"><textarea class="field" id="msg" maxlength="250"></textarea><span class="counter">0/250</span></div>
+    </div>
+    <div class="btn-row" style="gap:20px;padding-top:16px">
+      <button class="btn" type="submit">Pay now</button>
+      <button class="btn" type="button" style="width:127px" data-toast="Apple Pay isn’t part of this prototype"><img src="assets/icons/apple.svg" alt="" width="16" height="16">pay</button>
+    </div>
+  </form>
+</main>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

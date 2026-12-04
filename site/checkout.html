@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout — Z&amp;Y Restaurant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .checkout { display: flex; flex-direction: column; align-items: center; gap: 32px; padding: 80px 0 144px; }
+  .pm { width: 558px; max-width: calc(100% - 48px); display: flex; justify-content: space-between; align-items: center; padding: 10px 0; }
+  .pm img { width: 152px; height: 32px; }
+  .line { display: flex; justify-content: space-between; padding: 10px 10px 10px 0; }
+  .rule { height: 1px; background: var(--text-2); margin: 6px 0; }
+  .summary { width: 558px; max-width: calc(100% - 48px); display: flex; flex-direction: column; gap: 16px; padding: 20px 0 40px; }
+</style>
+</head>
+<body data-page="checkout">
+<div class="shell">
+<main>
+  <form class="checkout" data-toast="Payment received — thank you! (prototype)">
+    <h1 class="head-3 center">Checkout</h1>
+    <div class="pm"><span class="subhead">Payment Method</span><img src="assets/icons/cards.png" alt="Discover, American Express, Visa, Mastercard"></div>
+
+    <div class="form form-group">
+      <span class="subhead">Credit Card Details</span>
+      <label for="cn">Full Name</label><input class="field" id="cn" autocomplete="off">
+      <label for="cc">Card Number</label><input class="field" id="cc" inputmode="numeric" autocomplete="off">
+      <label for="ce">Card Expiration</label><input class="field" id="ce" placeholder="MM / YY" autocomplete="off">
+      <label for="cv">Card Security Code</label><input class="field" id="cv" inputmode="numeric" autocomplete="off">
+    </div>
+    <div class="form form-group">
+      <span class="subhead">Billing Address</span>
+      <label for="bc">Country</label><input class="field" id="bc">
+      <label for="ba">Address</label><input class="field" id="ba">
+      <label for="bcity">City</label><input class="field" id="bcity">
+      <label for="bs">State</label><input class="field" id="bs">
+      <label for="bz">Zip Code</label><input class="field" id="bz">
+    </div>
+    <div class="form form-group">
+      <span class="subhead">Contact Information</span>
+      <label for="ce2">Email</label><input class="field" id="ce2" type="email">
+      <label for="cp">Phone</label><input class="field" id="cp" type="tel">
+    </div>
+
+    <div class="summary">
+      <h2 class="head-3 center">Order Summary</h2>
+      <span class="subhead">Item</span>
+      <div class="line body-3" style="color:var(--text-2)"><span>(1) Z&amp;Y Restaurant Gift Card</span><span class="amt">$100.00</span></div>
+      <div class="rule"></div>
+      <div class="line"><span class="subhead">Total Amount</span><span class="amt" style="font-size:24px;line-height:1.8;color:var(--secondary-700)">$100.00</span></div>
+    </div>
+    <button class="btn" type="submit" style="padding:12px 40px">Pay</button>
+  </form>
+</main>
+</div>
+<script src="assets/site.js"></script>
+<script>
+  const a = Number(sessionStorage.getItem('amount')) || 100;
+  document.querySelectorAll('.amt').forEach(el => el.textContent = '$' + a.toFixed(2));
+</script>
+</body>
+</html>

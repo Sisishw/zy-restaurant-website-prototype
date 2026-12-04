@@ -1,0 +1,99 @@
+﻿code,section,dish,chinese,price,photo_file,status
+CS-01,Chef’s Specialty,Stir-fried Crab w/ House Spicy Sauce,珍寶蟹,Seasonal,assets/menu/chefs-specialty/01-stir-fried-crab-with-house-spicy-sauce.jpg,needed
+CS-02,Chef’s Specialty,Fish Filet w/ Flaming Chili Oil,招牌沸騰魚,$38.95,assets/menu/chefs-specialty/02-fish-filet-with-flaming-chili-oil.jpg,needed
+CS-03,Chef’s Specialty,Tea Smoked Duck (Half),招牌樟茶鴨,$35.95,assets/menu/chefs-specialty/03-tea-smoked-duck-half.jpg,needed
+CS-04,Chef’s Specialty,House Special Fresh Fish Filet,功夫水煮黑魚片,$29.95,assets/menu/chefs-specialty/04-house-special-fresh-fish-filet.jpg,needed
+CS-05,Chef’s Specialty,Baked Clams in Garlic & White Wine,蒜蓉白酒焗蛤蜊,$32.95,assets/menu/chefs-specialty/05-baked-clams-in-garlic-and-white-wine.jpg,needed
+CS-06,Chef’s Specialty,Braised Oxtail with Red Wine,紅酒石鍋燒牛尾,$32.95,assets/menu/chefs-specialty/06-braised-oxtail-with-red-wine.jpg,needed
+CS-07,Chef’s Specialty,Mao Xue Wang,古鎮毛血旺,$35.95,assets/menu/chefs-specialty/07-mao-xue-wang.jpg,needed
+CS-08,Chef’s Specialty,Black Pepper Angus Steak Cube,黑椒安格斯牛扒粒,$35.95,assets/menu/chefs-specialty/08-black-pepper-angus-steak-cube.jpg,needed
+CA-01,Cold Appetizers,Szechuan Style Chicken,川渝口水雞,$16,assets/menu/cold-appetizers/01-szechuan-style-chicken.jpg,needed
+CA-02,Cold Appetizers,Couple’s Delight,老成都夫妻肺片,$15.95,assets/menu/cold-appetizers/02-couples-delight.jpg,needed
+CA-03,Cold Appetizers,Sesame Bamboo Shoots,香油春筍絲,$14,assets/menu/cold-appetizers/03-sesame-bamboo-shoots.jpg,needed
+CA-04,Cold Appetizers,Tiger Skin Jalapeño w/ Preserved Egg,燒椒皮蛋豆腐,$14,assets/menu/cold-appetizers/04-tiger-skin-jalape-o-with-preserved-egg.jpg,needed
+CA-05,Cold Appetizers,Sliced Pork w/ Spicy Garlic Sauce,蒜泥白肉,$16,assets/menu/cold-appetizers/05-sliced-pork-with-spicy-garlic-sauce.jpg,needed
+CA-06,Cold Appetizers,Cherry-Style Yam Bites,樱桃山药,$18,assets/menu/cold-appetizers/06-cherry-style-yam-bites.jpg,needed
+CA-07,Cold Appetizers,Poached Chicken in Green Peppercorn,藤椒鸡,$16,assets/menu/cold-appetizers/07-poached-chicken-in-green-peppercorn.jpg,needed
+CA-08,Cold Appetizers,Pork Kidney with Spicy Chili Oil,紅油腰花,$18,assets/menu/cold-appetizers/08-pork-kidney-with-spicy-chili-oil.jpg,needed
+CA-09,Cold Appetizers,Sweet & Tangy Avocado,青椒牛油果,$12,assets/menu/cold-appetizers/09-sweet-and-tangy-avocado.jpg,needed
+CA-10,Cold Appetizers,Spicy Beef Jerky,麻辣牛肉,$15,assets/menu/cold-appetizers/10-spicy-beef-jerky.jpg,needed
+CA-11,Cold Appetizers,Spicy Numbing Beef Tendon,麻辣牛筋,$15,assets/menu/cold-appetizers/11-spicy-numbing-beef-tendon.jpg,needed
+CA-12,Cold Appetizers,Spicy Bamboo Shoots,麻辣春筍絲,$14,assets/menu/cold-appetizers/12-spicy-bamboo-shoots.jpg,needed
+CA-13,Cold Appetizers,Chinese Cucumber Salad,手拍黄瓜,$15,assets/menu/cold-appetizers/13-chinese-cucumber-salad.jpg,needed
+CA-14,Cold Appetizers,Bean Jello in Red Chili Sauce,川北涼粉,$14,assets/menu/cold-appetizers/14-bean-jello-in-red-chili-sauce.jpg,needed
+HA-01,Hot Appetizers & Soups,Steamed Pork Dumplings,灌湯小籠包,$14.95,assets/menu/hot-appetizers/01-steamed-pork-dumplings.jpg,needed
+HA-02,Hot Appetizers & Soups,Spicy Dumplings,紅油水餃,$14.95,assets/menu/hot-appetizers/02-spicy-dumplings.jpg,needed
+HA-03,Hot Appetizers & Soups,Pancake w/ Beef,牛肉捲餅,$16.95,assets/menu/hot-appetizers/03-pancake-with-beef.jpg,needed
+HA-04,Hot Appetizers & Soups,Pork & Cabbage Dumplings,白菜水餃,$15.95,assets/menu/hot-appetizers/04-pork-and-cabbage-dumplings.jpg,needed
+HA-05,Hot Appetizers & Soups,Crab Meat with Fish Maw Soup,蟹肉鱼肚羹,$25,assets/menu/hot-appetizers/05-crab-meat-with-fish-maw-soup.jpg,needed
+HA-06,Hot Appetizers & Soups,Hot and Sour Tofu Soup,酸辣豆腐湯,$18,assets/menu/hot-appetizers/06-hot-and-sour-tofu-soup.jpg,needed
+HA-07,Hot Appetizers & Soups,Wonton Soup,雲吞湯,$18,assets/menu/hot-appetizers/07-wonton-soup.jpg,needed
+HA-08,Hot Appetizers & Soups,Vegetable Egg Rolls,春卷,$12.95,assets/menu/hot-appetizers/08-vegetable-egg-rolls.jpg,needed
+HA-09,Hot Appetizers & Soups,Green Onion Pancakes,葱花饼,$15,assets/menu/hot-appetizers/09-green-onion-pancakes.jpg,needed
+HA-10,Hot Appetizers & Soups,West Lake Beef Soup,西湖牛肉湯,$18,assets/menu/hot-appetizers/10-west-lake-beef-soup.jpg,needed
+SF-01,Seafood,Ramen with Fish in Douban Chili Broth,豆瓣活鱼拉面,$58.95,assets/menu/seafood/01-ramen-with-fish-in-douban-chili-broth.jpg,needed
+SF-02,Seafood,Kung Pao Prawns,秘制宮保蝦,$28.95,assets/menu/seafood/02-kung-pao-prawns.jpg,needed
+SF-03,Seafood,Spicy Clams,辣炒花甲,$29.95,assets/menu/seafood/03-spicy-clams.jpg,needed
+SF-04,Seafood,Fish Fillet in Hot Chili Oil,功夫水煮黑魚片,$29.95,assets/menu/seafood/04-fish-fillet-in-hot-chili-oil.jpg,needed
+SF-05,Seafood,Fish Fillet in Pickled Mustard Broth,老壇酸菜黑魚片,$38.95,assets/menu/seafood/05-fish-fillet-in-pickled-mustard-broth.jpg,needed
+SF-06,Seafood,Salt & Pepper Prawns,椒鹽酥皮鳳尾蝦,$28.95,assets/menu/seafood/06-salt-and-pepper-prawns.jpg,needed
+SF-07,Seafood,Creamy Prawns with Honey Walnuts,核桃大明蝦,$28.95,assets/menu/seafood/07-creamy-prawns-with-honey-walnuts.jpg,needed
+SF-08,Seafood,Fried Shrimp with Black Truffle,黑松露炒蝦球,$28.95,assets/menu/seafood/08-fried-shrimp-with-black-truffle.jpg,needed
+HP-01,Hot Pot & Clay Pot,Grill Fish w/ House Spicy Sauce,御食園萬州烤魚,$58.95,assets/menu/hot-pot/01-grill-fish-with-house-spicy-sauce.jpg,needed
+HP-02,Hot Pot & Clay Pot,Spicy Duck Blood Stew,紅湯冒菜鴨血,$32.95,assets/menu/hot-pot/02-spicy-duck-blood-stew.jpg,needed
+HP-03,Hot Pot & Clay Pot,Bake Frog w/ Peppercorns,山椒焗田雞,$32.95,assets/menu/hot-pot/03-bake-frog-with-peppercorns.jpg,needed
+HP-04,Hot Pot & Clay Pot,Frog w/ Flaming Chili Oil,極品饞嘴蛙,$32.95,assets/menu/hot-pot/04-frog-with-flaming-chili-oil.jpg,needed
+HP-05,Hot Pot & Clay Pot,Chicken w/ Peppercorns in Clear Broth,椒麻黄毛雞,$29.95,assets/menu/hot-pot/05-chicken-with-peppercorns-in-clear-broth.jpg,needed
+HP-06,Hot Pot & Clay Pot,Boiled Fish w/ Green Peppercorn,青花椒水煮魚,$29.95,assets/menu/hot-pot/06-boiled-fish-with-green-peppercorn.jpg,needed
+HP-07,Hot Pot & Clay Pot,Spicy Seafood Pot,麻辣海鮮香鍋,$38.95,assets/menu/hot-pot/07-spicy-seafood-pot.jpg,needed
+HP-08,Hot Pot & Clay Pot,Spicy Shrimp in Clay Pot,麻辣香鍋蝦,$32.95,assets/menu/hot-pot/08-spicy-shrimp-in-clay-pot.jpg,needed
+HP-09,Hot Pot & Clay Pot,Wok-Fried Squid Street-Style,大排檔炒魷魚,$26.95,assets/menu/hot-pot/09-wok-fried-squid-street-style.jpg,needed
+HP-10,Hot Pot & Clay Pot,Spicy Cauliflower Mini Flaming Pot,干鍋有機花菜,$24.95,assets/menu/hot-pot/10-spicy-cauliflower-mini-flaming-pot.jpg,needed
+HP-11,Hot Pot & Clay Pot,Spicy Beef Mini Flaming Pot,干鍋肥牛,$28.95,assets/menu/hot-pot/11-spicy-beef-mini-flaming-pot.jpg,needed
+HP-12,Hot Pot & Clay Pot,Beef Stew with Turnip,石鍋蘿蔔牛腩煲,$26.95,assets/menu/hot-pot/12-beef-stew-with-turnip.jpg,needed
+HP-13,Hot Pot & Clay Pot,Frog in Mini Flaming Pot,干锅田鸡,$32.95,assets/menu/hot-pot/13-frog-in-mini-flaming-pot.jpg,needed
+PO-01,Poultry,Peking Roast Duck,樟茶北京鸭,$68.95,assets/menu/poultry/01-peking-roast-duck.jpg,needed
+PO-02,Poultry,Orange-Flavored Chicken,陳皮雞,$23.95,assets/menu/poultry/02-orange-flavored-chicken.jpg,needed
+PO-03,Poultry,Kung Pao Chicken,宮保雞丁,$25,assets/menu/poultry/03-kung-pao-chicken.jpg,needed
+PO-04,Poultry,Special Soy Sauce Chicken (Half),豉油黄毛雞,$28.95,assets/menu/poultry/04-special-soy-sauce-chicken-half.jpg,needed
+PO-05,Poultry,Chicken w/ Explosive Chili Pepper,飄香辣子雞,$26.95,assets/menu/poultry/05-chicken-with-explosive-chili-pepper.jpg,needed
+PO-06,Poultry,Chicken Minced Meat Lettuce Wrap,生菜包炒鸡松,$28,assets/menu/poultry/06-chicken-minced-meat-lettuce-wrap.jpg,needed
+PO-07,Poultry,Princess Chicken Wings,干烹雞翅,$23.95,assets/menu/poultry/07-princess-chicken-wings.jpg,needed
+BL-01,Beef & Lamb,Slow-Cooked Black Pepper Beef Ribs,黑椒牛肋骨,$45,assets/menu/beef-lamb/01-slow-cooked-black-pepper-beef-ribs.jpg,needed
+BL-02,Beef & Lamb,Beef w/ Flaming Chili Oil,水煮牛肉,$21.95,assets/menu/beef-lamb/02-beef-with-flaming-chili-oil.jpg,needed
+BL-03,Beef & Lamb,Green Onion Beef or Lamb,蔥爆羊/牛肉,$24.95,assets/menu/beef-lamb/03-green-onion-beef-or-lamb.jpg,needed
+BL-04,Beef & Lamb,Cumin Beef or Lamb,孜然羊/牛肉,$24.95,assets/menu/beef-lamb/04-cumin-beef-or-lamb.jpg,needed
+BL-05,Beef & Lamb,Mongolian Beef,蒙古牛肉,$24.95,assets/menu/beef-lamb/05-mongolian-beef.jpg,needed
+BL-06,Beef & Lamb,Sze Chuan Chili Lamb,小炒黑山羊,$24.95,assets/menu/beef-lamb/06-sze-chuan-chili-lamb.jpg,needed
+PK-01,Pork,Dong Po Pork Shoulder,秘制東坡肘子,$28.95,assets/menu/pork/01-dong-po-pork-shoulder.jpg,needed
+PK-02,Pork,Shredded Pork w/ Garlic Sauce,魚香肉絲,$21.95,assets/menu/pork/02-shredded-pork-with-garlic-sauce.jpg,needed
+PK-03,Pork,Mu-Shu Pork,木須肉,$21.95,assets/menu/pork/03-mu-shu-pork.jpg,needed
+PK-04,Pork,Ma Po Tofu,麻婆豆腐,$21.95,assets/menu/pork/04-ma-po-tofu.jpg,needed
+PK-05,Pork,Stir Fried Pork Kidney,火爆腰花,$25.95,assets/menu/pork/05-stir-fried-pork-kidney.jpg,needed
+PK-06,Pork,Twice-Cooked Pork,大刀回鍋肉,$21.95,assets/menu/pork/06-twice-cooked-pork.jpg,needed
+PK-07,Pork,Wok-Fried Pork with Twisted Chili,辣椒炒肉,$25.95,assets/menu/pork/07-wok-fried-pork-with-twisted-chili.jpg,needed
+PK-08,Pork,Stir-Fried Pork Kidney with Fresh Chili,鲜椒脆嫩腰花,$28,assets/menu/pork/08-stir-fried-pork-kidney-with-fresh-chili.jpg,needed
+VG-01,Vegetables,Pea Sprouts,大豆苗,Seasonal,assets/menu/vegetables/01-pea-sprouts.jpg,needed
+VG-02,Vegetables,Dry Sautéed String Beans,干煸四季豆,$19.95,assets/menu/vegetables/02-dry-saut-ed-string-beans.jpg,needed
+VG-03,Vegetables,Stir-Fried Cabbage w/ Chili Pepper,鐵板手撕包菜,$19.95,assets/menu/vegetables/03-stir-fried-cabbage-with-chili-pepper.jpg,needed
+VG-04,Vegetables,Vegetable Delight,荷塘小炒,$21.95,assets/menu/vegetables/04-vegetable-delight.jpg,needed
+VG-05,Vegetables,Sautéed Shredded Potatoes,尖椒土豆絲,$18.95,assets/menu/vegetables/05-saut-ed-shredded-potatoes.jpg,needed
+VG-06,Vegetables,Eggplant w/ Garlic Sauce,魚香茄子,$19.95,assets/menu/vegetables/06-eggplant-with-garlic-sauce.jpg,needed
+VG-07,Vegetables,Steamed Napa Cabbage w/ Garlic,蒜蓉蒸紹菜,$21.95,assets/menu/vegetables/07-steamed-napa-cabbage-with-garlic.jpg,needed
+VG-08,Vegetables,Eggplant w/ Basil,九層塔茄子,$14.95,assets/menu/vegetables/08-eggplant-with-basil.jpg,needed
+VG-09,Vegetables,Thai Basil Braised Eggplant,九层塔烧茄子,$19.95,assets/menu/vegetables/09-thai-basil-braised-eggplant.jpg,needed
+VG-10,Vegetables,Braised Napa Cabbage with Dried Shrimp,海米烧白菜,$20.95,assets/menu/vegetables/10-braised-napa-cabbage-with-dried-shrimp.jpg,needed
+RN-01,Rice & Noodles,House Cold Noodle,四川涼麵,$14.95,assets/menu/rice-noodles/01-house-cold-noodle.jpg,needed
+RN-02,Rice & Noodles,Chicken Fried Rice,雞粒蛋炒飯,$18.95,assets/menu/rice-noodles/02-chicken-fried-rice.jpg,needed
+RN-03,Rice & Noodles,Shrimp Fried Rice w/ Black Truffle,黑松露蝦炒飯,$25.95,assets/menu/rice-noodles/03-shrimp-fried-rice-with-black-truffle.jpg,needed
+RN-04,Rice & Noodles,Egg Fried Rice,蛋炒飯,$16.95,assets/menu/rice-noodles/04-egg-fried-rice.jpg,needed
+RN-05,Rice & Noodles,Yangzhou Fried Rice,扬州炒饭,$22.95,assets/menu/rice-noodles/05-yangzhou-fried-rice.jpg,needed
+RN-06,Rice & Noodles,Shrimp Chow Mein,蝦肉粗炒麵,$21.95,assets/menu/rice-noodles/06-shrimp-chow-mein.jpg,needed
+RN-07,Rice & Noodles,Beef Chow Mein,牛肉粗炒麵,$18.95,assets/menu/rice-noodles/07-beef-chow-mein.jpg,needed
+RN-08,Rice & Noodles,Vegetable Chow Mein,素粗炒麵,$18.95,assets/menu/rice-noodles/08-vegetable-chow-mein.jpg,needed
+RN-09,Rice & Noodles,Tan Tan Noodles,四川擔擔麵,$15.95,assets/menu/rice-noodles/09-tan-tan-noodles.jpg,needed
+RN-10,Rice & Noodles,Chongqing Spicy Noodles,重庆小面,$18,assets/menu/rice-noodles/10-chongqing-spicy-noodles.jpg,needed
+RN-11,Rice & Noodles,Steamed Jasmine Rice,泰國香米,$3.50,assets/menu/rice-noodles/11-steamed-jasmine-rice.jpg,needed
+DS-01,Desserts,Sweet Sticky Rice Ball Soup,酒釀湯圓,$16.95,assets/menu/desserts/01-sweet-sticky-rice-ball-soup.jpg,needed
+DS-02,Desserts,Silky Almond Tofu with Osmanthus,宫廷桂花杏仁豆腐,$6.95,assets/menu/desserts/02-silky-almond-tofu-with-osmanthus.jpg,needed
+DS-03,Desserts,Szechuan Brown Sugar Jelly,桂花紅糖冰粉,$6.95,assets/menu/desserts/03-szechuan-brown-sugar-jelly.jpg,needed

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — Z&amp;Y Restaurant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  /* Hero: the original full-width archive photo */
+  .about-hero { overflow: hidden; position: relative; border-bottom: 1px solid var(--hairline); }
+  .about-hero img { display: block; width: 100%; height: 914px; object-fit: cover; object-position: 50% 3%; transform: scale(1.1); transition: transform 2.6s var(--ease-out); }
+  body.is-loaded .about-hero img { transform: scale(1); }
+  .about-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 60%, rgba(0,0,0,.25)); pointer-events: none; }
+
+  /* Header: centred title, description and key facts; no rules */
+  .a-intro { max-width: 960px; margin: 0 auto; padding: 120px 24px 40px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .a-intro .eyebrow::before { display: none; }
+  .a-intro h1 { font-size: 76px; line-height: 1.02; font-weight: 400; letter-spacing: -.02em; margin: 18px 0 0; }
+  .a-intro .body p { max-width: 760px; margin: 36px auto 0; font-size: 21px; line-height: 1.7; color: var(--text-2); }
+  .a-facts { list-style: none; margin: 64px 0 0; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 40px; }
+  .a-facts li { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .a-facts b { font-size: 32px; line-height: 1; font-weight: 400; color: var(--zny-prim); }
+  .a-facts span { font-size: 16px; line-height: 1.4; color: var(--secondary-400); max-width: 220px; }
+
+  /* Chef: portrait at its own ratio beside the rest of the story */
+  .a-chef { max-width: 1320px; margin: 0 auto; padding: 120px 60px; display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); column-gap: 40px; align-items: center; }
+  .a-chef figure { grid-column: 1 / span 5; margin: 0; }
+  .a-chef figure img { display: block; width: 100%; height: auto; }
+  .a-chef figcaption { padding-top: 12px; font-size: 16px; font-style: italic; color: var(--secondary-400); }
+  .a-chef .txt { grid-column: 7 / span 6; display: flex; flex-direction: column; gap: 24px; }
+  .a-chef h2 { font-size: 48px; line-height: 1.08; font-weight: 400; margin: 0; }
+  .a-chef p { font-size: 20px; line-height: 1.65; color: var(--text-2); }
+
+  /* Experience: the site's red band, text left and photo right */
+  .a-exp { background: var(--zny-prim); color: #fff; }
+  .a-exp .wrap { max-width: 1320px; margin: 0 auto; padding: 112px 60px; display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); column-gap: 40px; align-items: center; }
+  .a-exp .txt { grid-column: 1 / span 5; display: flex; flex-direction: column; gap: 24px; }
+  .a-exp h2 { font-size: 48px; line-height: 1.08; font-weight: 400; margin: 0; }
+  .a-exp p { font-size: 20px; line-height: 1.65; color: rgba(255,255,255,.9); }
+  .a-exp figure { grid-column: 7 / span 6; margin: 0; }
+  .a-exp figure img { display: block; width: 100%; height: auto; }
+
+  .a-exp .actions { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px; }
+
+  @media (max-width: 1100px) {
+    .about-hero img { height: 60vw; }
+    .a-intro { padding: 64px 24px 16px; }
+    .a-intro h1 { font-size: 48px; } .a-intro .body p { font-size: 19px; margin-top: 24px; }
+    .a-facts { grid-template-columns: 1fr; row-gap: 28px; margin-top: 40px; }
+    .a-chef, .a-exp .wrap { grid-template-columns: minmax(0,1fr); column-gap: 0; row-gap: 32px; padding: 64px 24px; }
+    .a-chef figure, .a-chef .txt, .a-exp .txt, .a-exp figure { grid-column: 1 / -1; }
+    .a-chef h2, .a-exp h2 { font-size: 36px; }
+  }
+</style>
+</head>
+<body data-page="about">
+<div class="shell">
+<main>
+  <section class="about-hero"><img src="assets/about/chef-group.png" alt="Chef Han with the consulate kitchen team"></section>
+
+  <section class="a-intro" data-reveal>
+    <span class="eyebrow">Our story</span>
+    <h1>The Story of Chef Han</h1>
+    <div class="body"><p>Since opening our doors in 2008, Z&amp;Y Restaurant has been San Francisco’s premier destination for authentic Szechuan cuisine, bringing the bold, complex flavors of China’s Sichuan province to the heart of historic Chinatown. Under the masterful direction of Owner and Executive Chef Lijun Han, whose distinguished career includes serving two Chinese presidents and working as Executive Chef at the Chinese Consulate-General in San Francisco, we’ve elevated traditional Szechuan cooking to an art form that has earned us a coveted Michelin Bib Gourmand distinction every year since 2012.</p></div>
+    <ul class="a-facts">
+      <li><b>2008</b><span>Opened in Chinatown</span></li>
+      <li><b>2012</b><span>Michelin Bib Gourmand, every year since</span></li>
+      <li><b>Press</b><span>Forbes, SF Chronicle, SF Eater, Thrillist</span></li>
+    </ul>
+  </section>
+
+  <section class="a-chef">
+    <figure data-reveal><img src="assets/about/chef-han.png" alt="Chef Lijun Han" width="489" height="640"><figcaption>Owner and Executive Chef Lijun Han</figcaption></figure>
+    <div class="txt" data-reveal>
+      <span class="eyebrow">Authentic Szechuan</span>
+      <h2>Genuine flavors of Sichuan</h2>
+      <p>Our commitment to authenticity and excellence has garnered recognition from the nation’s most respected food critics and publications, including Forbes, SF Chronicle, SF Eater, and Thrillist. Beyond the accolades, what truly defines Z&amp;Y Restaurant is our unwavering dedication to preserving and sharing the genuine flavors of Sichuan. From our signature Fish Filet with Flaming Chili Oil to our Tea Smoked Duck and Chicken with Explosive Chili Pepper, every dish showcases the characteristic heat, aromatic complexity, and numbing sensation of authentic Sichuan peppercorns that make this regional cuisine so captivating.</p>
+      <p>Whether you’re a local seeking an exceptional dining experience or a visitor exploring San Francisco’s culinary landscape, Z&amp;Y Restaurant invites you to discover why we’ve become one of the city’s most beloved Chinese restaurants, where centuries-old culinary traditions meet passionate craftsmanship in every unforgettable bite.</p>
+    </div>
+  </section>
+
+  <section class="a-exp">
+    <div class="wrap">
+      <div class="txt" data-reveal>
+        <span class="eyebrow light">Since 2008</span>
+        <h2>The Z&amp;Y Experience</h2>
+        <p>Z&amp;Y Restaurant received the coveted Bib Gourmand Michelin ranking in 2012 and has retained that status every year since then. At Z&amp;Y Restaurant, our food has become synonymous with quality. Each of our dishes is hand-crafted with special care and dedication. Our menu has authentic Chinese food, Szechuan food with our signature spicy sauce, vegetarian food and more. Our food is prepared daily with the freshest, most high-quality ingredients and are made to order.</p>
+        <div class="actions"><a class="btn light" href="menu.html">View the menu</a><a class="btn light" href="reservations.html">Make a reservation</a></div>
+      </div>
+      <figure data-reveal><img src="assets/about/experience.png" alt="Tea pouring performance in the dining room" width="1024" height="768"></figure>
+    </div>
+  </section>
+
+</main>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

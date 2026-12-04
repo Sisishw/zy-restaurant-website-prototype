@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu — Z&amp;Y Restaurant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  :root { --wine: #BE1127; --wine-2: #800817; --gold: #fdc0c3; }
+
+  /* ---------- Hero: split panel ---------- */
+  .m-hero { display: grid; grid-template-columns: 5fr 7fr; min-height: 640px; background: var(--wine); color: #fff; overflow: hidden; }
+  .m-hero .txt { padding: 96px 64px 72px 60px; display: flex; flex-direction: column; justify-content: flex-end; gap: 18px; }
+  .m-hero h1 { font-size: 104px; line-height: .95; font-weight: 400; letter-spacing: -.03em; margin: 0; }
+  .m-hero .zh-name { font-size: 22px; letter-spacing: .4em; color: rgba(255,255,255,.8); }
+  .m-hero .lede { font-size: 22px; line-height: 1.45; color: rgba(255,255,255,.85); max-width: 420px; margin-top: 12px; }
+  .m-hero .note-line { margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.25); font-size: 15px; font-style: italic; color: rgba(255,255,255,.75); }
+  .m-hero .pic { position: relative; overflow: hidden; }
+  .m-hero .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); transition: transform 2.8s var(--ease-out); }
+  body.is-loaded .m-hero .pic img { transform: scale(1); }
+  .m-hero .pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--wine) 0, rgba(190,17,39,0) 28%); }
+
+  /* ---------- Contents (table of contents) ---------- */
+  .contents { max-width: 1320px; margin: 0 auto; padding: 112px 60px 72px; display: grid; grid-template-columns: 4fr 7fr; gap: 96px; }
+  .contents .note { display: flex; flex-direction: column; gap: 24px; }
+  .contents .note p { font-size: 20px; line-height: 1.55; color: var(--text-2); }
+  .contents .note .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .toc { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 56px; align-self: end; }
+  .toc li { break-inside: avoid; }
+  .toc a { display: flex; align-items: baseline; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--hairline); transition: color .25s, padding .4s var(--ease-out); }
+  .toc a:hover { color: var(--zny-prim); padding-left: 8px; }
+  .toc .n { font-size: 13px; font-weight: 600; letter-spacing: .14em; color: var(--zny-prim); width: 22px; }
+  .toc .t { font-size: 22px; }
+  .toc .z { font-size: 14px; letter-spacing: .2em; color: var(--secondary-400); }
+  .toc .c { margin-left: auto; font-size: 15px; font-style: italic; color: var(--secondary-400); }
+  .toc li[hidden] { display: none; }
+
+  /* ---------- Sticky bar: categories + search ---------- */
+  .bar { position: sticky; top: 64px; z-index: 30; background: #fff; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); display: flex; align-items: center; gap: 24px; padding: 0 60px; }
+  .cats { flex: 1; min-width: 0; list-style: none; margin: 0; padding: 0; display: flex; gap: 24px; overflow-x: auto; scrollbar-width: none; }
+  .cats::-webkit-scrollbar { display: none; }
+  .cats a { position: relative; display: block; padding: 20px 0 18px; white-space: nowrap; font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--text-2); transition: color .25s; }
+  .cats a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--zny-prim); transform: scaleX(0); transition: transform .4s var(--ease); }
+  .cats a:hover, .cats a.active { color: var(--zny-prim); }
+  .cats a.active::after { transform: scaleX(1); }
+  .cats li[hidden] { display: none; }
+  .search { position: relative; display: flex; align-items: center; flex-shrink: 0; }
+  .search svg { position: absolute; left: 12px; width: 15px; height: 15px; stroke: var(--secondary-400); pointer-events: none; }
+  .search input { width: 220px; height: 38px; padding: 0 30px 0 34px; border: 1px solid var(--hairline); border-radius: 999px; font: inherit; font-size: 16px; background: #fff; transition: border-color .25s, box-shadow .25s, width .4s var(--ease-out); }
+  .search input:focus { outline: none; border-color: var(--zny-prim); box-shadow: 0 0 0 3px rgba(190,17,39,.12); width: 260px; }
+  .search .clear { position: absolute; right: 8px; width: 22px; height: 22px; border: 0; background: none; cursor: pointer; color: var(--secondary-400); font-size: 18px; line-height: 1; display: none; }
+  .search.has .clear { display: block; }
+
+  .filters { max-width: 1320px; margin: 0 auto; padding: 28px 60px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .filters .lbl { font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--secondary-400); margin-right: 6px; }
+  .chip { height: 36px; padding: 0 18px; border: 1px solid var(--hairline); border-radius: 999px; background: #fff; font: inherit; font-size: 16px; color: var(--text-1); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: border-color .25s, background .25s, color .25s; }
+  .chip:hover { border-color: var(--zny-prim); color: var(--zny-prim); }
+  .chip[aria-pressed="true"] { background: var(--zny-prim); border-color: var(--zny-prim); color: #fff; }
+  .chip .n { font-size: 13px; opacity: .65; }
+  .filters .count { margin-left: auto; font-size: 16px; font-style: italic; color: var(--text-2); }
+
+  /* ---------- Shared photo slot / placeholder ---------- */
+  .ph { position: relative; overflow: hidden; background: #f1f0f0 radial-gradient(circle at 30% 20%, #fff 0, transparent 60%); display: grid; place-items: center; }
+  .ph::before { content: ""; position: absolute; inset: 12px; border: 1px solid rgba(190,17,39,.16); pointer-events: none; z-index: 1; transition: inset .5s var(--ease-out); }
+  .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+  .ph-zh { font-size: 34px; letter-spacing: .25em; color: rgba(190,17,39,.38); text-align: center; padding: 0 24px 0 calc(24px + .25em); line-height: 1.3; }
+  .ph-code { position: absolute; left: 22px; bottom: 18px; font-size: 11px; font-weight: 600; letter-spacing: .2em; color: rgba(36,36,36,.42); }
+  .ph-cam { position: absolute; right: 20px; bottom: 16px; width: 18px; height: 18px; stroke: rgba(36,36,36,.32); }
+  .menu-section { scroll-margin-top: 130px; }
+  .menu-section[hidden] { display: none; }
+
+  /* ---------- 01 · Chef's Specialty: dark tasting rail ---------- */
+  .sig { background: var(--wine); color: #fff; padding: 104px 0 96px; overflow: hidden; }
+  .sig-head { max-width: 1320px; margin: 0 auto 48px; padding: 0 60px; display: flex; align-items: flex-end; gap: 32px; }
+  .sig-head .t { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+  .sig-head h2 { font-size: 72px; line-height: 1; font-weight: 400; letter-spacing: -.02em; margin: 0; }
+  .sig-head .sub { font-size: 19px; font-style: italic; color: rgba(255,255,255,.8); margin-top: 6px; }
+  .sig-head .zh { font-size: 20px; letter-spacing: .5em; color: rgba(255,255,255,.5); }
+  .sig-nav { display: flex; align-items: center; gap: 12px; }
+  .sig-nav button { width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(255,255,255,.3); background: none; color: #fff; font-size: 20px; cursor: pointer; transition: background .25s, border-color .25s; }
+  .sig-nav button:hover { background: #fff; border-color: #fff; color: var(--zny-prim); }
+  .sig-nav span { font-size: 14px; letter-spacing: .2em; color: rgba(255,255,255,.6); min-width: 64px; text-align: center; }
+  .rail { display: flex; gap: 28px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: max(60px, calc((100vw - 1200px) / 2)); padding: 0 60px 8px max(60px, calc((100vw - 1200px) / 2)); scrollbar-width: none; }
+  .rail::-webkit-scrollbar { display: none; }
+  .rail::after { content: ""; flex: 0 0 32px; }
+  .sig-card { all: unset; box-sizing: border-box; flex: 0 0 360px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 16px; cursor: pointer; }
+  .sig-card[hidden] { display: none; }
+  .sig-card:first-child { flex-basis: 520px; }
+  .sig-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; }
+  .sig-card .ph { height: 460px; background: var(--wine-2); }
+  .sig-card .ph::before { border-color: rgba(253,192,195,.28); }
+  .sig-card .ph-zh { color: rgba(253,192,195,.55); font-size: 40px; }
+  .sig-card .ph-code { color: rgba(255,255,255,.4); }
+  .sig-card .ph-cam { stroke: rgba(255,255,255,.35); }
+  .sig-card .big { position: absolute; left: 22px; top: 14px; z-index: 2; font-size: 80px; line-height: 1; font-weight: 700; color: transparent; -webkit-text-stroke: 1px rgba(253,192,195,.7); }
+  .sig-card:hover .ph img { transform: scale(1.05); }
+  .sig-card:hover .ph::before { inset: 18px; }
+  .sig-card .row { display: flex; align-items: baseline; gap: 14px; }
+  .sig-card .name { flex: 1; font-size: 26px; line-height: 1.15; transition: color .25s; }
+  .sig-card:hover .name { color: var(--gold); }
+  .sig-card .price { font-size: 20px; color: var(--gold); white-space: nowrap; }
+  .sig-card .zh { font-size: 15px; letter-spacing: .25em; color: rgba(255,255,255,.5); margin-top: -8px; }
+  .sig-card .desc { font-size: 17px; font-style: italic; line-height: 1.45; color: rgba(255,255,255,.72); }
+  .sig-progress { max-width: 1200px; margin: 40px auto 0; height: 1px; background: rgba(255,255,255,.16); position: relative; }
+  .sig-progress i { position: absolute; left: 0; top: -1px; height: 3px; background: var(--gold); width: 20%; transition: left .3s, width .3s; }
+
+  /* ---------- À la carte: sticky photo stage + list ---------- */
+  .carte-sec { padding: 112px 60px; }
+  .carte-sec.alt { background: var(--paper); }
+  .carte-wrap { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: 5fr 7fr; gap: 88px; align-items: start; }
+  .carte-sec.flip .carte-wrap { grid-template-columns: 7fr 5fr; }
+  .carte-sec.flip .stage { order: 2; }
+  .stage { position: sticky; top: 150px; display: flex; flex-direction: column; gap: 22px; }
+  .stage-head { display: flex; align-items: flex-end; gap: 18px; }
+  .stage-head .tt { display: flex; flex-direction: column; gap: 6px; }
+  .stage-head h2 { font-size: 44px; line-height: 1.05; font-weight: 400; margin: 0; letter-spacing: -.01em; }
+  .stage-head .zh { font-size: 17px; letter-spacing: .45em; color: var(--zny-prim); }
+  .stage .ph { height: min(500px, calc(100vh - 380px)); min-height: 300px; }
+  .stage .ph.swap > * { animation: fadeSwap .55s var(--ease-out); }
+  @keyframes fadeSwap { from { opacity: 0; transform: scale(1.03); } }
+  .stage-cap { display: flex; justify-content: space-between; gap: 16px; font-size: 15px; font-style: italic; color: var(--text-2); }
+  .stage-cap b { font-style: normal; font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--secondary-400); }
+
+  .meta-top { display: flex; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid var(--text-1); font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--secondary-400); }
+  .dish { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 4px 18px; padding: 24px 16px 24px 0; border-bottom: 1px solid var(--hairline); cursor: pointer; position: relative; transition: background .35s, padding .45s var(--ease-out); }
+  .dish[hidden] { display: none; }
+  .dish:first-child { border-top: 1px solid var(--text-1); }
+  .dish::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--zny-prim); transform: scaleY(0); transition: transform .4s var(--ease-out); }
+  .dish.on { background: rgba(190,17,39,.035); padding-left: 16px; }
+  .dish.on::before { transform: scaleY(1); }
+  .dish:focus-visible { outline: 2px solid var(--zny-prim); outline-offset: -2px; }
+  .dish .body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .dish .name { font-size: 24px; line-height: 1.2; transition: color .25s; }
+  .dish .name .zh { font-size: 15px; letter-spacing: .2em; color: var(--secondary-400); margin-left: 10px; white-space: nowrap; }
+  .dish.on .name { color: var(--zny-prim); }
+  .dish .desc { font-size: 17px; font-style: italic; line-height: 1.45; color: var(--text-2); }
+  .dish .price { font-size: 21px; font-variant-numeric: lining-nums; white-space: nowrap; padding-top: 2px; }
+  .dish .mini { display: none; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+  .tags:empty { display: none; }
+  .tag { padding: 3px 10px; border: 1px solid var(--primary-300); color: var(--zny-prim); font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+  .tag.spicy { border-color: transparent; background: var(--primary-100); }
+  .tag.soft { border-color: var(--hairline); color: var(--text-2); }
+  .sig .tag { border-color: rgba(253,192,195,.5); color: var(--gold); }
+  .sig .tag.spicy { background: rgba(255,255,255,.18); border-color: transparent; color: #fff; }
+  .sig .tag.soft { border-color: rgba(255,255,255,.2); color: rgba(255,255,255,.7); }
+
+  .reveal-r { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease-out) var(--d, 0ms), transform .8s var(--ease-out) var(--d, 0ms), background .35s, padding .45s var(--ease-out); }
+  .reveal-r.in { opacity: 1; transform: none; }
+
+  .empty { text-align: center; padding: 100px 24px; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+  .empty[hidden] { display: none; }
+
+  /* ---------- Detail view ---------- */
+  .dlg { position: fixed; inset: 0; z-index: 95; background: rgba(36,36,36,.62); backdrop-filter: blur(4px); display: grid; place-items: center; padding: 32px; opacity: 0; pointer-events: none; transition: opacity .35s var(--ease); }
+  .dlg.open { opacity: 1; pointer-events: auto; }
+  .dlg-card { position: relative; width: min(1040px, 100%); max-height: calc(100vh - 64px); background: #fff; display: grid; grid-template-columns: 1.1fr 1fr; overflow: hidden; transform: translateY(18px) scale(.98); transition: transform .5s var(--ease-out); }
+  .dlg.open .dlg-card { transform: none; }
+  .dlg-card .ph { min-height: 520px; }
+  .dlg-card .ph-zh { font-size: 64px; }
+  .dlg-body { padding: 56px 48px 32px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; }
+  .dlg-body .zh { font-size: 20px; letter-spacing: .3em; color: var(--zny-prim); }
+  .dlg-body .price { font-size: 28px; font-variant-numeric: lining-nums; }
+  .dlg-body .desc { font-size: 21px; line-height: 1.5; font-style: italic; color: var(--text-2); }
+  .dlg-file { margin-top: auto; padding-top: 20px; border-top: 1px dashed var(--hairline); font-size: 13px; color: var(--secondary-400); word-break: break-all; }
+  .dlg-file b { font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: 11px; display: block; margin-bottom: 4px; }
+  .dlg-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 8px; }
+  .dlg-nav button { height: 40px; padding: 0 16px; border: 1px solid var(--hairline); background: #fff; font: inherit; font-size: 16px; cursor: pointer; transition: border-color .25s, color .25s; }
+  .dlg-nav button:hover { border-color: var(--zny-prim); color: var(--zny-prim); }
+  .dlg-nav span { font-size: 14px; letter-spacing: .14em; color: var(--secondary-400); }
+  .dlg-x { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255,255,255,.9); font-size: 26px; line-height: 1; cursor: pointer; z-index: 2; transition: background .25s, color .25s; }
+  .dlg-x:hover { background: var(--zny-prim); color: #fff; }
+  .dlg-body.swap { animation: swapIn .45s var(--ease-out); }
+  @keyframes swapIn { from { opacity: 0; transform: translateX(12px); } }
+
+  .menu-note { text-align: center; padding: 96px 24px 120px; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+  .menu-note p { max-width: 640px; }
+
+  @media (max-width: 1100px) {
+    .m-hero { grid-template-columns: 1fr; }
+    .m-hero .txt { padding: 72px 24px 40px; }
+    .m-hero h1 { font-size: 72px; }
+    .m-hero .pic { height: 320px; }
+    .m-hero .pic::after { background: linear-gradient(180deg, var(--wine) 0, rgba(190,17,39,0) 30%); }
+    .contents { grid-template-columns: 1fr; gap: 48px; padding: 72px 24px 48px; }
+    .toc { columns: 1; }
+    .bar { padding: 0 24px; flex-wrap: wrap; gap: 0 16px; }
+    .cats { order: 2; flex-basis: 100%; }
+    .search { padding-top: 10px; width: 100%; } .search input, .search input:focus { width: 100%; }
+    .filters { padding: 24px; }
+    .sig { padding: 72px 0; }
+    .sig-head { padding: 0 24px; flex-direction: column; align-items: flex-start; }
+    .sig-head h2 { font-size: 48px; }
+    .rail { padding: 0 24px; scroll-padding-left: 24px; }
+    .sig-card, .sig-card:first-child { flex-basis: 78vw; }
+    .sig-card .ph { height: 380px; }
+    .carte-sec { padding: 72px 24px; }
+    .carte-wrap, .carte-sec.flip .carte-wrap { grid-template-columns: 1fr; gap: 28px; }
+    .carte-sec.flip .stage { order: 0; }
+    .stage { position: static; }
+    .stage .ph, .stage-cap { display: none; }
+    .dish { grid-template-columns: 76px 1fr auto; }
+    .dish .mini { display: grid; width: 76px; height: 76px; }
+    .dish .mini::before { inset: 4px; }
+    .dish .mini .ph-zh { font-size: 14px; letter-spacing: .1em; padding: 0 4px; }
+    .dish .mini .ph-code, .dish .mini .ph-cam { display: none; }
+    .dlg-card { grid-template-columns: 1fr; } .dlg-card .ph { min-height: 260px; }
+  }
+  @media (max-width: 640px) { .dish .name .zh { display: block; margin: 2px 0 0; } .dish .price { font-size: 18px; } }
+</style>
+</head>
+<body data-page="menu">
+<div class="shell">
+<main>
+  <section class="m-hero">
+    <div class="txt">
+      <h1>Menu</h1>
+      <span class="zh-name">御食園 · 川菜館</span>
+      <p class="lede">Szechuan classics and Chef Han’s signature dishes, cooked to order every day with fresh ingredients.</p>
+      <p class="note-line">Michelin Bib Gourmand, 2012 to present</p>
+    </div>
+    <div class="pic"><img src="assets/home/band2.png" alt=""></div>
+  </section>
+
+  <section class="contents">
+    <div class="note" data-reveal>
+      <h2 class="head-3" style="line-height:1.1">Contents</h2>
+      <p>Prices and availability of seasonal dishes may change. If anyone in your party has food allergies or dietary restrictions, please let your server know.</p>
+      <div class="btns">
+        <a class="btn" href="https://www.zandyrestaurant.com/wp-content/uploads/2026/05/ZY-Restaurant-Menu-%E5%BE%A1%E9%A3%9F%E5%9B%AD-%E5%B7%9D%E8%8F%9C%E9%A6%86.pdf" target="_blank" rel="noopener">Download full menu</a>
+        <a class="btn" href="order.html">Order online</a>
+      </div>
+    </div>
+    <ol class="toc" id="toc" data-reveal></ol>
+  </section>
+
+  <nav class="bar" aria-label="Menu sections">
+    <ul class="cats" id="catNav"></ul>
+    <label class="search" id="searchBox">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search dishes, 中文…" aria-label="Search the menu" autocomplete="off">
+      <button type="button" class="clear" aria-label="Clear search">×</button>
+    </label>
+  </nav>
+
+  <div class="filters" id="filters">
+    <button class="chip" data-f="all" aria-pressed="true">All dishes</button>
+    <button class="chip" data-f="pick" aria-pressed="false">Chef’s picks</button>
+    <button class="chip" data-f="spicy" aria-pressed="false">Spicy</button>
+    <button class="chip" data-f="share" aria-pressed="false">Market price &amp; sizes</button>
+    <span class="count" id="count" aria-live="polite"></span>
+  </div>
+
+  <div id="menu"></div>
+  <div class="empty" id="empty" hidden>
+    <h2 class="head-3">Nothing on the menu matches that</h2>
+    <button class="btn" type="button" id="reset">Show all dishes</button>
+  </div>
+
+  <section class="menu-note" data-reveal>
+    <h2 class="head-3">Join us at the table</h2>
+    <p class="body-24">Reserve a table for groups of four or more, or order for pickup and delivery to enjoy Z&amp;Y at home.</p>
+    <div class="btn-row"><a class="btn" href="reservations.html">Make a reservation</a><a class="btn" href="order.html">Order online</a></div>
+  </section>
+</main>
+</div>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgName">
+  <div class="dlg-card">
+    <button class="dlg-x" type="button" aria-label="Close">×</button>
+    <div class="ph" id="dlgPh"></div>
+    <div class="dlg-body" id="dlgBody">
+      <span class="eyebrow" id="dlgSec"></span>
+      <h3 class="head-3" id="dlgName" style="line-height:1.15"></h3>
+      <span class="zh" id="dlgZh"></span>
+      <span class="price" id="dlgPrice"></span>
+      <p class="desc" id="dlgDesc"></p>
+      <div class="tags" id="dlgTags"></div>
+      <div class="dlg-file"><b>Photo file</b><span id="dlgFile"></span></div>
+      <div class="dlg-nav"><button type="button" id="prev">← Previous</button><span id="pos"></span><button type="button" id="next">Next →</button></div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/menu-data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(() => {
+  const SPICY = /chili|spicy|szechuan|sichuan|peppercorn|ma po|mapo|kung pao|hot & sour|hot and sour|chong ?qing|dan dan|fish flavou?r/i;
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const pad = (n) => String(n).padStart(2, "0");
+  const cam = '<svg class="ph-cam" viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+
+  // Flatten the data once; every view, filter and the detail panel read from this list.
+  const dishes = [];
+  MENU.forEach((s, si) => s.items.forEach(([en, zh, price, desc, tags = []], i) => {
+    const sizes = tags.filter((t) => /\$/.test(t));
+    dishes.push({
+      k: dishes.length, s, si, i, en, zh, price, desc,
+      labels: tags.filter((t) => !/\$/.test(t)), sizes,
+      code: `${SECTION_CODES[s.id]}·${pad(i + 1)}`,
+      photo: photoPath(s, i, en),
+      spicy: SPICY.test(`${en} ${desc}`),
+      pick: s.id === "chefs-specialty" || tags.includes("Signature"),
+      share: price === "Seasonal" || sizes.length > 0,
+      text: `${en} ${zh} ${desc} ${s.en} ${tags.join(" ")}`.toLowerCase(),
+    });
+  }));
+
+  const photo = (d, opt = {}) => `<img src="${d.photo}" alt="${esc(d.en)}" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()">` +
+    `<span class="ph-zh">${esc(d.zh)}</span>${opt.code === false ? "" : `<span class="ph-code">${d.code}</span>`}${cam}`;
+  const tagHtml = (d) => [
+    ...d.labels.map((t) => `<span class="tag">${esc(t)}</span>`),
+    d.spicy ? '<span class="tag spicy">Spicy</span>' : "",
+    ...d.sizes.map((t) => `<span class="tag soft">${esc(t)}</span>`),
+  ].join("");
+
+  // ---- Render: chapter 01 as a dark tasting rail; the rest as a sticky photo stage beside the carte
+  const menu = document.getElementById("menu");
+  menu.innerHTML = MENU.map((s, si) => {
+    const list = dishes.filter((d) => d.si === si);
+    if (si === 0) return `
+      <section class="menu-section sig" id="${s.id}" data-si="0">
+        <div class="sig-head" data-reveal>
+          <div class="t"><h2>${esc(s.en)}</h2><span class="zh">${esc(s.zh)}</span><p class="sub">The dishes Chef Han is best known for.</p></div>
+          <div class="sig-nav"><button type="button" data-rail="-1" aria-label="Previous dishes">←</button><span id="railPos"></span><button type="button" data-rail="1" aria-label="More dishes">→</button></div>
+        </div>
+        <div class="rail" id="rail">${list.map((d) => `
+          <button class="sig-card dish-el reveal-r" type="button" data-k="${d.k}" style="--d:${d.i * 70}ms">
+            <div class="ph">${photo(d)}</div>
+            <div class="row"><span class="name">${esc(d.en)}</span><span class="price">${esc(d.price)}</span></div>
+            <span class="zh">${esc(d.zh)}</span><p class="desc">${esc(d.desc)}</p><div class="tags">${tagHtml(d)}</div>
+          </button>`).join("")}
+        </div>
+        <div class="sig-progress"><i id="railBar"></i></div>
+      </section>`;
+    const flip = si % 2 === 0;
+    return `
+      <section class="menu-section carte-sec${flip ? " alt flip" : ""}" id="${s.id}" data-si="${si}">
+        <div class="carte-wrap">
+          <aside class="stage">
+            <div class="stage-head"><div class="tt"><h2>${esc(s.en)}</h2><span class="zh">${esc(s.zh)}</span></div></div>
+            <div class="ph" data-stage></div>
+            <div class="stage-cap"><span data-stage-name></span></div>
+          </aside>
+          <div>
+            ${list.map((d) => `
+            <button class="dish dish-el reveal-r" type="button" data-k="${d.k}" style="--d:${(d.i % 6) * 50}ms">
+              <div class="ph mini">${photo(d, { code: false })}</div>
+              <div class="body"><span class="name">${esc(d.en)}<span class="zh">${esc(d.zh)}</span></span><p class="desc">${esc(d.desc)}</p><div class="tags">${tagHtml(d)}</div></div>
+              <span class="price">${esc(d.price)}</span>
+            </button>`).join("")}
+          </div>
+        </div>
+      </section>`;
+  }).join("");
+
+  document.getElementById("catNav").innerHTML = MENU.map((s) => `<li><a href="#${s.id}">${esc(s.en)}</a></li>`).join("");
+  document.getElementById("toc").innerHTML = MENU.map((s, si) => `<li><a href="#${s.id}"><span class="n">${pad(si + 1)}</span><span class="t">${esc(s.en)}</span><span class="z">${esc(s.zh)}</span><span class="c">${s.items.length}</span></a></li>`).join("");
+
+  const els = [...menu.querySelectorAll(".dish-el")];
+  const sections = [...menu.querySelectorAll(".menu-section")];
+  const catItems = [...document.querySelectorAll("#catNav li")], tocItems = [...document.querySelectorAll("#toc li")];
+
+  // ---- Photo stage: shows the hovered / focused dish of its section
+  function stage(sec, d) {
+    const ph = sec.querySelector("[data-stage]"); if (!ph || ph.dataset.k == d.k) return;
+    ph.dataset.k = d.k; ph.className = "ph"; ph.innerHTML = photo(d);
+    void ph.offsetWidth; ph.classList.add("swap");
+    sec.querySelector("[data-stage-name]").textContent = d.en;
+    sec.querySelectorAll(".dish").forEach((x) => x.classList.toggle("on", +x.dataset.k === d.k));
+  }
+  const fromRow = (e) => { const r = e.target.closest(".dish"); if (r) stage(r.closest(".menu-section"), dishes[r.dataset.k]); };
+  menu.addEventListener("mouseover", fromRow);
+  menu.addEventListener("focusin", fromRow);
+
+  // ---- Filters & search
+  let filter = "all", query = "", matches = dishes;
+  const test = { all: () => true, pick: (d) => d.pick, spicy: (d) => d.spicy, share: (d) => d.share };
+  function apply() {
+    const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+    const narrowed = filter !== "all" || terms.length > 0;
+    matches = dishes.filter((d) => test[filter](d) && terms.every((t) => d.text.includes(t)));
+    const ok = new Set(matches.map((d) => d.k));
+    els.forEach((c) => { c.hidden = !ok.has(+c.dataset.k); });
+    sections.forEach((sec, si) => {
+      const mine = dishes.filter((d) => d.si === si), hits = mine.filter((d) => ok.has(d.k));
+      sec.hidden = catItems[si].hidden = tocItems[si].hidden = hits.length === 0;
+      const cnt = sec.querySelector(".cnt"); if (cnt) cnt.textContent = narrowed ? `${hits.length} of ${mine.length}` : `${mine.length} dishes`;
+      const st = sec.querySelector("[data-stage]");
+      if (hits.length && st) { delete st.dataset.k; stage(sec, hits[0]); }
+    });
+    document.getElementById("count").textContent = narrowed ? `${matches.length} of ${dishes.length} dishes` : `${dishes.length} dishes · ${MENU.length} chapters`;
+    document.getElementById("empty").hidden = matches.length > 0;
+    rail.scrollLeft = 0; railUpdate(); spy();
+  }
+  document.querySelectorAll(".chip").forEach((c) => c.addEventListener("click", () => {
+    filter = c.dataset.f;
+    document.querySelectorAll(".chip").forEach((x) => x.setAttribute("aria-pressed", x === c));
+    apply(); toTop();
+  }));
+  const q = document.getElementById("q"), box = document.getElementById("searchBox");
+  let qt;
+  q.addEventListener("input", () => { box.classList.toggle("has", !!q.value); clearTimeout(qt); qt = setTimeout(() => { query = q.value.trim(); apply(); toTop(); }, 120); });
+  box.querySelector(".clear").addEventListener("click", () => { q.value = ""; box.classList.remove("has"); query = ""; apply(); q.focus(); });
+  document.getElementById("reset").addEventListener("click", () => { q.value = ""; box.classList.remove("has"); query = ""; document.querySelector('.chip[data-f="all"]').click(); });
+  function toTop() { const y = document.getElementById("filters").getBoundingClientRect().top + scrollY - 130; if (scrollY > y) scrollTo({ top: y }); }
+
+  // ---- Signature rail: arrows, counter, progress
+  const rail = document.getElementById("rail");
+  function railUpdate() {
+    const cs = [...rail.children].filter((c) => !c.hidden), max = rail.scrollWidth - rail.clientWidth;
+    const p = max > 0 ? rail.scrollLeft / max : 0, w = Math.min(1, rail.clientWidth / rail.scrollWidth);
+    const bar = document.getElementById("railBar"); bar.style.width = `${w * 100}%`; bar.style.left = `${p * (1 - w) * 100}%`;
+    const first = cs.findIndex((c) => c.offsetLeft + c.offsetWidth / 2 >= rail.scrollLeft + 60);
+    document.getElementById("railPos").textContent = cs.length ? `${pad(Math.max(first, 0) + 1)} / ${pad(cs.length)}` : "";
+  }
+  rail.addEventListener("scroll", railUpdate, { passive: true });
+  document.querySelectorAll("[data-rail]").forEach((b) => b.addEventListener("click", () => rail.scrollBy({ left: +b.dataset.rail * 388, behavior: "smooth" })));
+  addEventListener("resize", railUpdate);
+
+  // ---- Detail view with previous / next through the current results
+  const dlg = document.getElementById("dlg"), $ = (id) => document.getElementById(id);
+  let cur = -1, lastFocus;
+  function show(k, swap) {
+    const d = dishes[k]; cur = matches.findIndex((m) => m.k === k);
+    $("dlgPh").className = "ph"; $("dlgPh").innerHTML = photo(d, { code: false });
+    $("dlgSec").textContent = `${d.s.en} · ${d.s.zh}`;
+    $("dlgName").textContent = d.en; $("dlgZh").textContent = d.zh; $("dlgPrice").textContent = d.price;
+    $("dlgDesc").textContent = d.desc; $("dlgTags").innerHTML = tagHtml(d);
+    $("dlgFile").textContent = `${d.code.replace("·", "-")} — ${d.photo}`;
+    $("pos").textContent = `${cur + 1} / ${matches.length}`;
+    if (swap) { const b = $("dlgBody"); b.classList.remove("swap"); void b.offsetWidth; b.classList.add("swap"); }
+  }
+  const open = (k) => { lastFocus = document.activeElement; show(k); dlg.classList.add("open"); document.documentElement.style.overflow = "hidden"; dlg.querySelector(".dlg-x").focus(); };
+  const close = () => { dlg.classList.remove("open"); document.documentElement.style.overflow = ""; lastFocus && lastFocus.focus(); };
+  const step = (n) => show(matches[(cur + n + matches.length) % matches.length].k, true);
+  menu.addEventListener("click", (e) => { const c = e.target.closest(".dish-el"); if (c) open(+c.dataset.k); });
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) close(); });
+  dlg.querySelector(".dlg-x").addEventListener("click", close);
+  $("prev").addEventListener("click", () => step(-1)); $("next").addEventListener("click", () => step(1));
+  document.addEventListener("keydown", (e) => {
+    if (!dlg.classList.contains("open")) { if (e.key === "/" && document.activeElement !== q) { e.preventDefault(); q.focus(); } return; }
+    if (e.key === "Escape") close(); else if (e.key === "ArrowLeft") step(-1); else if (e.key === "ArrowRight") step(1);
+  });
+
+  // ---- Reveal on scroll
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px" });
+  els.forEach((c) => io.observe(c));
+
+  // ---- Scroll-spy + smooth jumps from the bar and the contents list
+  const links = [...document.querySelectorAll("#catNav a")];
+  function spy() {
+    let idx = -1;
+    sections.forEach((s, i) => { if (!s.hidden && s.getBoundingClientRect().top < 200) idx = i; });
+    links.forEach((a, i) => a.classList.toggle("active", i === idx));
+    const act = links[idx], ul = document.getElementById("catNav");
+    if (act && ul.scrollWidth > ul.clientWidth) ul.scrollTo({ left: act.offsetLeft - ul.clientWidth / 2 + act.offsetWidth / 2, behavior: "smooth" });
+  }
+  addEventListener("scroll", spy, { passive: true });
+  document.querySelectorAll("#catNav a, #toc a").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); document.querySelector(a.getAttribute("href")).scrollIntoView({ behavior: "smooth" }); }));
+
+  apply();
+})();
+</script>
+</body>
+</html>
