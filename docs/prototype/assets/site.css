@@ -258,3 +258,11 @@ textarea.field.tall { height: 160px; }
   .footer { padding: 56px 24px 32px; }
   .row-2 { flex-direction: column; }
 }
+
+/* Concept label (outer project layer) */
+.concept-note { position: fixed; left: 20px; bottom: 20px; z-index: 900; display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 999px; background: rgba(17,17,17,.92); color: rgba(255,255,255,.8); font: 400 13px/1.2 system-ui, -apple-system, sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+.concept-note i { width: 7px; height: 7px; border-radius: 50%; background: var(--zny-prim); flex: none; }
+.concept-note b { font-weight: 600; color: #fff; }
+.concept-note em { font-style: normal; color: #fff; padding-left: 10px; margin-left: 2px; border-left: 1px solid rgba(255,255,255,.3); }
+.concept-note:hover em { text-decoration: underline; }
+@media (max-width: 700px) { .concept-note { left: 12px; right: 12px; bottom: 12px; justify-content: center; } .concept-note span { display: none; } .concept-note em { border: 0; padding: 0; } .concept-note em::before { content: "Design concept · "; } }

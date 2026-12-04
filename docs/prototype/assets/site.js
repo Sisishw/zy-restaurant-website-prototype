@@ -61,7 +61,7 @@
         <img class="awards" src="assets/home/awards.png" alt="Awards: Michelin Bib Gourmand, Thrillist, Lonely Planet, SF Standard, OpenTable, SF Chronicle Top 100, The Infatuation, Yelp">
       </div>
       <nav class="footer-nav" aria-label="Footer">${PAGES.map(([l, h]) => `<a href="${h}">${l}</a>`).join("")}</nav>
-      <form class="footer-signup" data-toast="Thanks for signing up!">
+      <form class="footer-signup" data-toast="Design concept: sign-up isn’t connected">
         <div class="title">Stay informed</div>
         <input type="text" placeholder="First Name" aria-label="First Name">
         <input type="text" placeholder="Last Name" aria-label="Last Name">
@@ -83,6 +83,16 @@
       </div>
     </div>`;
   shell.append(footer);
+
+  // Concept label: shown on every page so visitors know this is a design prototype, not the official site.
+  // Hidden only inside the project page's preview frames.
+  if (window.self === window.top) {
+    const note = document.createElement("a");
+    note.className = "concept-note";
+    note.href = "../index.html";
+    note.innerHTML = `<i></i><span><b>Design concept</b> · Not the official Z&amp;Y Restaurant website</span><em>Project overview</em>`;
+    document.body.append(note);
+  }
 
   // Toast
   const toast = document.createElement("div");

@@ -19,16 +19,17 @@
 <body data-page="checkout">
 <div class="shell">
 <main>
-  <form class="checkout" data-toast="Payment received — thank you! (prototype)">
+  <form class="checkout" data-toast="Payments are turned off in this design concept">
     <h1 class="head-3 center">Checkout</h1>
     <div class="pm"><span class="subhead">Payment Method</span><img src="assets/icons/cards.png" alt="Discover, American Express, Visa, Mastercard"></div>
 
     <div class="form form-group">
       <span class="subhead">Credit Card Details</span>
-      <label for="cn">Full Name</label><input class="field" id="cn" autocomplete="off">
-      <label for="cc">Card Number</label><input class="field" id="cc" inputmode="numeric" autocomplete="off">
-      <label for="ce">Card Expiration</label><input class="field" id="ce" placeholder="MM / YY" autocomplete="off">
-      <label for="cv">Card Security Code</label><input class="field" id="cv" inputmode="numeric" autocomplete="off">
+      <p class="body-3" style="color:var(--zny-prim)">Design concept: card payments are turned off. Please don’t enter real card details.</p>
+      <label for="cn">Full Name</label><input class="field" id="cn" autocomplete="off" disabled placeholder="Disabled in prototype">
+      <label for="cc">Card Number</label><input class="field" id="cc" autocomplete="off" disabled placeholder="Disabled in prototype">
+      <label for="ce">Card Expiration</label><input class="field" id="ce" autocomplete="off" disabled placeholder="Disabled in prototype">
+      <label for="cv">Card Security Code</label><input class="field" id="cv" autocomplete="off" disabled placeholder="Disabled in prototype">
     </div>
     <div class="form form-group">
       <span class="subhead">Billing Address</span>
