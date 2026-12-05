@@ -16,7 +16,7 @@
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--serif); -webkit-font-smoothing: antialiased; }
   a { color: inherit; text-decoration: none; }
-  img { display: block; max-width: 100%; }
+  img { display: block; max-width: 100%; height: auto; }
   .wrap { max-width: 1240px; margin: 0 auto; padding: 0 48px; }
 
   /* Project bar: the outer layer, clearly separate from the restaurant site */
@@ -81,6 +81,58 @@
   .card ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 18px; line-height: 1.45; color: var(--ink-2); }
   .card li b { display: block; font-weight: 600; color: var(--ink); }
 
+  /* Approach */
+  .reasons { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 64px; border-top: 1px solid var(--line); }
+  .reason { display: grid; grid-template-columns: 56px 1fr; gap: 8px 16px; padding: 36px 0; border-bottom: 1px solid var(--line); }
+  .reason .n { font-family: var(--sans); font-size: 13px; font-weight: 500; color: var(--red); padding-top: 8px; }
+  .reason h3 { margin: 0; font-size: 28px; line-height: 1.2; font-weight: 400; }
+  .reason p { grid-column: 2; margin: 0; font-size: 18px; line-height: 1.6; color: var(--ink-2); }
+  .reason p b { color: var(--ink); font-weight: 600; }
+
+  /* Palette and type scale */
+  .palette { display: flex; flex-direction: column; gap: 22px; }
+  .ramp-row { display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 16px; }
+  .ramp-row > span { font-family: var(--sans); font-size: 12px; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+  .ramp { display: grid; grid-template-columns: repeat(7, 1fr); border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
+  .ramp i { height: 56px; position: relative; }
+  .ramp i::after { content: attr(data-hex); position: absolute; left: 8px; bottom: 6px; font-family: var(--sans); font-style: normal; font-size: 10px; letter-spacing: .02em; color: rgba(17,17,17,.6); }
+  .ramp i.dk::after { color: rgba(255,255,255,.75); }
+  .ds-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 32px; }
+  .scale { display: flex; flex-direction: column; }
+  .scale div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .scale div:last-child { border-bottom: 0; }
+  .scale span { font-family: var(--sans); font-size: 11px; color: var(--muted); white-space: nowrap; }
+
+  /* Figma hand-off */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 48px; }
+  .stats div { padding: 28px 0 26px; }
+  .stats div + div { padding-left: 28px; border-left: 1px solid var(--line); }
+  .stats b { display: block; font-size: 52px; line-height: 1; font-weight: 400; color: var(--red); }
+  .stats span { display: block; margin-top: 10px; font-family: var(--sans); font-size: 13px; color: var(--ink-2); }
+  .fig { margin: 0; background: #2c2c2c; border-radius: 12px; overflow: hidden; box-shadow: 0 30px 80px -30px rgba(0,0,0,.45); }
+  .fig-bar { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 16px; background: #2c2c2c; border-bottom: 1px solid #3d3d3d; font-family: var(--sans); font-size: 12px; color: #b3b3b3; }
+  .fig-bar b { color: #fff; font-weight: 500; }
+  .fig-bar .pages { margin-left: auto; display: flex; gap: 4px; }
+  .fig-bar .pages span { padding: 5px 10px; border-radius: 5px; }
+  .fig-bar .pages span.on { background: #3d3d3d; color: #fff; }
+  .fig-canvas { display: block; background: #1e1e1e; padding: 28px; }
+  .fig-canvas img { margin: 0 auto; border-radius: 4px; cursor: zoom-in; }
+  .fig figcaption { display: flex; justify-content: space-between; gap: 24px; padding: 16px 20px; background: #fff; border-top: 1px solid var(--line); font-family: var(--sans); font-size: 13px; color: var(--ink-2); }
+  .fig figcaption b { color: var(--ink); font-weight: 500; }
+  .fig-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 32px; align-items: start; }
+  .fig-pair .fig-canvas img { width: 100%; }
+  .comp { margin-top: 32px; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; font-family: var(--sans); font-size: 13px; }
+  .tabs button { font: inherit; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink-2); cursor: pointer; transition: all .2s; }
+  .tabs button:hover { border-color: var(--ink); color: var(--ink); }
+  .tabs button[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .comp .fig-canvas { min-height: 360px; display: flex; align-items: center; }
+  .comp .fig-canvas img { max-height: 680px; width: auto; max-width: 100%; object-fit: contain; }
+  .handoff { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 48px; }
+  .handoff div { border-top: 2px solid var(--ink); padding-top: 16px; }
+  .handoff b { display: block; font-size: 22px; font-weight: 400; margin-bottom: 6px; }
+  .handoff p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--ink-2); }
+
   /* Disclaimer and footer */
   .notice { margin: 112px 0 0; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--red); border-radius: 10px; padding: 28px 32px; display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: start; }
   .notice .eyebrow { padding-top: 4px; }
@@ -90,7 +142,10 @@
   @media (max-width: 900px) {
     .wrap { padding: 0 20px; }
     .cover { padding: 72px 0 48px; } .cover h1 { font-size: 52px; } .cover .lede { font-size: 19px; }
-    .head, .pages, .system { grid-template-columns: 1fr; }
+    .head, .pages, .system, .reasons, .ds-grid, .fig-pair, .handoff { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr 1fr; } .stats div + div { padding-left: 0; border-left: 0; } .stats b { font-size: 40px; }
+    .ramp-row { grid-template-columns: 1fr; gap: 8px; } .ramp i::after { display: none; }
+    .fig-bar .pages { display: none; } .fig-canvas { padding: 12px; }
     .head h2 { font-size: 36px; }
     .more { grid-template-columns: 1fr; } .more a { padding-left: 4px !important; }
     .notice { grid-template-columns: 1fr; }
@@ -112,6 +167,7 @@
   <div class="cta">
     <a class="btn solid" href="prototype/index.html">Explore the prototype</a>
     <a class="btn" href="#pages">See the pages</a>
+    <a class="btn" href="#figma">Design system &amp; Figma</a>
   </div>
 </header>
 
@@ -142,34 +198,101 @@
     </nav>
   </section>
 
-  <section class="block">
+  <section class="block" id="approach">
     <div class="head">
-      <div><span class="eyebrow">Design system</span><h2>Color, type and principles</h2></div>
-      <p>The redesign keeps Z&amp;Y’s own red and pairs it with white, warm greys and a classic serif for a calm, fine-dining feel.</p>
+      <div><span class="eyebrow">Approach</span><h2>Why it looks this way</h2></div>
+      <p>The brief was to make Z&amp;Y’s site feel as considered as the cooking, without losing the history and character guests already know. Each decision below answers a problem with the current site.</p>
     </div>
-    <div class="system">
+    <div class="reasons">
+      <div class="reason"><span class="n">01</span><h3>Keep the brand, raise the finish</h3><p>Z&amp;Y’s red is part of the restaurant’s identity, so it stays exactly as it is. <b>Generous white space, warm greys and a classic serif</b> let it read like a fine-dining menu rather than a takeout flyer.</p></div>
+      <div class="reason"><span class="n">02</span><h3>A menu built for choosing</h3><p>98 dishes in 11 sections were hard to scan. The new menu opens with <b>Chef’s Specialty</b>, then a contents list, a sticky category bar, spicy and vegetarian filters, and search in English or Chinese.</p></div>
+      <div class="reason"><span class="n">03</span><h3>History, shown in full</h3><p>The gallery records presidents and ministers who dined with Chef Han. <b>Photos keep their original shape and are never cropped</b>, laid out in staggered columns with a caption and category under each.</p></div>
+      <div class="reason"><span class="n">04</span><h3>One grid, every page</h3><p>All content sits on <b>a 12-column grid, 1200px wide</b>. The same white header, footer, buttons and section labels repeat on every page, so the site feels like one place.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="system">
+    <div class="head">
+      <div><span class="eyebrow">Design system</span><h2>Color and type</h2></div>
+      <p>Three seven-step ramps built around Z&amp;Y red, and one serif family in a fixed type scale. The same tokens drive the Figma file and the prototype’s code.</p>
+    </div>
+    <div class="ds-grid">
       <div class="card">
-        <h3>Color</h3>
-        <div class="swatches">
-          <div class="sw"><i style="background:#be1127"></i>Z&amp;Y Red<br>#BE1127</div>
-          <div class="sw"><i style="background:#800817"></i>Deep red<br>#800817</div>
-          <div class="sw"><i style="background:#f1f0f0"></i>Grey<br>#F1F0F0</div>
-          <div class="sw"><i style="background:#ffffff"></i>White<br>#FFFFFF</div>
+        <h3>Color tokens</h3>
+        <div class="palette">
+          <div class="ramp-row"><span>Primary</span><div class="ramp"><i style="background:#feeded" data-hex="#FEEDED"></i><i style="background:#fdc0c3" data-hex="#FDC0C3"></i><i style="background:#fb858b" data-hex="#FB858B"></i><i style="background:#fb2c41" data-hex="#FB2C41" class="dk"></i><i style="background:#be1127" data-hex="#BE1127" class="dk"></i><i style="background:#800817" data-hex="#800817" class="dk"></i><i style="background:#460208" data-hex="#460208" class="dk"></i></div></div>
+          <div class="ramp-row"><span>Secondary</span><div class="ramp"><i style="background:#ffffff" data-hex="#FFFFFF"></i><i style="background:#d6d6d6" data-hex="#D6D6D6"></i><i style="background:#afafaf" data-hex="#AFAFAF"></i><i style="background:#898989" data-hex="#898989"></i><i style="background:#656565" data-hex="#656565" class="dk"></i><i style="background:#434343" data-hex="#434343" class="dk"></i><i style="background:#242424" data-hex="#242424" class="dk"></i></div></div>
+          <div class="ramp-row"><span>Grey</span><div class="ramp"><i style="background:#f1f0f0" data-hex="#F1F0F0"></i><i style="background:#d2cfcf" data-hex="#D2CFCF"></i><i style="background:#aea7a7" data-hex="#AEA7A7"></i><i style="background:#8d8080" data-hex="#8D8080"></i><i style="background:#685d5d" data-hex="#685D5D" class="dk"></i><i style="background:#443c3c" data-hex="#443C3C" class="dk"></i><i style="background:#231e1e" data-hex="#231E1E" class="dk"></i></div></div>
+        </div>
+        <div class="type-b">Red 500 is the brand color, used for heading accents, active states and the full-width bands. Greys carry surfaces and photo placeholders; secondary greys carry text and lines.</div>
+      </div>
+      <div class="card">
+        <h3>Type scale · Crimson Text</h3>
+        <div class="scale">
+          <div><span style="font-size:inherit;font-family:var(--serif);color:var(--ink);font-size:44px;line-height:1.1">Head 1</span><span>64 / 115%</span></div>
+          <div><span style="font-family:var(--serif);color:var(--ink);font-size:34px;line-height:1.1">Head 3</span><span>48 / 180%</span></div>
+          <div><span style="font-family:var(--serif);color:var(--ink);font-size:26px;letter-spacing:.04em;text-transform:uppercase">Caps</span><span>40 / auto</span></div>
+          <div><span style="font-family:var(--serif);color:var(--ink);font-size:22px">Body 1</span><span>32 / 180%</span></div>
+          <div><span style="font-family:var(--serif);color:var(--ink);font-size:19px;font-style:italic">Head caption</span><span>24 / 115%</span></div>
+          <div><span style="font-family:var(--serif);color:var(--ink);font-size:17px">Body 3</span><span>20 / 180%</span></div>
+          <div><span style="font-family:var(--serif);color:var(--ink);font-size:15px;font-weight:600">Link</span><span>16 / 115%</span></div>
+          <div><span style="font-family:var(--serif);color:var(--ink-2);font-size:13px">Body tiny · 御食園</span><span>12 / 115%</span></div>
         </div>
       </div>
-      <div class="card">
-        <h3>Typography</h3>
-        <div class="type-a">Aa 御食園</div>
-        <div class="type-b">Crimson Text for headings and body; wide, uppercase labels for small navigation and section names.</div>
+    </div>
+  </section>
+
+  <section class="block" id="figma">
+    <div class="head">
+      <div><span class="eyebrow">Figma file</span><h2>Ready for hand-off</h2></div>
+      <p>Every screen in the prototype also lives in Figma, built with auto layout from shared components, color variables and text styles. Where a page was redesigned, the earlier version sits beside the new one for comparison.</p>
+    </div>
+    <div class="stats">
+      <div><b>21</b><span>Screens, including menu-open states</span></div>
+      <div><b>33</b><span>Components and variant sets</span></div>
+      <div><b>24</b><span>Color variables</span></div>
+      <div><b>14</b><span>Text styles</span></div>
+    </div>
+
+    <figure class="fig">
+      <div class="fig-bar"><span>Z&amp;Y Web Redesign /</span><b>Design</b><span class="pages"><span>Colors &amp; Typography</span><span>Components</span><span class="on">Design</span></span></div>
+      <a class="fig-canvas" href="assets/figma/screens-overview.jpg" target="_blank" rel="noopener"><img src="assets/figma/screens-overview.jpg" alt="Overview of every screen in the Figma file" loading="lazy" width="2131" height="2400"></a>
+      <figcaption><span><b>All screens.</b> Home, About, Menu, Gallery, Press, Reservations, Order, Gift Cards, Careers and Contact, each with its menu-open state.</span><span>Click to enlarge</span></figcaption>
+    </figure>
+
+    <div class="fig-pair">
+      <figure class="fig">
+        <div class="fig-bar"><b>Colors</b></div>
+        <a class="fig-canvas" href="assets/figma/colors.png" target="_blank" rel="noopener"><img src="assets/figma/colors.png" alt="Color variables page in Figma" loading="lazy"></a>
+        <figcaption><span><b>Color variables.</b> Every swatch is bound to its variable.</span><span>Enlarge</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="fig-bar"><b>Typography</b></div>
+        <a class="fig-canvas" href="assets/figma/typography.jpg" target="_blank" rel="noopener"><img src="assets/figma/typography.jpg" alt="Text styles page in Figma" loading="lazy"></a>
+        <figcaption><span><b>Text styles.</b> Fourteen styles, largest to smallest.</span><span>Enlarge</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="comp">
+      <div class="tabs" role="tablist" aria-label="Component groups">
+        <button role="tab" aria-selected="true" data-img="assets/figma/menu-components.png" data-cap="Menu. Contents item, dish row with tags, Chef’s Specialty card and photo placeholders.">Menu</button>
+        <button role="tab" aria-selected="false" data-img="assets/figma/buttons-forms.png" data-cap="Buttons, links and forms. Light versions are made for the red bands.">Buttons &amp; forms</button>
+        <button role="tab" aria-selected="false" data-img="assets/figma/labels-tags.png" data-cap="Labels and tags. Section eyebrows and dish tags for white and red surfaces.">Labels &amp; tags</button>
+        <button role="tab" aria-selected="false" data-img="assets/figma/navigation.png" data-cap="Navigation. Drawer menu, menu item states and footer links.">Navigation</button>
+        <button role="tab" aria-selected="false" data-img="assets/figma/page-components.jpg" data-cap="About, Gallery and Press. Facts, gallery photos, press releases and news cards.">About, Gallery &amp; Press</button>
       </div>
-      <div class="card">
-        <h3>Principles</h3>
-        <ul>
-          <li><b>Built on a grid</b>A 12-column layout keeps every page aligned.</li>
-          <li><b>Photos at their own shape</b>Gallery images are never cropped.</li>
-          <li><b>A quiet white header</b>Matches the logo’s white background.</li>
-        </ul>
-      </div>
+      <figure class="fig">
+        <div class="fig-bar"><span>Z&amp;Y Web Redesign /</span><b>Components</b></div>
+        <a class="fig-canvas" id="comp-link" href="assets/figma/menu-components.png" target="_blank" rel="noopener"><img id="comp-img" src="assets/figma/menu-components.png" alt="Menu components in Figma" loading="lazy"></a>
+        <figcaption><span id="comp-cap"><b>Menu.</b> Contents item, dish row with tags, Chef’s Specialty card and photo placeholders.</span><span>Click to enlarge</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="handoff">
+      <div><b>Cover</b><p>Project title and the agreed direction.</p></div>
+      <div><b>Colors &amp; Typography</b><p>Variables and text styles, matching the site’s CSS tokens.</p></div>
+      <div><b>Components</b><p>Seven labelled groups, each with its states and variants.</p></div>
+      <div><b>Design</b><p>All screens at 1440px, with earlier versions kept alongside.</p></div>
     </div>
   </section>
 
@@ -191,6 +314,16 @@
   // Load the tile previews only when they scroll near
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const f = e.target; f.src = f.dataset.src; io.unobserve(f); } }), { rootMargin: '400px' });
   document.querySelectorAll('iframe[data-src]').forEach(f => io.observe(f));
+  // Component tabs
+  const tabs = document.querySelectorAll('.tabs button');
+  tabs.forEach(b => b.addEventListener('click', () => {
+    tabs.forEach(t => t.setAttribute('aria-selected', t === b));
+    const [title, ...rest] = b.dataset.cap.split('. ');
+    document.getElementById('comp-img').src = b.dataset.img;
+    document.getElementById('comp-img').alt = title + ' components in Figma';
+    document.getElementById('comp-link').href = b.dataset.img;
+    document.getElementById('comp-cap').innerHTML = '<b>' + title + '.</b> ' + rest.join('. ');
+  }));
 </script>
 </body>
 </html>
