@@ -12,7 +12,7 @@
 
   /* ---------- Hero: split panel ---------- */
   .m-hero { display: grid; grid-template-columns: 5fr 7fr; min-height: 640px; background: var(--wine); color: #fff; overflow: hidden; }
-  .m-hero .txt { padding: 96px 64px 72px 60px; display: flex; flex-direction: column; justify-content: flex-end; gap: 18px; }
+  .m-hero .txt { padding: 120px 72px 88px var(--gutter); display: flex; flex-direction: column; justify-content: flex-end; gap: 18px; }
   .m-hero h1 { font-size: 104px; line-height: .95; font-weight: 400; letter-spacing: -.03em; margin: 0; }
   .m-hero .zh-name { font-size: 22px; letter-spacing: .4em; color: rgba(255,255,255,.8); }
   .m-hero .lede { font-size: 22px; line-height: 1.45; color: rgba(255,255,255,.85); max-width: 420px; margin-top: 12px; }
@@ -23,7 +23,7 @@
   .m-hero .pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--wine) 0, rgba(190,17,39,0) 28%); }
 
   /* ---------- Contents (table of contents) ---------- */
-  .contents { max-width: 1320px; margin: 0 auto; padding: 112px 60px 72px; display: grid; grid-template-columns: 4fr 7fr; gap: 96px; }
+  .contents { max-width: 1440px; margin: 0 auto; padding: 136px var(--gutter) 88px; display: grid; grid-template-columns: 4fr 7fr; gap: 96px; }
   .contents .note { display: flex; flex-direction: column; gap: 24px; }
   .contents .note p { font-size: 20px; line-height: 1.55; color: var(--text-2); }
   .contents .note .btns { display: flex; gap: 12px; flex-wrap: wrap; }
@@ -38,7 +38,18 @@
   .toc li[hidden] { display: none; }
 
   /* ---------- Sticky bar: categories + search ---------- */
-  .bar { position: sticky; top: 64px; z-index: 30; background: #fff; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); display: flex; align-items: center; gap: 24px; padding: 0 60px; }
+  .bar { position: sticky; top: 64px; z-index: 30; background: #fff; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); display: flex; align-items: center; gap: 28px; padding: 0 var(--gutter); transition: top .35s var(--ease-out); }
+  .bar-top { display: contents; }
+  .mode { order: 0; flex: none; display: inline-flex; padding: 3px; border: 1px solid var(--hairline); border-radius: 999px; background: #fff; }
+  .mode button { height: 38px; padding: 0 18px; border: 0; border-radius: 999px; background: none; font: inherit; font-size: 16px; color: var(--text-2); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background .25s, color .25s; }
+  .mode button span { font-size: 12px; letter-spacing: .2em; color: inherit; opacity: .75; }
+  .mode button[aria-selected="true"] { background: var(--text-1); color: #fff; }
+  .mode button:not([aria-selected="true"]):hover { color: var(--zny-prim); }
+  .mode button:focus-visible { outline: 2px solid var(--zny-prim); outline-offset: 2px; }
+  .cats { order: 1; }
+  .search { order: 2; }
+  .search-field { position: relative; display: flex; align-items: center; }
+  .search input::-webkit-search-cancel-button, .search input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
   .cats { flex: 1; min-width: 0; list-style: none; margin: 0; padding: 0; display: flex; gap: 24px; overflow-x: auto; scrollbar-width: none; }
   .cats::-webkit-scrollbar { display: none; }
   .cats a { position: relative; display: block; padding: 20px 0 18px; white-space: nowrap; font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--text-2); transition: color .25s; }
@@ -46,20 +57,20 @@
   .cats a:hover, .cats a.active { color: var(--zny-prim); }
   .cats a.active::after { transform: scaleX(1); }
   .cats li[hidden] { display: none; }
-  .search { position: relative; display: flex; align-items: center; flex-shrink: 0; }
+  .search { position: relative; display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
   .search svg { position: absolute; left: 12px; width: 15px; height: 15px; stroke: var(--secondary-400); pointer-events: none; }
   .search input { width: 220px; height: 38px; padding: 0 30px 0 34px; border: 1px solid var(--hairline); border-radius: 999px; font: inherit; font-size: 16px; background: #fff; transition: border-color .25s, box-shadow .25s, width .4s var(--ease-out); }
   .search input:focus { outline: none; border-color: var(--zny-prim); box-shadow: 0 0 0 3px rgba(190,17,39,.12); width: 260px; }
-  .search .clear { position: absolute; right: 8px; width: 22px; height: 22px; border: 0; background: none; cursor: pointer; color: var(--secondary-400); font-size: 18px; line-height: 1; display: none; }
-  .search.has .clear { display: block; }
-
-  .filters { max-width: 1320px; margin: 0 auto; padding: 28px 60px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .filters .lbl { font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--secondary-400); margin-right: 6px; }
-  .chip { height: 36px; padding: 0 18px; border: 1px solid var(--hairline); border-radius: 999px; background: #fff; font: inherit; font-size: 16px; color: var(--text-1); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: border-color .25s, background .25s, color .25s; }
-  .chip:hover { border-color: var(--zny-prim); color: var(--zny-prim); }
-  .chip[aria-pressed="true"] { background: var(--zny-prim); border-color: var(--zny-prim); color: #fff; }
-  .chip .n { font-size: 13px; opacity: .65; }
-  .filters .count { margin-left: auto; font-size: 16px; font-style: italic; color: var(--text-2); }
+  .search .clear { position: absolute; right: 6px; width: 28px; height: 28px; border: 0; background: none; cursor: pointer; color: var(--secondary-400); font-size: 18px; line-height: 1; display: none; }
+  .search.has .clear { display: grid; place-items: center; }
+  .search-open, .search-close { display: none; }
+  .stage-head .cnt { margin-left: auto; font-size: 15px; font-style: italic; color: var(--text-2); white-space: nowrap; }
+  .wine-top { padding-bottom: 0; }
+  .wine-top .wine-intro { padding-bottom: 64px; }
+  .wine-body { padding-top: 0; }
+  .wine-cat { scroll-margin-top: 140px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .cats a:focus-visible, .search-open:focus-visible, .search-close:focus-visible, .dlg-nav button:focus-visible, .dlg-x:focus-visible { outline: 2px solid var(--zny-prim); outline-offset: 2px; }
 
   /* ---------- Shared photo slot / placeholder ---------- */
   .ph { position: relative; overflow: hidden; background: #f1f0f0 radial-gradient(circle at 30% 20%, #fff 0, transparent 60%); display: grid; place-items: center; }
@@ -73,16 +84,16 @@
 
   /* ---------- 01 · Chef's Specialty: dark tasting rail ---------- */
   .sig { background: var(--wine); color: #fff; padding: 104px 0 96px; overflow: hidden; }
-  .sig-head { max-width: 1320px; margin: 0 auto 48px; padding: 0 60px; display: flex; align-items: flex-end; gap: 32px; }
+  .sig-head { max-width: 1440px; margin: 0 auto 56px; padding: 0 var(--gutter); display: flex; align-items: flex-end; gap: 32px; }
   .sig-head .t { flex: 1; display: flex; flex-direction: column; gap: 10px; }
   .sig-head h2 { font-size: 72px; line-height: 1; font-weight: 400; letter-spacing: -.02em; margin: 0; }
   .sig-head .sub { font-size: 19px; font-style: italic; color: rgba(255,255,255,.8); margin-top: 6px; }
-  .sig-head .zh { font-size: 20px; letter-spacing: .5em; color: rgba(255,255,255,.5); }
+  .sig-head .zh { font-size: 20px; letter-spacing: .5em; color: rgba(255,255,255,.78); }
   .sig-nav { display: flex; align-items: center; gap: 12px; }
   .sig-nav button { width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(255,255,255,.3); background: none; color: #fff; font-size: 20px; cursor: pointer; transition: background .25s, border-color .25s; }
   .sig-nav button:hover { background: #fff; border-color: #fff; color: var(--zny-prim); }
   .sig-nav span { font-size: 14px; letter-spacing: .2em; color: rgba(255,255,255,.6); min-width: 64px; text-align: center; }
-  .rail { display: flex; gap: 28px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: max(60px, calc((100vw - 1200px) / 2)); padding: 0 60px 8px max(60px, calc((100vw - 1200px) / 2)); scrollbar-width: none; }
+  .rail { display: flex; gap: 28px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: max(var(--gutter), calc((100vw - 1440px) / 2 + var(--gutter))); padding: 0 var(--gutter) 8px max(var(--gutter), calc((100vw - 1440px) / 2 + var(--gutter))); scrollbar-width: none; }
   .rail::-webkit-scrollbar { display: none; }
   .rail::after { content: ""; flex: 0 0 32px; }
   .sig-card { all: unset; box-sizing: border-box; flex: 0 0 360px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 16px; cursor: pointer; }
@@ -101,15 +112,15 @@
   .sig-card .name { flex: 1; font-size: 26px; line-height: 1.15; transition: color .25s; }
   .sig-card:hover .name { color: var(--gold); }
   .sig-card .price { font-size: 20px; color: var(--gold); white-space: nowrap; }
-  .sig-card .zh { font-size: 15px; letter-spacing: .25em; color: rgba(255,255,255,.5); margin-top: -8px; }
+  .sig-card .zh { font-size: 15px; letter-spacing: .25em; color: rgba(255,255,255,.78); margin-top: -8px; }
   .sig-card .desc { font-size: 17px; font-style: italic; line-height: 1.45; color: rgba(255,255,255,.72); }
-  .sig-progress { max-width: 1200px; margin: 40px auto 0; height: 1px; background: rgba(255,255,255,.16); position: relative; }
+  .sig-progress { width: min(calc(100% - 2 * var(--gutter)), calc(1440px - 2 * var(--gutter))); margin: 40px auto 0; height: 1px; background: rgba(255,255,255,.16); position: relative; }
   .sig-progress i { position: absolute; left: 0; top: -1px; height: 3px; background: var(--gold); width: 20%; transition: left .3s, width .3s; }
 
   /* ---------- À la carte: sticky photo stage + list ---------- */
-  .carte-sec { padding: 112px 60px; }
+  .carte-sec { padding: 136px var(--gutter); }
   .carte-sec.alt { background: var(--paper); }
-  .carte-wrap { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: 5fr 7fr; gap: 88px; align-items: start; }
+  .carte-wrap { max-width: calc(1440px - 2 * var(--gutter)); margin: 0 auto; display: grid; grid-template-columns: 5fr 7fr; gap: 88px; align-items: start; }
   .carte-sec.flip .carte-wrap { grid-template-columns: 7fr 5fr; }
   .carte-sec.flip .stage { order: 2; }
   .stage { position: sticky; top: 150px; display: flex; flex-direction: column; gap: 22px; }
@@ -154,11 +165,12 @@
   .empty[hidden] { display: none; }
 
   /* ---------- Detail view ---------- */
-  .dlg { position: fixed; inset: 0; z-index: 95; background: rgba(36,36,36,.62); backdrop-filter: blur(4px); display: grid; place-items: center; padding: 32px; opacity: 0; pointer-events: none; transition: opacity .35s var(--ease); }
+  .dlg { position: fixed; inset: 0; z-index: 970; background: rgba(36,36,36,.62); backdrop-filter: blur(4px); display: grid; place-items: center; padding: 32px; opacity: 0; pointer-events: none; transition: opacity .35s var(--ease); }
   .dlg.open { opacity: 1; pointer-events: auto; }
-  .dlg-card { position: relative; width: min(1040px, 100%); max-height: calc(100vh - 64px); background: #fff; display: grid; grid-template-columns: 1.1fr 1fr; overflow: hidden; transform: translateY(18px) scale(.98); transition: transform .5s var(--ease-out); }
+  /* Every dish opens in the same size card, centred on screen; long text scrolls inside it */
+  .dlg-card { position: relative; width: min(1040px, 100%); height: min(600px, calc(100vh - 64px)); background: #fff; display: grid; grid-template-columns: 1.1fr 1fr; overflow: hidden; transform: translateY(18px) scale(.98); transition: transform .5s var(--ease-out); }
   .dlg.open .dlg-card { transform: none; }
-  .dlg-card .ph { min-height: 520px; }
+  .dlg-card .ph { height: 100%; min-height: 0; }
   .dlg-card .ph-zh { font-size: 64px; }
   .dlg-body { padding: 56px 48px 32px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; }
   .dlg-body .zh { font-size: 20px; letter-spacing: .3em; color: var(--zny-prim); }
@@ -178,6 +190,53 @@
   .menu-note { text-align: center; padding: 96px 24px 120px; display: flex; flex-direction: column; align-items: center; gap: 24px; }
   .menu-note p { max-width: 640px; }
 
+  [data-view][hidden] { display: none; }
+
+  /* ---------- Order controls inside rows and cards ---------- */
+  .hit { all: unset; cursor: pointer; }
+  .hit::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+  .dish:has(.hit:focus-visible), .sig-card:has(.hit:focus-visible) { outline: 2px solid var(--zny-prim); outline-offset: -2px; }
+  .sig-card:has(.hit:focus-visible) { outline-color: var(--gold); outline-offset: 6px; }
+  .sig-card { position: relative; }
+  .dish .side { display: flex; flex-direction: column; align-items: flex-end; }
+  .dlg-mp { margin: 0; padding: 16px 18px; background: var(--paper); font-size: 17px; line-height: 1.45; color: var(--text-2); }
+  .dlg-mp[hidden] { display: none; }
+  .dlg-mp a { color: var(--zny-prim); white-space: nowrap; }
+
+  /* ---------- Wine list ---------- */
+  .wine { max-width: 1440px; margin: 0 auto; padding: 120px var(--gutter) 48px; }
+  .wine-intro { display: grid; grid-template-columns: 4fr 7fr; gap: 96px; padding-bottom: 72px; }
+  .wine-intro h2 { margin: 0; font-size: 64px; line-height: 1; font-weight: 400; letter-spacing: -.02em; }
+  .wine-intro .zh { display: block; margin-top: 14px; font-size: 18px; letter-spacing: .5em; color: var(--zny-prim); }
+  .wine-intro p { margin: 0; font-size: 20px; line-height: 1.55; color: var(--text-2); }
+  .wine-notes { display: flex; flex-direction: column; gap: 18px; }
+  .wine-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; margin: 0; }
+  .wine-facts div { padding: 14px 0; border-top: 1px solid var(--hairline); }
+  .wine-facts dt { font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--secondary-400); }
+  .wine-facts dd { margin: 4px 0 0; font-size: 18px; line-height: 1.4; }
+  .wine-cat { display: grid; grid-template-columns: 4fr 7fr; gap: 96px; padding: 56px 0; border-top: 1px solid var(--text-1); }
+  .wine-cat .hd { align-self: start; position: sticky; top: 100px; display: flex; flex-direction: column; gap: 8px; }
+  .wine-cat h3 { margin: 0; font-size: 40px; line-height: 1.05; font-weight: 400; }
+  .wine-cat .hd .zh { font-size: 16px; letter-spacing: .45em; color: var(--zny-prim); }
+  .wine-head, .wine-row { display: grid; grid-template-columns: 1fr 76px 76px; gap: 18px; }
+  .wine-head { padding-bottom: 12px; border-bottom: 1px solid var(--hairline); font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--secondary-400); }
+  .wine-head span + span, .wine-row .gl, .wine-row .bt { text-align: right; }
+  .wine-row { padding: 22px 0; border-bottom: 1px solid var(--hairline); }
+  .wine-row .nm { font-size: 23px; line-height: 1.2; }
+  .wine-row .rg { display: block; margin-top: 4px; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--secondary-400); }
+  .wine-row .nt { margin: 8px 0 0; font-size: 17px; font-style: italic; line-height: 1.45; color: var(--text-2); }
+  .wine-row .pr { margin: 8px 0 0; font-size: 15px; color: var(--text-2); }
+  .wine-row .pr i { font-style: normal; color: var(--zny-prim); }
+  .wine-row .gl, .wine-row .bt { font-size: 20px; font-variant-numeric: lining-nums; padding-top: 2px; }
+  .wine-row .px { display: contents; }
+  .wine-row .gl small, .wine-row .bt small { display: none; }
+
+  @media (max-width: 1100px) {
+    .wine { padding: 64px 24px 24px; }
+    .wine-intro, .wine-cat { grid-template-columns: 1fr; gap: 28px; }
+    .wine-cat .hd { position: static; flex-direction: row; align-items: baseline; gap: 14px; }
+  }
+
   @media (max-width: 1100px) {
     .m-hero { grid-template-columns: 1fr; }
     .m-hero .txt { padding: 72px 24px 40px; }
@@ -186,10 +245,25 @@
     .m-hero .pic::after { background: linear-gradient(180deg, var(--wine) 0, rgba(190,17,39,0) 30%); }
     .contents { grid-template-columns: 1fr; gap: 48px; padding: 72px 24px 48px; }
     .toc { columns: 1; }
-    .bar { padding: 0 24px; flex-wrap: wrap; gap: 0 16px; }
-    .cats { order: 2; flex-basis: 100%; }
-    .search { padding-top: 10px; width: 100%; } .search input, .search input:focus { width: 100%; }
-    .filters { padding: 24px; }
+    /* Two rows: Food / Wine switch + search, then the section tabs */
+    .bar { display: block; padding: 0; }
+    .bar-top { display: flex; align-items: center; gap: 12px; padding: 12px 24px 0; }
+    .mode { flex: 1; max-width: 420px; }
+    .mode button { flex: 1; justify-content: center; height: 40px; }
+    .search-open { display: grid; place-items: center; flex: none; width: 44px; height: 44px; margin-left: auto; border: 1px solid var(--hairline); border-radius: 50%; background: #fff; cursor: pointer; }
+    .search-open svg { width: 20px; height: 20px; stroke: var(--text-1); }
+    .search-open:focus-visible { outline: 2px solid var(--zny-prim); outline-offset: 2px; }
+    .search { display: none; }
+    .bar.searching .mode, .bar.searching .search-open { display: none; }
+    .bar.searching .search { display: flex; flex: 1; }
+    .search-field { flex: 1; }
+    .search input, .search input:focus { width: 100%; height: 44px; font-size: 17px; padding-right: 40px; }
+    .search-close { display: block; flex: none; height: 44px; padding: 0 6px; border: 0; background: none; font: inherit; font-size: 16px; color: var(--zny-prim); cursor: pointer; }
+    .cats { gap: 10px; padding: 12px 24px 14px; scroll-padding-left: 24px; }
+    .cats a { display: flex; align-items: center; height: 42px; padding: 0 20px; border: 1px solid var(--hairline); border-radius: 999px; font-size: 16px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--text-1); }
+    .cats a::after { display: none; }
+    .cats a.active { background: var(--zny-prim); border-color: var(--zny-prim); color: #fff; }
+    .cats a:not(.active):hover { border-color: var(--zny-prim); }
     .sig { padding: 72px 0; }
     .sig-head { padding: 0 24px; flex-direction: column; align-items: flex-start; }
     .sig-head h2 { font-size: 48px; }
@@ -201,14 +275,121 @@
     .carte-sec.flip .stage { order: 0; }
     .stage { position: static; }
     .stage .ph, .stage-cap { display: none; }
-    .dish { grid-template-columns: 76px 1fr auto; }
-    .dish .mini { display: grid; width: 76px; height: 76px; }
-    .dish .mini::before { inset: 4px; }
-    .dish .mini .ph-zh { font-size: 14px; letter-spacing: .1em; padding: 0 4px; }
+    /* Dishes as a grid of identical cards: photo, name (2 lines), Chinese name, tags, price */
+    .dishes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 18px; }
+    .dish, .dish:first-child { display: flex; flex-direction: column; padding: 0; border: 0; }
+    .dish::before { display: none; }
+    .dish.on { padding-left: 0; background: none; }
+    .dish.on .name { color: inherit; }
+    .dish:has(.hit:focus-visible) { outline-offset: 4px; }
+    .dish .mini { display: grid; width: 100%; height: auto; aspect-ratio: 1; margin-bottom: 12px; }
+    .dish .mini::before { inset: 6px; }
+    .dish .mini .ph-zh { font-size: 20px; letter-spacing: .12em; padding: 0 10px; }
     .dish .mini .ph-code, .dish .mini .ph-cam { display: none; }
-    .dlg-card { grid-template-columns: 1fr; } .dlg-card .ph { min-height: 260px; }
+    .dish .body { gap: 4px; }
+    .dish .name { display: grid; grid-template-rows: 2.5em auto; gap: 4px; font-size: 20px; line-height: 1.25; }
+    .dish .hit { align-self: start; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .dish .name .zh { display: block; margin: 0; font-size: 14px; line-height: 1.4; letter-spacing: .14em; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dish .desc { display: none; }
+    .dish .tags, .dish .tags:empty { display: flex; flex-wrap: nowrap; overflow: hidden; height: 22px; margin-top: 4px; }
+    .dish .side { align-items: flex-start; margin-top: 8px; }
+    .dish .price { font-size: 18px; padding-top: 0; }
+    .stage-head { align-items: baseline; }
+    .dlg-card { display: flex; flex-direction: column; width: min(560px, 100%); height: min(760px, calc(100vh - 48px)); height: min(760px, calc(100dvh - 48px)); }
+    .dlg-card .ph { flex: 0 0 44%; height: auto; }
+    .dlg-body { flex: 1; min-height: 0; padding: 28px 28px 0; }
+    .dlg-file { display: none; }
+    .dlg-nav { position: sticky; bottom: 0; margin: auto -28px 0; padding: 12px 28px; background: #fff; border-top: 1px solid var(--hairline); }
+    .search { flex: 1; width: auto; }
   }
-  @media (max-width: 640px) { .dish .name .zh { display: block; margin: 2px 0 0; } .dish .price { font-size: 18px; } }
+
+
+  /* ---------- Phone ---------- */
+  @media (max-width: 760px) {
+    .m-hero { min-height: 0; }
+    .m-hero .txt { padding: 80px 20px 40px; gap: 12px; }
+    .m-hero .zh-name { font-size: 16px; }
+    .m-hero .lede { font-size: 18px; margin-top: 4px; }
+    .m-hero .note-line { margin-top: 12px; padding-top: 12px; font-size: 14px; }
+    .m-hero .pic { height: 220px; }
+
+
+    .contents { padding: 40px 20px 32px; gap: 0; }
+    .contents .note { gap: 16px; }
+    .contents .note h2, .toc { display: none; }
+    .contents .note p { font-size: 16px; }
+    .contents .note .btns .btn { flex: 1; padding: 12px 10px; font-size: 11px; letter-spacing: .14em; }
+
+    .bar-top { padding: 12px 16px 0; gap: 10px; }
+    .cats { padding: 12px 16px 14px; scroll-padding-left: 16px; }
+    .cats a { height: 40px; padding: 0 18px; font-size: 15px; }
+    body.hdr-hide .bar { top: 0; }
+    .menu-section { scroll-margin-top: 140px; }
+
+    .sig { padding: 56px 0 48px; }
+    .sig-head { margin-bottom: 24px; padding: 0 20px; gap: 12px; }
+    .sig-head .sub { font-size: 16px; margin-top: 0; }
+    .sig-nav { display: none; }
+    .rail { gap: 16px; padding: 0 20px 4px; scroll-padding-left: 20px; }
+    .sig-card, .sig-card:first-child { flex-basis: 78vw; gap: 10px; }
+    .sig-card .ph { height: auto; aspect-ratio: 1; }
+    .sig-card .big { font-size: 56px; }
+    .sig-card .row { align-items: flex-start; min-height: 2.4em; }
+    .sig-card .name { font-size: 21px; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .sig-card .zh { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sig-card .tags, .sig-card .tags:empty { display: flex; flex-wrap: nowrap; overflow: hidden; height: 22px; }
+    .sig-card .price { font-size: 18px; }
+    .sig-card .zh { margin-top: -4px; font-size: 14px; }
+    .sig-card .desc { display: none; }
+    .sig-progress { margin: 24px 20px 0; }
+
+    .carte-sec { padding: 56px 16px; }
+    .carte-wrap, .carte-sec.flip .carte-wrap { gap: 16px; }
+    .stage-head .zh { font-size: 14px; }
+    .stage-head .cnt { font-size: 14px; }
+    .dishes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; }
+    .dish .mini { margin-bottom: 10px; }
+    .dish .mini .ph-zh { font-size: 17px; }
+    .dish .name { font-size: 18px; }
+    .dish .name .zh { font-size: 13px; letter-spacing: .1em; }
+    .tag { font-size: 11px; padding: 2px 7px; }
+    .dish .price { font-size: 17px; }
+
+    /* Dish view: centred card, same size for every dish */
+    .dlg { padding: 16px; place-items: center; }
+    .dlg-card { width: 100%; height: min(680px, calc(100vh - 32px)); height: min(680px, calc(100dvh - 32px)); transform: scale(.96); }
+    .dlg-card .ph { flex-basis: 40%; }
+    .dlg-card .ph-zh { font-size: 36px; }
+    .dlg-body { padding: 20px 20px 0; gap: 10px; }
+    .dlg-body .zh { font-size: 16px; }
+    .dlg-body .price { font-size: 22px; }
+    .dlg-body .desc { font-size: 18px; }
+    .dlg-nav { margin: auto -20px 0; padding: 10px 20px; }
+    .dlg-nav button { height: 44px; padding: 0 14px; }
+    .dlg-x { width: 44px; height: 44px; }
+    .dlg-mp { font-size: 16px; }
+
+    .wine { padding: 48px 20px 16px; }
+    .wine-top { padding-bottom: 0; }
+    .wine-top .wine-intro { padding-bottom: 32px; }
+    .wine-body { padding-top: 0; }
+    .wine-cat { scroll-margin-top: 140px; }
+    .wine-intro { gap: 20px; padding-bottom: 40px; }
+    .wine-intro p { font-size: 17px; }
+    .wine-facts { grid-template-columns: 1fr; }
+    .wine-facts dd { font-size: 16px; }
+    .wine-cat { padding: 32px 0; gap: 16px; }
+    .wine-head { display: none; }
+    .wine-row { grid-template-columns: 1fr auto; gap: 0 16px; padding: 16px 0; }
+    .wine-row .nm { font-size: 20px; }
+    .wine-row .rg { font-size: 11px; }
+    .wine-row .nt { font-size: 15px; }
+    .wine-row .pr { font-size: 14px; }
+    .wine-row .px { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+    .wine-row .gl, .wine-row .bt { font-size: 17px; white-space: nowrap; padding-top: 0; }
+    .wine-row .gl small, .wine-row .bt small { display: inline; margin-right: 6px; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--secondary-400); }
+    .menu-note { padding: 56px 20px 72px; }
+  }
 </style>
 </head>
 <body data-page="menu">
@@ -224,44 +405,70 @@
     <div class="pic"><img src="assets/home/band2.png" alt=""></div>
   </section>
 
-  <section class="contents">
+  <div id="barAnchor"></div>
+  <!-- One sticky bar for both menus: Food / Wine switch, search (food only), and section tabs -->
+  <nav class="bar" aria-label="Menu">
+    <div class="bar-top">
+      <div class="mode" role="tablist" aria-label="Choose a menu">
+        <button type="button" role="tab" id="tabFood" aria-controls="foodView" aria-selected="true">Food <span lang="zh-Hant">菜單</span></button>
+        <button type="button" role="tab" id="tabWine" aria-controls="wineView" aria-selected="false">Wine list <span lang="zh-Hant">酒單</span></button>
+      </div>
+      <button type="button" class="search-open" id="searchOpen" data-view="food" aria-label="Search the menu" aria-expanded="false" aria-controls="searchBox">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <div class="search" id="searchBox" data-view="food">
+        <label class="search-field">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="Search dishes, 中文…" aria-label="Search the menu" autocomplete="off" enterkeyhint="search">
+          <button type="button" class="clear" aria-label="Clear search">×</button>
+        </label>
+        <button type="button" class="search-close" id="searchClose">Close</button>
+      </div>
+    </div>
+    <ul class="cats" id="catNav" data-view="food" aria-label="Food sections"></ul>
+    <ul class="cats" id="wineNav" data-view="wine" aria-label="Wine sections" hidden></ul>
+  </nav>
+
+  <section class="contents" id="foodView" data-view="food" role="tabpanel" aria-labelledby="tabFood">
     <div class="note" data-reveal>
       <h2 class="head-3" style="line-height:1.1">Contents</h2>
       <p>Prices and availability of seasonal dishes may change. If anyone in your party has food allergies or dietary restrictions, please let your server know.</p>
       <div class="btns">
-        <a class="btn" href="https://www.zandyrestaurant.com/wp-content/uploads/2026/05/ZY-Restaurant-Menu-%E5%BE%A1%E9%A3%9F%E5%9B%AD-%E5%B7%9D%E8%8F%9C%E9%A6%86.pdf" target="_blank" rel="noopener">Download full menu</a>
+        <a class="btn" href="https://www.zandyrestaurant.com/wp-content/uploads/2026/05/ZY-Restaurant-Menu-%E5%BE%A1%E9%A3%9F%E5%9B%AD-%E5%B7%9D%E8%8F%9C%E9%A6%86.pdf" target="_blank" rel="noopener">Full menu (PDF)</a>
         <a class="btn" href="order.html">Order online</a>
       </div>
     </div>
     <ol class="toc" id="toc" data-reveal></ol>
   </section>
 
-  <nav class="bar" aria-label="Menu sections">
-    <ul class="cats" id="catNav"></ul>
-    <label class="search" id="searchBox">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="Search dishes, 中文…" aria-label="Search the menu" autocomplete="off">
-      <button type="button" class="clear" aria-label="Clear search">×</button>
-    </label>
-  </nav>
+  <section class="wine wine-top" id="wineView" data-view="wine" role="tabpanel" aria-labelledby="tabWine" hidden>
+    <div class="wine-intro">
+      <div><h2>Wine list</h2><span class="zh" lang="zh-Hant">酒單</span></div>
+      <div class="wine-notes">
+        <p>Wines chosen to stand up to Szechuan heat: off-dry whites for chili oil, light reds for duck and cumin lamb, and warm aged rice wine for braised dishes.</p>
+        <div class="placeholder"><b>Sample list</b><span>Layout preview only. These are wine styles and placeholder prices, to be replaced with Z&amp;Y’s actual list.</span></div>
+        <dl class="wine-facts">
+          <div><dt>Corkage</dt><dd>$25 per bottle, limited to two 750 ml bottles per party</dd></div>
+          <div><dt>Service</dt><dd>Dine-in only. Wine isn’t available for pickup or delivery.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
 
-  <div class="filters" id="filters">
-    <button class="chip" data-f="all" aria-pressed="true">All dishes</button>
-    <button class="chip" data-f="pick" aria-pressed="false">Chef’s picks</button>
-    <button class="chip" data-f="spicy" aria-pressed="false">Spicy</button>
-    <button class="chip" data-f="share" aria-pressed="false">Market price &amp; sizes</button>
-    <span class="count" id="count" aria-live="polite"></span>
+  <div data-view="food">
+    <p class="sr-only" id="count" aria-live="polite"></p>
+    <div id="menu"></div>
+    <div class="empty" id="empty" hidden>
+      <h2 class="head-3">Nothing on the menu matches that</h2>
+      <button class="btn" type="button" id="reset">Show all dishes</button>
+    </div>
   </div>
 
-  <div id="menu"></div>
-  <div class="empty" id="empty" hidden>
-    <h2 class="head-3">Nothing on the menu matches that</h2>
-    <button class="btn" type="button" id="reset">Show all dishes</button>
-  </div>
+  <div class="wine wine-body" data-view="wine" hidden><div id="wineList"></div></div>
 
   <section class="menu-note" data-reveal>
     <h2 class="head-3">Join us at the table</h2>
-    <p class="body-24">Reserve a table for groups of four or more, or order for pickup and delivery to enjoy Z&amp;Y at home.</p>
+    <p class="body-24">Reserve a table for groups of four or more, or order online for pickup and delivery.</p>
     <div class="btn-row"><a class="btn" href="reservations.html">Make a reservation</a><a class="btn" href="order.html">Order online</a></div>
   </section>
 </main>
@@ -278,6 +485,7 @@
       <span class="price" id="dlgPrice"></span>
       <p class="desc" id="dlgDesc"></p>
       <div class="tags" id="dlgTags"></div>
+      <p class="dlg-mp" id="dlgMp" hidden>Market price, which changes with the season. Ask your server, or call <a href="tel:+14159818988">(415) 981-8988</a>, for today’s price.</p>
       <div class="dlg-file"><b>Photo file</b><span id="dlgFile"></span></div>
       <div class="dlg-nav"><button type="button" id="prev">← Previous</button><span id="pos"></span><button type="button" id="next">Next →</button></div>
     </div>
@@ -309,14 +517,16 @@
     });
   }));
 
-  const photo = (d, opt = {}) => `<img src="${d.photo}" alt="${esc(d.en)}" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()">` +
-    `<span class="ph-zh">${esc(d.zh)}</span>${opt.code === false ? "" : `<span class="ph-code">${d.code}</span>`}${cam}`;
+  const $ = (id) => document.getElementById(id);
+  const photo = (d, opt = {}) => `<img src="${d.photo}" alt="${opt.alt === false ? "" : esc(d.en)}" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()">` +
+    `<span class="ph-zh" aria-hidden="true">${esc(d.zh)}</span>${opt.code === false ? "" : `<span class="ph-code">${d.code}</span>`}${cam}`;
   const tagHtml = (d) => [
     ...d.labels.map((t) => `<span class="tag">${esc(t)}</span>`),
     d.spicy ? '<span class="tag spicy">Spicy</span>' : "",
     ...d.sizes.map((t) => `<span class="tag soft">${esc(t)}</span>`),
   ].join("");
 
+  const priceLabel = (d) => (d.price === "Seasonal" ? "Market price" : d.price);
   // ---- Render: chapter 01 as a dark tasting rail; the rest as a sticky photo stage beside the carte
   const menu = document.getElementById("menu");
   menu.innerHTML = MENU.map((s, si) => {
@@ -324,15 +534,15 @@
     if (si === 0) return `
       <section class="menu-section sig" id="${s.id}" data-si="0">
         <div class="sig-head" data-reveal>
-          <div class="t"><h2>${esc(s.en)}</h2><span class="zh">${esc(s.zh)}</span><p class="sub">The dishes Chef Han is best known for.</p></div>
+          <div class="t"><h2>${esc(s.en)}</h2><span class="zh" lang="zh-Hant">${esc(s.zh)}</span><p class="sub">The dishes Chef Han is best known for.</p></div>
           <div class="sig-nav"><button type="button" data-rail="-1" aria-label="Previous dishes">←</button><span id="railPos"></span><button type="button" data-rail="1" aria-label="More dishes">→</button></div>
         </div>
         <div class="rail" id="rail">${list.map((d) => `
-          <button class="sig-card dish-el reveal-r" type="button" data-k="${d.k}" style="--d:${d.i * 70}ms">
-            <div class="ph">${photo(d)}</div>
-            <div class="row"><span class="name">${esc(d.en)}</span><span class="price">${esc(d.price)}</span></div>
-            <span class="zh">${esc(d.zh)}</span><p class="desc">${esc(d.desc)}</p><div class="tags">${tagHtml(d)}</div>
-          </button>`).join("")}
+          <div class="sig-card dish-el reveal-r" data-k="${d.k}" style="--d:${d.i * 70}ms">
+            <div class="ph">${photo(d, { alt: false })}</div>
+            <div class="row"><button class="hit name" type="button">${esc(d.en)}</button><span class="price">${esc(priceLabel(d))}</span></div>
+            <span class="zh" lang="zh-Hant">${esc(d.zh)}</span><p class="desc">${esc(d.desc)}</p><div class="tags">${tagHtml(d)}</div>
+          </div>`).join("")}
         </div>
         <div class="sig-progress"><i id="railBar"></i></div>
       </section>`;
@@ -341,24 +551,24 @@
       <section class="menu-section carte-sec${flip ? " alt flip" : ""}" id="${s.id}" data-si="${si}">
         <div class="carte-wrap">
           <aside class="stage">
-            <div class="stage-head"><div class="tt"><h2>${esc(s.en)}</h2><span class="zh">${esc(s.zh)}</span></div></div>
+            <div class="stage-head"><div class="tt"><h2>${esc(s.en)}</h2><span class="zh" lang="zh-Hant">${esc(s.zh)}</span></div><span class="cnt">${list.length} dishes</span></div>
             <div class="ph" data-stage></div>
             <div class="stage-cap"><span data-stage-name></span></div>
           </aside>
-          <div>
+          <div class="dishes">
             ${list.map((d) => `
-            <button class="dish dish-el reveal-r" type="button" data-k="${d.k}" style="--d:${(d.i % 6) * 50}ms">
-              <div class="ph mini">${photo(d, { code: false })}</div>
-              <div class="body"><span class="name">${esc(d.en)}<span class="zh">${esc(d.zh)}</span></span><p class="desc">${esc(d.desc)}</p><div class="tags">${tagHtml(d)}</div></div>
-              <span class="price">${esc(d.price)}</span>
-            </button>`).join("")}
+            <div class="dish dish-el reveal-r" data-k="${d.k}" style="--d:${(d.i % 6) * 50}ms">
+              <div class="ph mini">${photo(d, { code: false, alt: false })}</div>
+              <div class="body"><span class="name"><button class="hit" type="button">${esc(d.en)}</button><span class="zh" lang="zh-Hant">${esc(d.zh)}</span></span><p class="desc">${esc(d.desc)}</p><div class="tags">${tagHtml(d)}</div></div>
+              <div class="side"><span class="price">${esc(priceLabel(d))}</span></div>
+            </div>`).join("")}
           </div>
         </div>
       </section>`;
   }).join("");
 
   document.getElementById("catNav").innerHTML = MENU.map((s) => `<li><a href="#${s.id}">${esc(s.en)}</a></li>`).join("");
-  document.getElementById("toc").innerHTML = MENU.map((s, si) => `<li><a href="#${s.id}"><span class="n">${pad(si + 1)}</span><span class="t">${esc(s.en)}</span><span class="z">${esc(s.zh)}</span><span class="c">${s.items.length}</span></a></li>`).join("");
+  document.getElementById("toc").innerHTML = MENU.map((s, si) => `<li><a href="#${s.id}"><span class="n">${pad(si + 1)}</span><span class="t">${esc(s.en)}</span><span class="z" lang="zh-Hant">${esc(s.zh)}</span><span class="c">${s.items.length}</span></a></li>`).join("");
 
   const els = [...menu.querySelectorAll(".dish-el")];
   const sections = [...menu.querySelectorAll(".menu-section")];
@@ -376,37 +586,36 @@
   menu.addEventListener("mouseover", fromRow);
   menu.addEventListener("focusin", fromRow);
 
-  // ---- Filters & search
-  let filter = "all", query = "", matches = dishes;
-  const test = { all: () => true, pick: (d) => d.pick, spicy: (d) => d.spicy, share: (d) => d.share };
+  // ---- Search
+  let query = "", matches = dishes;
   function apply() {
     const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
-    const narrowed = filter !== "all" || terms.length > 0;
-    matches = dishes.filter((d) => test[filter](d) && terms.every((t) => d.text.includes(t)));
+    matches = dishes.filter((d) => terms.every((t) => d.text.includes(t)));
     const ok = new Set(matches.map((d) => d.k));
     els.forEach((c) => { c.hidden = !ok.has(+c.dataset.k); });
     sections.forEach((sec, si) => {
-      const mine = dishes.filter((d) => d.si === si), hits = mine.filter((d) => ok.has(d.k));
+      const hits = dishes.filter((d) => d.si === si && ok.has(d.k));
       sec.hidden = catItems[si].hidden = tocItems[si].hidden = hits.length === 0;
-      const cnt = sec.querySelector(".cnt"); if (cnt) cnt.textContent = narrowed ? `${hits.length} of ${mine.length}` : `${mine.length} dishes`;
       const st = sec.querySelector("[data-stage]");
       if (hits.length && st) { delete st.dataset.k; stage(sec, hits[0]); }
     });
-    document.getElementById("count").textContent = narrowed ? `${matches.length} of ${dishes.length} dishes` : `${dishes.length} dishes · ${MENU.length} chapters`;
-    document.getElementById("empty").hidden = matches.length > 0;
+    $("count").textContent = terms.length ? `${matches.length} dish${matches.length === 1 ? "" : "es"} found` : "";
+    $("empty").hidden = matches.length > 0;
     rail.scrollLeft = 0; railUpdate(); spy();
   }
-  document.querySelectorAll(".chip").forEach((c) => c.addEventListener("click", () => {
-    filter = c.dataset.f;
-    document.querySelectorAll(".chip").forEach((x) => x.setAttribute("aria-pressed", x === c));
-    apply(); toTop();
-  }));
-  const q = document.getElementById("q"), box = document.getElementById("searchBox");
+  const q = $("q"), box = $("searchBox"), bar = document.querySelector(".bar"), sOpen = $("searchOpen");
   let qt;
   q.addEventListener("input", () => { box.classList.toggle("has", !!q.value); clearTimeout(qt); qt = setTimeout(() => { query = q.value.trim(); apply(); toTop(); }, 120); });
-  box.querySelector(".clear").addEventListener("click", () => { q.value = ""; box.classList.remove("has"); query = ""; apply(); q.focus(); });
-  document.getElementById("reset").addEventListener("click", () => { q.value = ""; box.classList.remove("has"); query = ""; document.querySelector('.chip[data-f="all"]').click(); });
-  function toTop() { const y = document.getElementById("filters").getBoundingClientRect().top + scrollY - 130; if (scrollY > y) scrollTo({ top: y }); }
+  const clearSearch = () => { q.value = ""; box.classList.remove("has"); query = ""; apply(); };
+  box.querySelector(".clear").addEventListener("click", () => { clearSearch(); q.focus(); });
+  $("reset").addEventListener("click", () => { clearSearch(); closeSearch(); });
+  // Phone: the search field opens over the section tabs and has its own Close button
+  function openSearch() { bar.classList.add("searching"); sOpen.setAttribute("aria-expanded", "true"); q.focus(); }
+  function closeSearch() { if (!bar.classList.contains("searching")) return; bar.classList.remove("searching"); sOpen.setAttribute("aria-expanded", "false"); if (q.value) clearSearch(); sOpen.focus(); }
+  sOpen.addEventListener("click", openSearch);
+  $("searchClose").addEventListener("click", closeSearch);
+  q.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); closeSearch(); } });
+  function toTop() { const y = $("menu").getBoundingClientRect().top + scrollY - bar.offsetHeight - 64; if (scrollY > y) scrollTo({ top: y }); }
 
   // ---- Signature rail: arrows, counter, progress
   const rail = document.getElementById("rail");
@@ -422,7 +631,7 @@
   addEventListener("resize", railUpdate);
 
   // ---- Detail view with previous / next through the current results
-  const dlg = document.getElementById("dlg"), $ = (id) => document.getElementById(id);
+  const dlg = $("dlg");
   let cur = -1, lastFocus;
   function show(k, swap) {
     const d = dishes[k]; cur = matches.findIndex((m) => m.k === k);
@@ -432,6 +641,8 @@
     $("dlgDesc").textContent = d.desc; $("dlgTags").innerHTML = tagHtml(d);
     $("dlgFile").textContent = `${d.code.replace("·", "-")} — ${d.photo}`;
     $("pos").textContent = `${cur + 1} / ${matches.length}`;
+    $("dlgPrice").textContent = priceLabel(d);
+    $("dlgMp").hidden = d.price !== "Seasonal";
     if (swap) { const b = $("dlgBody"); b.classList.remove("swap"); void b.offsetWidth; b.classList.add("swap"); }
   }
   const open = (k) => { lastFocus = document.activeElement; show(k); dlg.classList.add("open"); document.documentElement.style.overflow = "hidden"; dlg.querySelector(".dlg-x").focus(); };
@@ -444,25 +655,90 @@
   document.addEventListener("keydown", (e) => {
     if (!dlg.classList.contains("open")) { if (e.key === "/" && document.activeElement !== q) { e.preventDefault(); q.focus(); } return; }
     if (e.key === "Escape") close(); else if (e.key === "ArrowLeft") step(-1); else if (e.key === "ArrowRight") step(1);
+    else if (e.key === "Tab") { // keep focus inside the open dialog
+      const f = [...dlg.querySelectorAll("button, a[href]")].filter((x) => x.offsetParent);
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    }
   });
 
   // ---- Reveal on scroll
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px" });
   els.forEach((c) => io.observe(c));
 
-  // ---- Scroll-spy + smooth jumps from the bar and the contents list
-  const links = [...document.querySelectorAll("#catNav a")];
+  // ---- Scroll-spy for whichever menu is showing + smooth jumps from the tabs and the contents list
+  let mode = "food";
   function spy() {
+    const ul = $(mode === "food" ? "catNav" : "wineNav"), links = [...ul.querySelectorAll("a")];
+    const secs = mode === "food" ? sections : [...document.querySelectorAll(".wine-cat")];
+    const line = 64 + document.querySelector(".bar").offsetHeight + 40;
     let idx = -1;
-    sections.forEach((s, i) => { if (!s.hidden && s.getBoundingClientRect().top < 200) idx = i; });
-    links.forEach((a, i) => a.classList.toggle("active", i === idx));
-    const act = links[idx], ul = document.getElementById("catNav");
+    secs.forEach((sec, i) => { if (!sec.hidden && sec.getBoundingClientRect().top < line) idx = i; });
+    links.forEach((a, i) => { a.classList.toggle("active", i === idx); if (i === idx) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    const act = links[idx];
     if (act && ul.scrollWidth > ul.clientWidth) ul.scrollTo({ left: act.offsetLeft - ul.clientWidth / 2 + act.offsetWidth / 2, behavior: "smooth" });
   }
   addEventListener("scroll", spy, { passive: true });
-  document.querySelectorAll("#catNav a, #toc a").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); document.querySelector(a.getAttribute("href")).scrollIntoView({ behavior: "smooth" }); }));
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("#catNav a, #wineNav a, #toc a"); if (!a) return;
+    e.preventDefault(); document.querySelector(a.getAttribute("href")).scrollIntoView({ behavior: "smooth" });
+  });
+
+  // ---- Wine list (SAMPLE: wine styles and placeholder prices until Z&Y supplies its list)
+  // Each wine: [style, region, tasting note, pairs with (a dish on this menu), glass, bottle]
+  const WINE = [
+    { en: "Sparkling", zh: "氣泡酒", items: [
+      ["Brut Champagne", "Champagne, France", "Bright and toasty; cuts through anything fried.", "Salt & Pepper Prawns", "$22", "$110"],
+      ["Prosecco Superiore", "Veneto, Italy", "Soft bubbles, green apple and pear.", "Green Onion Pancakes", "$14", "$56"],
+      ["Crémant Rosé", "Loire, France", "Red berries and a fine mousse.", "Tea Smoked Duck (Half)", "$16", "$64"] ] },
+    { en: "White", zh: "白葡萄酒", items: [
+      ["Riesling Kabinett", "Mosel, Germany", "Off-dry and low in alcohol: the classic match for chili heat.", "Fish Filet w/ Flaming Chili Oil", "$16", "$64"],
+      ["Grüner Veltliner", "Kamptal, Austria", "White pepper and citrus; lifts green peppercorn.", "Poached Chicken in Green Peppercorn", "$15", "$60"],
+      ["Gewürztraminer", "Alsace, France", "Lychee and rose; softens numbing spice.", "Ma Po Tofu", "$16", "$64"],
+      ["Sauvignon Blanc", "Marlborough, New Zealand", "Zesty and herbal.", "Chinese Cucumber Salad", "$14", "$56"],
+      ["Chardonnay", "Sonoma Coast, California", "Round and lightly oaked.", "Baked Clams in Garlic & White Wine", "$17", "$68"] ] },
+    { en: "Rosé", zh: "桃紅酒", items: [
+      ["Dry Rosé", "Provence, France", "Strawberry and herbs; works across the whole table.", "Couple’s Delight", "$15", "$60"] ] },
+    { en: "Red", zh: "紅葡萄酒", items: [
+      ["Gamay", "Beaujolais-Villages, France", "Light and juicy; served slightly chilled for spicy dishes.", "Twice-Cooked Pork", "$15", "$60"],
+      ["Pinot Noir", "Willamette Valley, Oregon", "Cherry and forest floor; a natural partner for duck.", "Peking Roast Duck", "$18", "$72"],
+      ["Zinfandel", "Sonoma County, California", "Ripe bramble fruit for cumin and lamb.", "Cumin Beef or Lamb", "$16", "$64"],
+      ["Cabernet Sauvignon", "Napa Valley, California", "Structured, with dark fruit.", "Black Pepper Angus Steak Cube", "", "$95"] ] },
+    { en: "Rice wine & sake", zh: "黃酒 · 清酒", items: [
+      ["Aged Shaoxing Rice Wine, 5 years", "Zhejiang, China", "Nutty and mellow; served warm.", "Dong Po Pork Shoulder", "$10", "$42"],
+      ["Junmai Ginjo Sake", "Japan", "Clean, with melon and steamed rice.", "Steamed Pork Dumplings", "$14", "$60"] ] },
+  ];
+  const wineId = (c) => "wine-" + c.en.toLowerCase().replace(/[^a-z]+/g, "-").replace(/-$/, "");
+  $("wineNav").innerHTML = WINE.map((c) => `<li><a href="#${wineId(c)}">${esc(c.en)}</a></li>`).join("");
+  document.getElementById("wineList").innerHTML = WINE.map((c) => `
+    <section class="wine-cat" id="${wineId(c)}">
+      <div class="hd"><h3>${esc(c.en)}</h3><span class="zh" lang="zh-Hant">${esc(c.zh)}</span></div>
+      <div>
+        <div class="wine-head" aria-hidden="true"><span>Wine</span><span>Glass</span><span>Bottle</span></div>
+        ${c.items.map(([n, r, t, p, g, b]) => `
+        <div class="wine-row">
+          <div><span class="nm">${esc(n)}</span><span class="rg">${esc(r)}</span><p class="nt">${esc(t)}</p><p class="pr">Pairs with <i>${esc(p)}</i></p></div>
+          <div class="px"><span class="gl">${g ? `<small>Glass</small>${g}` : ""}</span><span class="bt"><small>Bottle</small>${b}</span></div>
+        </div>`).join("")}
+      </div>
+    </section>`).join("");
+
+  // ---- Food | Wine switch: the tabs under the hero and the button in the sticky bar (#wine opens the wine list)
+  function view(name, scroll) {
+    mode = name;
+    $("tabFood").setAttribute("aria-selected", name === "food"); $("tabWine").setAttribute("aria-selected", name === "wine");
+    document.querySelectorAll("[data-view]").forEach((el) => { el.hidden = el.dataset.view !== name; });
+    if (name === "wine") closeSearch();
+    history.replaceState(null, "", name === "wine" ? "#wine" : location.pathname);
+    if (scroll) { const y = $("barAnchor").getBoundingClientRect().top + scrollY - 64; if (scrollY > y) scrollTo({ top: y, behavior: "instant" }); }
+    if (name === "food") railUpdate();
+    spy();
+  }
+  $("tabFood").addEventListener("click", () => view("food", true));
+  $("tabWine").addEventListener("click", () => view("wine", true));
 
   apply();
+  if (location.hash === "#wine") view("wine");
 })();
 </script>
 </body>

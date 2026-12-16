@@ -11,7 +11,7 @@
   .hero { display: flex; flex-direction: column; align-items: center; gap: 40px; padding: 40px 0 80px; }
   .hero-text { width: 800px; max-width: calc(100% - 48px); display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
   .hero-text .mark { width: 40px; height: 37px; object-fit: cover; }
-  .hero-img { width: 100%; padding: 0 60px; }
+  .hero-img { width: 100%; padding: 0 var(--gutter); }
   .hero-img { overflow: hidden; }
   .hero-img .frame { overflow: hidden; height: 680px; background: var(--border); clip-path: inset(6% 4% 6% 4%); transition: clip-path 1.6s var(--ease-out); }
   body.is-loaded .hero-img .frame { clip-path: inset(0 0 0 0); }
@@ -24,7 +24,7 @@
   .about-band .rule.in { transform: scaleX(1); }
   .about-band a { text-decoration: underline; text-underline-offset: 4px; }
 
-  .three-row { display: flex; gap: 24px; padding: 120px 60px 60px; }
+  .three-row { display: flex; gap: 32px; padding: 144px var(--gutter) 72px; }
   .three-row a { flex: 1; height: 300px; overflow: hidden; background: var(--border); }
   .three-row img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
   .three-row a:hover img { transform: scale(1.04); }
@@ -38,7 +38,7 @@
   .band img { width: 100%; height: calc(100% + 120px); margin-top: -60px; object-fit: cover; transform: translateY(var(--py, 0)); will-change: transform; }
   .band.flip img { transform: translateY(var(--py, 0)) scaleX(-1); object-position: 50% 61%; }
 
-  .cuisine { display: flex; gap: 80px; align-items: center; padding: 120px 60px; }
+  .cuisine { display: flex; gap: 96px; align-items: center; padding: 144px var(--gutter); }
   .menu-tile { position: relative; width: 620px; aspect-ratio: 1; flex-shrink: 0; overflow: hidden; background: var(--border); display: block; }
   .menu-tile .layer { position: absolute; inset: 0; opacity: .4; transition: opacity .6s var(--ease); }
   .menu-tile .layer img { transition: transform 1.4s var(--ease-out); }

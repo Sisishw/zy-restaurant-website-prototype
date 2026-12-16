@@ -34,21 +34,21 @@
   .dsc { font-size: 18px; line-height: 1.55; }
 
   /* Section heads */
-  .s-head { max-width: 1320px; margin: 0 auto 56px; display: flex; align-items: flex-end; gap: 32px; }
+  .s-head { max-width: calc(1440px - 2 * var(--gutter)); margin: 0 auto 56px; display: flex; align-items: flex-end; gap: 32px; }
   .s-head .t { flex: 1; display: flex; flex-direction: column; gap: 10px; }
   .s-head h2 { font-size: 64px; line-height: 1; font-weight: 400; letter-spacing: -.02em; margin: 0; }
   .s-head .all { padding-bottom: 6px; border-bottom: 1px solid currentColor; }
 
   /* Press releases — dark editorial band */
-  .pr { background: var(--wine); color: #fff; padding: 112px 60px 120px; }
+  .pr { background: var(--wine); color: #fff; padding: 136px var(--gutter) 144px; }
   .pr .eyebrow { color: var(--gold); }
-  .lead { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: center; }
+  .lead { max-width: calc(1440px - 2 * var(--gutter)); margin: 0 auto; display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: center; }
   .lead .p-ph { aspect-ratio: 16 / 10; }
   .lead .txt { display: flex; flex-direction: column; gap: 20px; }
   .lead .meta { color: var(--gold); }
   .lead .ttl { font-size: 44px; line-height: 1.12; }
   .lead .dsc { color: rgba(255,255,255,.72); font-size: 20px; }
-  .pr-list { max-width: 1320px; margin: 88px auto 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(255,255,255,.18); column-gap: 72px; }
+  .pr-list { max-width: calc(1440px - 2 * var(--gutter)); margin: 88px auto 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(255,255,255,.18); column-gap: 72px; }
   .pr-item { display: flex; flex-direction: column; gap: 16px; padding: 36px 0 8px; position: relative; }
   .pr-item + .pr-item::before { content: ""; position: absolute; left: -36px; top: 0; bottom: 0; width: 1px; background: rgba(255,255,255,.18); }
   .pr-item .top { display: flex; justify-content: space-between; align-items: baseline; }
@@ -59,7 +59,7 @@
   .pr-item .dsc { color: rgba(255,255,255,.66); font-size: 17px; }
 
   /* In the news — magazine layout */
-  .news { padding: 120px 60px 72px; }
+  .news { padding: 144px var(--gutter) 88px; }
   /* A quiet credit line, not a row of links */
   .outlets { max-width: 1100px; margin: 0 auto 80px; text-align: center; cursor: default; user-select: none; }
   .outlets .lbl { display: block; font-size: 17px; font-style: italic; color: var(--secondary-400); margin-bottom: 10px; }
@@ -67,7 +67,7 @@
   .outlets .names i { font-style: normal; color: var(--zny-prim); margin: 0 .55em; }
   /* In the News: a strict 12-column grid; rows line up, but each row is shaped differently
      row 1: wide feature (7) + tall story (5) · row 2: text story + two image stories (4 + 4 + 4) · row 3: pull quote */
-  .mag { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 40px; row-gap: 72px; align-items: stretch; }
+  .mag { max-width: calc(1440px - 2 * var(--gutter)); margin: 0 auto; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 40px; row-gap: 72px; align-items: stretch; }
   .story-card { display: flex; flex-direction: column; gap: 16px; }
   .story-card .meta { color: var(--zny-prim); }
   .story-card .dsc { color: var(--text-2); font-size: 17px; }
@@ -87,8 +87,8 @@
   .pull cite { font-style: normal; font-size: 13px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--zny-prim); }
   .news { padding-bottom: 120px; }
 
-  .media { background: var(--paper); padding: 72px 60px; }
-  .media-in { max-width: 1320px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 40px; }
+  .media { background: var(--paper); padding: 88px var(--gutter); }
+  .media-in { max-width: calc(1440px - 2 * var(--gutter)); margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 40px; }
   .media-in p { max-width: 640px; }
 
   @media (max-width: 1100px) {

@@ -1,6 +1,7 @@
 // Z&Y prototype: shared header, slide-out nav, footer, motion and small interactions.
 (function () {
   const PAGES = [
+    ["Home", "index.html", "home"],
     ["Menu", "menu.html", "menu"],
     ["Reservations", "reservations.html", "reservations"],
     ["About", "about.html", "about"],
@@ -17,12 +18,18 @@
   const drawer = document.createElement("nav");
   drawer.className = "drawer";
   drawer.setAttribute("aria-label", "Main");
+  drawer.id = "siteNav";
   drawer.innerHTML =
+    `<button type="button" class="drawer-x" aria-label="Close menu"><img src="assets/icons/close.svg" alt=""></button>` +
     PAGES.map(([label, href, key], i) =>
       `<a href="${href}" style="--i:${i}"${key === current ? ' aria-current="page"' : ""}><span>${label}</span></a>`
     ).join("") +
     `<div class="drawer-foot" style="--i:${PAGES.length}">655 Jackson Street<br>(415) 981-8988</div>`;
   document.body.prepend(drawer);
+  // Scrim: covers the page while the nav is open, so nothing behind it can be clicked; tapping it closes the nav
+  const scrim = document.createElement("div");
+  scrim.className = "nav-scrim";
+  document.body.prepend(scrim);
 
   // Scroll progress
   const progress = document.createElement("div");
@@ -34,22 +41,37 @@
   const header = document.createElement("header");
   header.className = "header";
   header.innerHTML = `
-    <button class="icon-btn" id="navToggle" aria-label="Open menu" aria-expanded="false">
+    <button class="icon-btn" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">
       <img class="ico-open" src="assets/home/hamburger.svg" alt="">
       <img class="ico-close" src="assets/icons/close.svg" alt="">
     </button>
     <a class="logo" href="index.html" aria-label="Z&amp;Y Restaurant home"><img src="assets/home/logo.png" alt="Z &amp; Y Restaurant"></a>
-    <a class="header-cta" href="reservations.html">Reservations</a>`;
+    <a class="header-cta" href="reservations.html"><span class="cta-long">Reservations</span><span class="cta-short">Reserve</span></a>`;
   shell.prepend(header);
 
   const toggle = header.querySelector("#navToggle");
+  // While the nav is open, everything else is inert (not clickable or focusable) and the page doesn't scroll
   const setNav = (open) => {
+    if (open === document.body.classList.contains("nav-open")) return;
     document.body.classList.toggle("nav-open", open);
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    document.documentElement.style.overflow = open ? "hidden" : "";
+    [...document.body.children].forEach((el) => { if (el !== drawer && el !== scrim && el.tagName !== "SCRIPT") el.inert = open; });
+    if (open) drawer.querySelector(".drawer-x").focus(); else toggle.focus();
   };
-  toggle.addEventListener("click", () => setNav(!document.body.classList.contains("nav-open")));
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setNav(false); });
+  toggle.addEventListener("click", () => setNav(true));
+  drawer.querySelector(".drawer-x").addEventListener("click", () => setNav(false));
+  scrim.addEventListener("click", () => setNav(false));
+  document.addEventListener("keydown", (e) => {
+    if (!document.body.classList.contains("nav-open")) return;
+    if (e.key === "Escape") setNav(false);
+    if (e.key === "Tab") { // keep focus inside the nav
+      const f = [...drawer.querySelectorAll("button, a[href]")];
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    }
+  });
 
   // Footer
   const footer = document.createElement("footer");
@@ -86,11 +108,14 @@
 
   // Concept label: shown on every page so visitors know this is a design prototype, not the official site.
   // Hidden only inside the project page's preview frames.
-  if (window.self === window.top) {
-    const note = document.createElement("a");
+  // It can be closed; it stays closed for the rest of the visit.
+  if (window.self === window.top && sessionStorage.getItem("zy-concept-hidden") !== "1") {
+    const note = document.createElement("div");
     note.className = "concept-note";
-    note.href = "../index.html";
-    note.innerHTML = `<i></i><span><b>Design concept</b> · Not the official Z&amp;Y Restaurant website</span><em>Project overview</em>`;
+    note.setAttribute("role", "note");
+    note.innerHTML = `<a href="../index.html"><i></i><span><b>Design concept</b> · Not the official Z&amp;Y Restaurant website</span><em>Project overview</em></a>` +
+      `<button type="button" class="concept-x" aria-label="Hide the design concept label">×</button>`;
+    note.querySelector(".concept-x").addEventListener("click", () => { sessionStorage.setItem("zy-concept-hidden", "1"); note.remove(); });
     document.body.append(note);
   }
 
@@ -175,9 +200,17 @@
 
   // Header shrink, progress bar, gentle parallax on full-bleed bands
   const bands = [...document.querySelectorAll("[data-parallax] img")];
+  // Phones: the header slides away while scrolling down and comes back on any scroll up
+  const phone = matchMedia("(max-width: 760px)");
+  let lastY = scrollY;
   const onScroll = () => {
     const y = scrollY;
     header.classList.toggle("scrolled", y > 24);
+    if (!document.body.classList.contains("nav-open")) {
+      if (phone.matches && y > 160 && y - lastY > 6) document.body.classList.add("hdr-hide");
+      else if (lastY - y > 6 || y < 160 || !phone.matches) document.body.classList.remove("hdr-hide");
+    }
+    lastY = y;
     const max = document.documentElement.scrollHeight - innerHeight;
     progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
     if (!reduce) bands.forEach((img) => {

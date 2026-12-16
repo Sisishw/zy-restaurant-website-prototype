@@ -2,34 +2,80 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Order Online — Z&amp;Y Restaurant</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
-<style>.text-block .body-24 + .body-24 { margin-top: 0; }</style>
+<style>
+  .order { max-width: 1320px; margin: 0 auto; padding: 136px var(--gutter) 136px; }
+  .o-head { display: grid; grid-template-columns: 4fr 7fr; gap: 96px; padding-bottom: 64px; }
+  .o-head h1 { margin: 0; font-size: 64px; line-height: 1; font-weight: 400; letter-spacing: -.02em; }
+  .o-head .zh { display: block; margin-top: 14px; font-size: 18px; letter-spacing: .5em; color: var(--zny-prim); }
+  .o-intro { display: flex; flex-direction: column; gap: 18px; }
+  .o-intro p { margin: 0; font-size: 20px; line-height: 1.55; color: var(--text-2); }
+  .o-ways { display: grid; grid-template-columns: 1fr 1fr; gap: 0 72px; }
+  .o-way { padding: 40px 0; border-top: 1px solid var(--text-1); display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .o-way h2 { margin: 0; font-size: 40px; line-height: 1.05; font-weight: 400; }
+  .o-way p { margin: 0; font-size: 18px; line-height: 1.5; color: var(--text-2); }
+  .o-way .btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+  .o-ext { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--text-2); }
+  .o-allergy { margin: 24px 0 0; padding: 20px 24px; background: var(--paper); font-size: 18px; line-height: 1.5; color: var(--text-2); }
+  .o-allergy a { color: var(--zny-prim); white-space: nowrap; }
+
+  @media (max-width: 1000px) {
+    .order { padding: 64px 24px 80px; }
+    .o-head, .o-ways { grid-template-columns: 1fr; gap: 28px; }
+  }
+  @media (max-width: 700px) {
+    .order { padding: 80px 20px 96px; }
+    .o-head { gap: 24px; padding-bottom: 48px; }
+    .o-head h1 { font-size: 44px; }
+    .o-intro p { font-size: 17px; }
+    .o-way { padding: 40px 0; gap: 14px; align-items: stretch; }
+    .o-way h2 { font-size: 30px; }
+    .o-way p { font-size: 16px; }
+    .o-way .btns { flex-direction: column; }
+    .o-way .btn { width: 100%; min-height: 52px; }
+    .o-allergy { margin: 8px -20px 0; padding: 18px 20px; font-size: 16px; }
+  }
+</style>
 </head>
 <body data-page="order">
 <div class="shell">
-<main class="text-section">
-  <div class="text-block">
-    <span class="eyebrow">Takeout</span>
-    <h1 class="head-3">Order for Pickup</h1>
-    <p class="body-24">For food allergies or dietary restrictions, please call the restaurant directly to confirm with our staff before placing your order.</p>
-    <p class="body-24">For pickup orders, please let a staff member know if you need chopsticks, napkins, utensils, or any other items when you arrive.</p>
-  </div>
-  <div class="btn-row"><button class="btn" data-toast="Opens the pickup ordering system">Order here</button></div>
+<main class="order">
+  <header class="o-head">
+    <div><span class="eyebrow">Takeout</span><h1>Order online</h1><span class="zh" lang="zh-Hant">網上訂餐</span></div>
+    <div class="o-intro">
+      <p>Pickup and delivery orders are placed on Z&amp;Y’s online ordering website, which has the full menu, prices and payment.</p>
+      <div class="placeholder"><b>Placeholder</b><span>In the live site, these buttons open Z&amp;Y’s online ordering website or the delivery apps in a new tab. They aren’t connected in this prototype.</span></div>
+    </div>
+  </header>
 
-  <div class="text-block">
-    <span class="eyebrow">Delivered to you</span>
-    <h2 class="head-3">Order for Delivery</h2>
-    <p class="body-24">For food allergies or dietary restrictions, please call the restaurant directly to confirm with our staff before placing your order.</p>
-    <p class="body-24">For delivery orders, please note on your order if you need chopsticks, napkins, utensils, or any other items.</p>
+  <div class="o-ways">
+    <section class="o-way">
+      <span class="eyebrow">Pick up</span>
+      <h2>Order for pickup</h2>
+      <p>Ready at 655 Jackson Street, Chinatown. Let a staff member know if you need chopsticks, napkins or utensils when you arrive.</p>
+      <div class="btns">
+        <button class="btn" type="button" data-toast="Placeholder: opens Z&amp;Y’s online ordering website">Order for pickup</button>
+      </div>
+      <span class="o-ext">Opens the online ordering website</span>
+    </section>
+
+    <section class="o-way">
+      <span class="eyebrow">Delivered to you</span>
+      <h2>Order for delivery</h2>
+      <p>Order through a delivery app. Add a note to your order if you need chopsticks, napkins or utensils.</p>
+      <div class="btns">
+        <button class="btn" type="button" data-toast="Placeholder: opens Z&amp;Y on Uber Eats">Uber Eats</button>
+        <button class="btn" type="button" data-toast="Placeholder: opens Z&amp;Y on DoorDash">DoorDash</button>
+      </div>
+      <span class="o-ext">Opens the delivery app</span>
+    </section>
   </div>
-  <div class="btn-row">
-    <button class="btn" data-toast="Opens Z&amp;Y on Uber Eats">Uber eats</button>
-    <button class="btn" data-toast="Opens Z&amp;Y on DoorDash">Doordash</button>
-  </div>
+
+  <p class="o-allergy">For food allergies or dietary restrictions, please call <a href="tel:+14159818988">(415) 981-8988</a> to confirm with our staff before placing your order.</p>
 </main>
 </div>
 <script src="assets/site.js"></script>
