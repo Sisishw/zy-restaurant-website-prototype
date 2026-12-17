@@ -4,7 +4,7 @@
 // (see assets/menu/photo-list.csv for every expected filename). Missing photos show a placeholder.
 const MENU = [
   { id: "chefs-specialty", en: "Chef’s Specialty", zh: "廚師推薦菜", items: [
-    ["Stir-fried Crab w/ House Spicy Sauce", "珍寶蟹", "Seasonal", "Fresh Dungeness crab — House Spicy Garlic & Chili, Bi Feng Tang, or Black Pepper.", ["Seasonal"]],
+    ["Stir-fried Crab w/ House Spicy Sauce", "珍寶蟹", "Seasonal", "Fresh Dungeness crab, cooked your way: House Spicy Garlic & Chili, Bi Feng Tang, or Black Pepper.", ["Seasonal"]],
     ["Fish Filet w/ Flaming Chili Oil", "招牌沸騰魚", "$38.95", "Poached fish fillet in flaming chili oil.", ["Signature", "Live fish $58.95"]],
     ["Tea Smoked Duck (Half)", "招牌樟茶鴨", "$35.95", "Half duck smoked over tea leaves. Add green onions, sauce and wrappers +$10.", ["Signature"]],
     ["House Special Fresh Fish Filet", "功夫水煮黑魚片", "$29.95", "Snakehead fillet boiled in a master spicy broth.", ["Live fish $58.95"]],

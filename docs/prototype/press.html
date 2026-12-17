@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Press — Z&amp;Y Restaurant</title>
+<title>Press | Z&amp;Y Restaurant</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <style>
   /* Image slots are grey placeholders in the Figma file; kept as-is. */
   .ph { background: var(--input); transition: transform .8s var(--ease-out), filter .4s; }
-  a:hover > .ph { transform: scale(.985); filter: brightness(1.08); }
+  @media (hover: hover) and (pointer: fine) { a:hover > .ph { transform: scale(.985); filter: brightness(1.08); } }
   .stories { padding: 120px 0 84px; display: flex; flex-direction: column; gap: 16px; }
   .ctrl { display: flex; justify-content: flex-end; padding: 10px 32px 0 20px; }
   .ctrl button { width: 40px; height: 40px; padding: 0; border: 0; background: none; cursor: pointer; }
@@ -25,11 +25,11 @@
   :root { --wine: #BE1127; --gold: #fdc0c3; }
   .ph-note { position: absolute; inset: 0; display: grid; place-items: center; font-size: 11px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: rgba(255,255,255,.85); }
   .p-ph { position: relative; background: var(--input); overflow: hidden; transition: transform .8s var(--ease-out), filter .4s; }
-  a:hover .p-ph { transform: scale(.985); filter: brightness(1.08); }
+  @media (hover: hover) and (pointer: fine) { a:hover .p-ph { transform: scale(.985); filter: brightness(1.08); } }
   .meta { font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; }
   .read { font-size: 13px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; display: inline-flex; gap: 10px; align-items: center; }
   .read i { font-style: normal; transition: transform .4s var(--ease-out); }
-  a:hover .read i { transform: translateX(6px); }
+  @media (hover: hover) and (pointer: fine) { a:hover .read i { transform: translateX(6px); } }
   .ttl { font-size: 32px; line-height: 1.2; font-weight: 400; margin: 0; }
   .dsc { font-size: 18px; line-height: 1.55; }
 
@@ -72,7 +72,7 @@
   .story-card .meta { color: var(--zny-prim); }
   .story-card .dsc { color: var(--text-2); font-size: 17px; }
   .story-card .ttl { font-size: 26px; transition: color .25s; }
-  .story-card:hover .ttl { color: var(--zny-prim); }
+  @media (hover: hover) and (pointer: fine) { .story-card:hover .ttl { color: var(--zny-prim); } }
   .s-a { grid-column: span 7; }
   .s-b { grid-column: span 5; }
   .s-a .p-ph, .s-b .p-ph { height: 440px; }
@@ -126,7 +126,7 @@
       <div class="txt">
         <span class="meta">Month DD, YYYY · Featured release</span>
         <h3 class="ttl">Featured press release title, up to two lines long</h3>
-        <p class="dsc">A short summary of the release goes here — two to three sentences about the news, the people involved and why it matters to our guests.</p>
+        <p class="dsc">A short summary of the release goes here, in two to three sentences about the news, the people involved and why it matters to our guests.</p>
         <span class="read">Read the release <i>→</i></span>
       </div>
     </a>
@@ -202,7 +202,7 @@
   <section class="media">
     <div class="media-in" data-reveal>
       <div style="display:flex;flex-direction:column;gap:10px"><span class="eyebrow">Media inquiries</span><p class="body-24">For interviews, photography or press materials, please get in touch with our team.</p></div>
-      <a class="btn" href="contact.html">Contact us</a>
+      <a class="btn solid" href="contact.html">Contact us</a>
     </div>
   </section>
 </main>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Menu — Z&amp;Y Restaurant</title>
+<title>Menu | Z&amp;Y Restaurant</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -26,11 +26,11 @@
   .contents { max-width: 1440px; margin: 0 auto; padding: 136px var(--gutter) 88px; display: grid; grid-template-columns: 4fr 7fr; gap: 96px; }
   .contents .note { display: flex; flex-direction: column; gap: 24px; }
   .contents .note p { font-size: 20px; line-height: 1.55; color: var(--text-2); }
-  .contents .note .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .contents .note .btns { gap: 12px; }
   .toc { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 56px; align-self: end; }
   .toc li { break-inside: avoid; }
   .toc a { display: flex; align-items: baseline; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--hairline); transition: color .25s, padding .4s var(--ease-out); }
-  .toc a:hover { color: var(--zny-prim); padding-left: 8px; }
+  @media (hover: hover) and (pointer: fine) { .toc a:hover { color: var(--zny-prim); padding-left: 8px; } }
   .toc .n { font-size: 13px; font-weight: 600; letter-spacing: .14em; color: var(--zny-prim); width: 22px; }
   .toc .t { font-size: 22px; }
   .toc .z { font-size: 14px; letter-spacing: .2em; color: var(--secondary-400); }
@@ -44,7 +44,7 @@
   .mode button { height: 38px; padding: 0 18px; border: 0; border-radius: 999px; background: none; font: inherit; font-size: 16px; color: var(--text-2); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background .25s, color .25s; }
   .mode button span { font-size: 12px; letter-spacing: .2em; color: inherit; opacity: .75; }
   .mode button[aria-selected="true"] { background: var(--text-1); color: #fff; }
-  .mode button:not([aria-selected="true"]):hover { color: var(--zny-prim); }
+  @media (hover: hover) and (pointer: fine) { .mode button:not([aria-selected="true"]):hover { color: var(--zny-prim); } }
   .mode button:focus-visible { outline: 2px solid var(--zny-prim); outline-offset: 2px; }
   .cats { order: 1; }
   .search { order: 2; }
@@ -54,7 +54,7 @@
   .cats::-webkit-scrollbar { display: none; }
   .cats a { position: relative; display: block; padding: 20px 0 18px; white-space: nowrap; font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--text-2); transition: color .25s; }
   .cats a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--zny-prim); transform: scaleX(0); transition: transform .4s var(--ease); }
-  .cats a:hover, .cats a.active { color: var(--zny-prim); }
+  .cats a.active { color: var(--zny-prim); } @media (hover: hover) and (pointer: fine) { .cats a:hover { color: var(--zny-prim); } }
   .cats a.active::after { transform: scaleX(1); }
   .cats li[hidden] { display: none; }
   .search { position: relative; display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
@@ -82,40 +82,32 @@
   .menu-section { scroll-margin-top: 130px; }
   .menu-section[hidden] { display: none; }
 
-  /* ---------- 01 · Chef's Specialty: dark tasting rail ---------- */
+  /* ---------- 01 · Chef's Specialty: dark band, cards in a grid (no side-scrolling) ---------- */
   .sig { background: var(--wine); color: #fff; padding: 104px 0 96px; overflow: hidden; }
   .sig-head { max-width: 1440px; margin: 0 auto 56px; padding: 0 var(--gutter); display: flex; align-items: flex-end; gap: 32px; }
   .sig-head .t { flex: 1; display: flex; flex-direction: column; gap: 10px; }
   .sig-head h2 { font-size: 72px; line-height: 1; font-weight: 400; letter-spacing: -.02em; margin: 0; }
   .sig-head .sub { font-size: 19px; font-style: italic; color: rgba(255,255,255,.8); margin-top: 6px; }
   .sig-head .zh { font-size: 20px; letter-spacing: .5em; color: rgba(255,255,255,.78); }
-  .sig-nav { display: flex; align-items: center; gap: 12px; }
-  .sig-nav button { width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(255,255,255,.3); background: none; color: #fff; font-size: 20px; cursor: pointer; transition: background .25s, border-color .25s; }
-  .sig-nav button:hover { background: #fff; border-color: #fff; color: var(--zny-prim); }
-  .sig-nav span { font-size: 14px; letter-spacing: .2em; color: rgba(255,255,255,.6); min-width: 64px; text-align: center; }
-  .rail { display: flex; gap: 28px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: max(var(--gutter), calc((100vw - 1440px) / 2 + var(--gutter))); padding: 0 var(--gutter) 8px max(var(--gutter), calc((100vw - 1440px) / 2 + var(--gutter))); scrollbar-width: none; }
-  .rail::-webkit-scrollbar { display: none; }
-  .rail::after { content: ""; flex: 0 0 32px; }
-  .sig-card { all: unset; box-sizing: border-box; flex: 0 0 360px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 16px; cursor: pointer; }
+  .rail { max-width: 1440px; margin: 0 auto; padding: 0 var(--gutter); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px 28px; }
+  .sig-card { all: unset; box-sizing: border-box; position: relative; min-width: 0; display: flex; flex-direction: column; gap: 12px; cursor: pointer; }
   .sig-card[hidden] { display: none; }
-  .sig-card:first-child { flex-basis: 520px; }
   .sig-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; }
-  .sig-card .ph { height: 460px; background: var(--wine-2); }
+  .sig-card .ph { height: auto; aspect-ratio: 1; background: var(--wine-2); }
   .sig-card .ph::before { border-color: rgba(253,192,195,.28); }
-  .sig-card .ph-zh { color: rgba(253,192,195,.55); font-size: 40px; }
+  .sig-card .ph-zh { color: rgba(253,192,195,.55); font-size: 32px; padding: 0 16px; }
   .sig-card .ph-code { color: rgba(255,255,255,.4); }
   .sig-card .ph-cam { stroke: rgba(255,255,255,.35); }
   .sig-card .big { position: absolute; left: 22px; top: 14px; z-index: 2; font-size: 80px; line-height: 1; font-weight: 700; color: transparent; -webkit-text-stroke: 1px rgba(253,192,195,.7); }
-  .sig-card:hover .ph img { transform: scale(1.05); }
-  .sig-card:hover .ph::before { inset: 18px; }
+  @media (hover: hover) and (pointer: fine) { .sig-card:hover .ph img { transform: scale(1.05); } }
+  @media (hover: hover) and (pointer: fine) { .sig-card:hover .ph::before { inset: 18px; } }
   .sig-card .row { display: flex; align-items: baseline; gap: 14px; }
-  .sig-card .name { flex: 1; font-size: 26px; line-height: 1.15; transition: color .25s; }
-  .sig-card:hover .name { color: var(--gold); }
+  .sig-card .name { font-size: 24px; line-height: 1.2; transition: color .25s; text-align: left; }
+  .sig-card .foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 4px; }
+  @media (hover: hover) and (pointer: fine) { .sig-card:hover .name { color: var(--gold); } }
   .sig-card .price { font-size: 20px; color: var(--gold); white-space: nowrap; }
-  .sig-card .zh { font-size: 15px; letter-spacing: .25em; color: rgba(255,255,255,.78); margin-top: -8px; }
+  .sig-card .zh { font-size: 15px; letter-spacing: .25em; color: rgba(255,255,255,.78); margin-top: -6px; }
   .sig-card .desc { font-size: 17px; font-style: italic; line-height: 1.45; color: rgba(255,255,255,.72); }
-  .sig-progress { width: min(calc(100% - 2 * var(--gutter)), calc(1440px - 2 * var(--gutter))); margin: 40px auto 0; height: 1px; background: rgba(255,255,255,.16); position: relative; }
-  .sig-progress i { position: absolute; left: 0; top: -1px; height: 3px; background: var(--gold); width: 20%; transition: left .3s, width .3s; }
 
   /* ---------- À la carte: sticky photo stage + list ---------- */
   .carte-sec { padding: 136px var(--gutter); }
@@ -133,7 +125,6 @@
   @keyframes fadeSwap { from { opacity: 0; transform: scale(1.03); } }
   .stage-cap { display: flex; justify-content: space-between; gap: 16px; font-size: 15px; font-style: italic; color: var(--text-2); }
   .stage-cap b { font-style: normal; font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--secondary-400); }
-
   .meta-top { display: flex; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid var(--text-1); font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--secondary-400); }
   .dish { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 4px 18px; padding: 24px 16px 24px 0; border-bottom: 1px solid var(--hairline); cursor: pointer; position: relative; transition: background .35s, padding .45s var(--ease-out); }
   .dish[hidden] { display: none; }
@@ -157,10 +148,8 @@
   .sig .tag { border-color: rgba(253,192,195,.5); color: var(--gold); }
   .sig .tag.spicy { background: rgba(255,255,255,.18); border-color: transparent; color: #fff; }
   .sig .tag.soft { border-color: rgba(255,255,255,.2); color: rgba(255,255,255,.7); }
-
   .reveal-r { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease-out) var(--d, 0ms), transform .8s var(--ease-out) var(--d, 0ms), background .35s, padding .45s var(--ease-out); }
   .reveal-r.in { opacity: 1; transform: none; }
-
   .empty { text-align: center; padding: 100px 24px; display: flex; flex-direction: column; align-items: center; gap: 20px; }
   .empty[hidden] { display: none; }
 
@@ -178,17 +167,73 @@
   .dlg-body .desc { font-size: 21px; line-height: 1.5; font-style: italic; color: var(--text-2); }
   .dlg-file { margin-top: auto; padding-top: 20px; border-top: 1px dashed var(--hairline); font-size: 13px; color: var(--secondary-400); word-break: break-all; }
   .dlg-file b { font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: 11px; display: block; margin-bottom: 4px; }
-  .dlg-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 8px; }
-  .dlg-nav button { height: 40px; padding: 0 16px; border: 1px solid var(--hairline); background: #fff; font: inherit; font-size: 16px; cursor: pointer; transition: border-color .25s, color .25s; }
-  .dlg-nav button:hover { border-color: var(--zny-prim); color: var(--zny-prim); }
-  .dlg-nav span { font-size: 14px; letter-spacing: .14em; color: var(--secondary-400); }
+  .dlg-nav { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; gap: 10px; padding-top: 8px; }
+  .dlg-nav button { height: 48px; padding: 0; border: 1px solid var(--hairline); background: #fff; font: inherit; font-size: 20px; cursor: pointer; transition: border-color .25s, color .25s, background .25s; }
+  @media (hover: hover) and (pointer: fine) { .dlg-nav button:hover { border-color: var(--zny-prim); color: var(--zny-prim); } }
+  .dlg-nav .dlg-add { background: var(--zny-prim); border-color: var(--zny-prim); color: #fff; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+  .dlg-nav .dlg-add span { font-weight: 400; letter-spacing: .04em; text-transform: none; font-size: 16px; opacity: .85; }
+  @media (hover: hover) and (pointer: fine) { .dlg-nav .dlg-add:hover { background: var(--text-1); border-color: var(--text-1); color: #fff; } }
+  .dlg-nav .dlg-add.done { background: var(--text-1); border-color: var(--text-1); }
+  .dlg-pos { position: absolute; left: 14px; top: 14px; z-index: 2; padding: 6px 12px; background: rgba(255,255,255,.9); font-size: 13px; letter-spacing: .14em; color: var(--text-2); font-variant-numeric: lining-nums; }
+  .dlg-opts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; }
+  .dlg-opts[hidden] { display: none; }
+  .dlg-ol { width: 100%; font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--secondary-400); }
+  .dlg-opts button { min-height: 44px; padding: 0 16px; border: 1px solid var(--hairline); background: #fff; font: inherit; font-size: 16px; cursor: pointer; }
+  .dlg-opts button span { color: var(--text-2); font-variant-numeric: lining-nums; }
+  .dlg-opts button[aria-checked="true"] { border-color: var(--text-1); background: var(--text-1); color: #fff; }
+  .dlg-opts button[aria-checked="true"] span { color: rgba(255,255,255,.8); }
+  .dlg-opts button:focus-visible, .add:focus-visible { outline: 2px solid var(--zny-prim); outline-offset: 2px; }
+
+  /* + button on every dish: adds it to the takeout order without opening the card */
+  .add { position: relative; z-index: 2; flex: none; width: 36px; height: 36px; margin-top: 10px; border: 1px solid var(--text-1); border-radius: 50%; background: #fff; color: var(--text-1); font: inherit; cursor: pointer; display: grid; place-items: center; transition: background .25s, color .25s, border-color .25s; }
+  .add::after { content: ""; position: absolute; inset: -6px; }
+  .add-i { font-size: 22px; line-height: 1; margin-top: -2px; }
+  .add-n { display: none; font-size: 15px; font-weight: 600; font-variant-numeric: lining-nums; }
+  @media (hover: hover) and (pointer: fine) { .add:hover { background: var(--text-1); color: #fff; } }
+  .add.in { background: var(--zny-prim); border-color: var(--zny-prim); color: #fff; }
+  .add.in .add-i { display: none; } .add.in .add-n { display: block; }
+  .sig-card .add { margin: 0; align-self: center; border-color: rgba(255,255,255,.7); background: transparent; color: #fff; }
+  @media (hover: hover) and (pointer: fine) { .sig-card .add:hover { background: #fff; color: var(--wine); } }
+  .sig-card .add.in { background: #fff; border-color: #fff; color: var(--zny-prim); }
   .dlg-x { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255,255,255,.9); font-size: 26px; line-height: 1; cursor: pointer; z-index: 2; transition: background .25s, color .25s; }
-  .dlg-x:hover { background: var(--zny-prim); color: #fff; }
+  @media (hover: hover) and (pointer: fine) { .dlg-x:hover { background: var(--zny-prim); color: #fff; } }
   .dlg-body.swap { animation: swapIn .45s var(--ease-out); }
   @keyframes swapIn { from { opacity: 0; transform: translateX(12px); } }
+  /* Join us at the table: red band, title on the left, two large action tiles on the right */
+  .table-cta { background: var(--wine); color: #fff; }
+  .tc-in { max-width: 1440px; margin: 0 auto; padding: 120px var(--gutter); display: grid; grid-template-columns: 5fr 7fr; gap: 80px; align-items: end; }
+  .tc-head { display: flex; flex-direction: column; gap: 20px; }
+  .tc-head .zh { font-size: 16px; letter-spacing: .5em; color: var(--gold); }
+  .tc-head h2 { margin: 0; font-size: 56px; line-height: 1.05; font-weight: 400; letter-spacing: -.015em; }
+  .tc-head p { margin: 0; max-width: 420px; font-size: 20px; line-height: 1.55; color: rgba(255,255,255,.82); }
+  .tc-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .tc-card { position: relative; display: flex; flex-direction: column; gap: 12px; min-height: 300px; padding: 36px 36px 32px; border: 1px solid rgba(255,255,255,.45); color: #fff; transition: background .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease); }
+  .tc-card .k { font-size: 12px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); transition: color .35s var(--ease); }
+  .tc-card b { margin-top: auto; font-size: 32px; line-height: 1.15; font-weight: 400; }
+  .tc-card .d { font-size: 17px; line-height: 1.5; color: rgba(255,255,255,.8); transition: color .35s var(--ease); }
+  .tc-card .go { position: absolute; top: 30px; right: 32px; font-size: 26px; line-height: 1; transition: transform .35s var(--ease-out); }
+  .tc-card:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+  @media (hover: hover) and (pointer: fine) {
+    .tc-card:hover { background: #fff; border-color: #fff; color: var(--wine); }
+    .tc-card:hover .k { color: var(--wine); }
+    .tc-card:hover .d { color: var(--text-2); }
+    .tc-card:hover .go { transform: translateX(6px); }
+  }
 
-  .menu-note { text-align: center; padding: 96px 24px 120px; display: flex; flex-direction: column; align-items: center; gap: 24px; }
-  .menu-note p { max-width: 640px; }
+  /* Wine: pairing guide, three clickable tiles that jump to a section */
+  .wine-pic { aspect-ratio: 4 / 3; }
+  .ph-frame { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px; background: var(--paper); border: 1px dashed var(--border); text-align: center; }
+  .ph-frame b { font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--zny-prim); }
+  .ph-frame span { font-size: 17px; font-style: italic; color: var(--secondary-400); }
+  .pair-guide { list-style: none; margin: 0 0 72px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; counter-reset: pg; }
+  .pair-guide a { display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 32px; background: var(--wine); color: #fff; transition: background .35s var(--ease); }
+  .pair-guide .n { font-size: 13px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
+  .pair-guide b { font-size: 30px; line-height: 1.15; font-weight: 400; }
+  .pair-guide .w { font-size: 17px; font-style: italic; color: rgba(255,255,255,.82); }
+  .pair-guide .go { margin-top: auto; padding-top: 18px; font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+  .pair-guide a:focus-visible { outline: 2px solid var(--wine); outline-offset: 4px; }
+  @media (hover: hover) and (pointer: fine) { .pair-guide a:hover { background: var(--wine-2); } }
+  .wine-cat .hd .meta { margin-top: 10px; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--secondary-400); }
 
   [data-view][hidden] { display: none; }
 
@@ -205,11 +250,11 @@
 
   /* ---------- Wine list ---------- */
   .wine { max-width: 1440px; margin: 0 auto; padding: 120px var(--gutter) 48px; }
-  .wine-intro { display: grid; grid-template-columns: 4fr 7fr; gap: 96px; padding-bottom: 72px; }
+  .wine-intro { display: grid; grid-template-columns: 5fr 6fr; gap: 80px; align-items: center; padding-bottom: 72px; }
   .wine-intro h2 { margin: 0; font-size: 64px; line-height: 1; font-weight: 400; letter-spacing: -.02em; }
   .wine-intro .zh { display: block; margin-top: 14px; font-size: 18px; letter-spacing: .5em; color: var(--zny-prim); }
   .wine-intro p { margin: 0; font-size: 20px; line-height: 1.55; color: var(--text-2); }
-  .wine-notes { display: flex; flex-direction: column; gap: 18px; }
+  .wine-notes { display: flex; flex-direction: column; gap: 22px; }
   .wine-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; margin: 0; }
   .wine-facts div { padding: 14px 0; border-top: 1px solid var(--hairline); }
   .wine-facts dt { font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--secondary-400); }
@@ -234,6 +279,8 @@
   @media (max-width: 1100px) {
     .wine { padding: 64px 24px 24px; }
     .wine-intro, .wine-cat { grid-template-columns: 1fr; gap: 28px; }
+    .tc-in { grid-template-columns: 1fr; gap: 48px; padding: 96px 24px; }
+    .pair-guide a { padding: 28px 24px; }
     .wine-cat .hd { position: static; flex-direction: row; align-items: baseline; gap: 14px; }
   }
 
@@ -263,13 +310,14 @@
     .cats a { display: flex; align-items: center; height: 42px; padding: 0 20px; border: 1px solid var(--hairline); border-radius: 999px; font-size: 16px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--text-1); }
     .cats a::after { display: none; }
     .cats a.active { background: var(--zny-prim); border-color: var(--zny-prim); color: #fff; }
-    .cats a:not(.active):hover { border-color: var(--zny-prim); }
+    @media (hover: hover) and (pointer: fine) { .cats a:not(.active):hover { border-color: var(--zny-prim); } }
     .sig { padding: 72px 0; }
     .sig-head { padding: 0 24px; flex-direction: column; align-items: flex-start; }
     .sig-head h2 { font-size: 48px; }
-    .rail { padding: 0 24px; scroll-padding-left: 24px; }
-    .sig-card, .sig-card:first-child { flex-basis: 78vw; }
-    .sig-card .ph { height: 380px; }
+    .rail { padding: 0 24px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 18px; }
+    .sig-card .name { font-size: 20px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.4em; }
+    .sig-card .desc { display: none; }
+    .sig-card .tags, .sig-card .tags:empty { display: flex; flex-wrap: nowrap; overflow: hidden; height: 22px; }
     .carte-sec { padding: 72px 24px; }
     .carte-wrap, .carte-sec.flip .carte-wrap { grid-template-columns: 1fr; gap: 28px; }
     .carte-sec.flip .stage { order: 0; }
@@ -292,7 +340,8 @@
     .dish .name .zh { display: block; margin: 0; font-size: 14px; line-height: 1.4; letter-spacing: .14em; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .dish .desc { display: none; }
     .dish .tags, .dish .tags:empty { display: flex; flex-wrap: nowrap; overflow: hidden; height: 22px; margin-top: 4px; }
-    .dish .side { align-items: flex-start; margin-top: 8px; }
+    .dish .side { flex-direction: row; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 8px; }
+    .dish .add { margin: 0; }
     .dish .price { font-size: 18px; padding-top: 0; }
     .stage-head { align-items: baseline; }
     .dlg-card { display: flex; flex-direction: column; width: min(560px, 100%); height: min(760px, calc(100vh - 48px)); height: min(760px, calc(100dvh - 48px)); }
@@ -303,7 +352,6 @@
     .search { flex: 1; width: auto; }
   }
 
-
   /* ---------- Phone ---------- */
   @media (max-width: 760px) {
     .m-hero { min-height: 0; }
@@ -313,12 +361,10 @@
     .m-hero .note-line { margin-top: 12px; padding-top: 12px; font-size: 14px; }
     .m-hero .pic { height: 220px; }
 
-
     .contents { padding: 40px 20px 32px; gap: 0; }
     .contents .note { gap: 16px; }
     .contents .note h2, .toc { display: none; }
     .contents .note p { font-size: 16px; }
-    .contents .note .btns .btn { flex: 1; padding: 12px 10px; font-size: 11px; letter-spacing: .14em; }
 
     .bar-top { padding: 12px 16px 0; gap: 10px; }
     .cats { padding: 12px 16px 14px; scroll-padding-left: 16px; }
@@ -329,19 +375,18 @@
     .sig { padding: 56px 0 48px; }
     .sig-head { margin-bottom: 24px; padding: 0 20px; gap: 12px; }
     .sig-head .sub { font-size: 16px; margin-top: 0; }
-    .sig-nav { display: none; }
-    .rail { gap: 16px; padding: 0 20px 4px; scroll-padding-left: 20px; }
-    .sig-card, .sig-card:first-child { flex-basis: 78vw; gap: 10px; }
-    .sig-card .ph { height: auto; aspect-ratio: 1; }
-    .sig-card .big { font-size: 56px; }
-    .sig-card .row { align-items: flex-start; min-height: 2.4em; }
-    .sig-card .name { font-size: 21px; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .rail { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; padding: 0 16px; }
+    .sig-card { gap: 8px; }
+    .sig-card .ph-zh { font-size: 20px; letter-spacing: .12em; padding: 0 10px; }
+    .sig-card .ph-code, .sig-card .ph-cam { display: none; }
+    .sig-card .ph::before { inset: 6px; }
+    .sig-card .big { font-size: 40px; left: 12px; top: 8px; }
+    .sig-card .name { font-size: 18px; }
     .sig-card .zh { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .sig-card .tags, .sig-card .tags:empty { display: flex; flex-wrap: nowrap; overflow: hidden; height: 22px; }
-    .sig-card .price { font-size: 18px; }
+    .sig-card .price { font-size: 17px; }
     .sig-card .zh { margin-top: -4px; font-size: 14px; }
     .sig-card .desc { display: none; }
-    .sig-progress { margin: 24px 20px 0; }
 
     .carte-sec { padding: 56px 16px; }
     .carte-wrap, .carte-sec.flip .carte-wrap { gap: 16px; }
@@ -365,7 +410,8 @@
     .dlg-body .price { font-size: 22px; }
     .dlg-body .desc { font-size: 18px; }
     .dlg-nav { margin: auto -20px 0; padding: 10px 20px; }
-    .dlg-nav button { height: 44px; padding: 0 14px; }
+    .dlg-nav { grid-template-columns: 48px 1fr 48px; gap: 8px; }
+    .dlg-nav .dlg-add { font-size: 12px; letter-spacing: .12em; }
     .dlg-x { width: 44px; height: 44px; }
     .dlg-mp { font-size: 16px; }
 
@@ -388,7 +434,17 @@
     .wine-row .px { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
     .wine-row .gl, .wine-row .bt { font-size: 17px; white-space: nowrap; padding-top: 0; }
     .wine-row .gl small, .wine-row .bt small { display: inline; margin-right: 6px; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--secondary-400); }
-    .menu-note { padding: 56px 20px 72px; }
+    .tc-in { padding: 72px 20px; gap: 36px; }
+    .tc-cards { grid-template-columns: 1fr; gap: 12px; }
+    .tc-head h2 { font-size: 36px; }
+    .tc-head p { font-size: 17px; }
+    .tc-card { min-height: 0; padding: 28px 24px 24px; }
+    .tc-card b { margin-top: 20px; font-size: 26px; }
+    .tc-card .go { top: 24px; right: 22px; }
+    .pair-guide { grid-template-columns: 1fr; gap: 12px; margin-bottom: 40px; }
+    .pair-guide a { padding: 24px; }
+    .pair-guide b { font-size: 24px; }
+    .wine-cat .hd .meta { margin: 0 0 0 auto; font-size: 11px; }
   }
 </style>
 </head>
@@ -433,9 +489,9 @@
     <div class="note" data-reveal>
       <h2 class="head-3" style="line-height:1.1">Contents</h2>
       <p>Prices and availability of seasonal dishes may change. If anyone in your party has food allergies or dietary restrictions, please let your server know.</p>
-      <div class="btns">
+      <div class="btns btn-pair stack">
         <a class="btn" href="https://www.zandyrestaurant.com/wp-content/uploads/2026/05/ZY-Restaurant-Menu-%E5%BE%A1%E9%A3%9F%E5%9B%AD-%E5%B7%9D%E8%8F%9C%E9%A6%86.pdf" target="_blank" rel="noopener">Full menu (PDF)</a>
-        <a class="btn" href="order.html">Order online</a>
+        <a class="btn solid" href="order.html">Order online</a>
       </div>
     </div>
     <ol class="toc" id="toc" data-reveal></ol>
@@ -443,8 +499,8 @@
 
   <section class="wine wine-top" id="wineView" data-view="wine" role="tabpanel" aria-labelledby="tabWine" hidden>
     <div class="wine-intro">
-      <div><h2>Wine list</h2><span class="zh" lang="zh-Hant">酒單</span></div>
       <div class="wine-notes">
+        <div><h2>Wine list</h2><span class="zh" lang="zh-Hant">酒單</span></div>
         <p>Wines chosen to stand up to Szechuan heat: off-dry whites for chili oil, light reds for duck and cumin lamb, and warm aged rice wine for braised dishes.</p>
         <div class="placeholder"><b>Sample list</b><span>Layout preview only. These are wine styles and placeholder prices, to be replaced with Z&amp;Y’s actual list.</span></div>
         <dl class="wine-facts">
@@ -452,7 +508,13 @@
           <div><dt>Service</dt><dd>Dine-in only. Wine isn’t available for pickup or delivery.</dd></div>
         </dl>
       </div>
+      <div class="wine-pic ph-frame" aria-hidden="true"><b>Photo placeholder</b><span>A glass of Riesling beside fish in flaming chili oil</span></div>
     </div>
+    <ol class="pair-guide" aria-label="How to pair wine with Szechuan food">
+      <li><a href="#wine-white"><span class="n">For chili heat</span><b>Off-dry whites</b><span class="w">Riesling, Gewürztraminer</span><span class="go">See whites →</span></a></li>
+      <li><a href="#wine-red"><span class="n">For duck and cumin</span><b>Light, juicy reds</b><span class="w">Gamay, Pinot Noir</span><span class="go">See reds →</span></a></li>
+      <li><a href="#wine-rice-wine-sake"><span class="n">For braised dishes</span><b>Warm rice wine</b><span class="w">Aged Shaoxing, served warm</span><span class="go">See rice wine →</span></a></li>
+    </ol>
   </section>
 
   <div data-view="food">
@@ -466,10 +528,18 @@
 
   <div class="wine wine-body" data-view="wine" hidden><div id="wineList"></div></div>
 
-  <section class="menu-note" data-reveal>
-    <h2 class="head-3">Join us at the table</h2>
-    <p class="body-24">Reserve a table for groups of four or more, or order online for pickup and delivery.</p>
-    <div class="btn-row"><a class="btn" href="reservations.html">Make a reservation</a><a class="btn" href="order.html">Order online</a></div>
+  <section class="table-cta">
+    <div class="tc-in">
+      <div class="tc-head" data-reveal>
+        <span class="zh" lang="zh-Hant">歡迎光臨</span>
+        <h2>Join us at the table</h2>
+        <p>Dine with us in Chinatown, or take Chef Han’s cooking home.</p>
+      </div>
+      <div class="tc-cards" data-reveal style="--d:80ms">
+        <a class="tc-card" href="reservations.html"><span class="k">Dine in</span><span class="go" aria-hidden="true">→</span><b>Make a reservation</b><span class="d">Reserve for groups of four or more. Lunch 11:30am to 3pm, dinner 4:30 to 9pm, closed Tuesdays.</span></a>
+        <a class="tc-card" href="order.html"><span class="k">Takeout</span><span class="go" aria-hidden="true">→</span><b>Order online</b><span class="d">Choose your dishes here, then pick up at 655 Jackson Street or have them delivered.</span></a>
+      </div>
+    </div>
   </section>
 </main>
 </div>
@@ -487,13 +557,16 @@
       <div class="tags" id="dlgTags"></div>
       <p class="dlg-mp" id="dlgMp" hidden>Market price, which changes with the season. Ask your server, or call <a href="tel:+14159818988">(415) 981-8988</a>, for today’s price.</p>
       <div class="dlg-file"><b>Photo file</b><span id="dlgFile"></span></div>
-      <div class="dlg-nav"><button type="button" id="prev">← Previous</button><span id="pos"></span><button type="button" id="next">Next →</button></div>
+      <div class="dlg-opts" id="dlgOpts" role="radiogroup" aria-label="Choose a size" hidden></div>
+      <div class="dlg-nav"><button type="button" id="prev" aria-label="Previous dish">←</button><button type="button" class="dlg-add" id="dlgAdd">Add to order</button><button type="button" id="next" aria-label="Next dish">→</button></div>
+      <span class="dlg-pos" id="pos"></span>
     </div>
   </div>
 </div>
 
 <script src="assets/menu-data.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/order.js"></script>
 <script>
 (() => {
   const SPICY = /chili|spicy|szechuan|sichuan|peppercorn|ma po|mapo|kung pao|hot & sour|hot and sour|chong ?qing|dan dan|fish flavou?r/i;
@@ -527,6 +600,11 @@
   ].join("");
 
   const priceLabel = (d) => (d.price === "Seasonal" ? "Market price" : d.price);
+  const num = (t) => { const m = /\$\s*([\d.]+)/.exec(t); return m ? +m[1] : null; };
+  // Order options: the listed price, plus any size / variant tags such as "Large $21.95"
+  const opts = (d) => [{ opt: d.sizes.length ? "Regular" : "", price: num(d.price) },
+    ...d.sizes.map((t) => ({ opt: t.replace(/\s*\$.*$/, ""), price: num(t) }))];
+  const addBtn = (d) => `<button class="add" type="button" data-add="${d.k}" aria-label="Add ${esc(d.en)} to your order"><span class="add-i" aria-hidden="true">+</span><span class="add-n" aria-hidden="true"></span></button>`;
   // ---- Render: chapter 01 as a dark tasting rail; the rest as a sticky photo stage beside the carte
   const menu = document.getElementById("menu");
   menu.innerHTML = MENU.map((s, si) => {
@@ -535,16 +613,15 @@
       <section class="menu-section sig" id="${s.id}" data-si="0">
         <div class="sig-head" data-reveal>
           <div class="t"><h2>${esc(s.en)}</h2><span class="zh" lang="zh-Hant">${esc(s.zh)}</span><p class="sub">The dishes Chef Han is best known for.</p></div>
-          <div class="sig-nav"><button type="button" data-rail="-1" aria-label="Previous dishes">←</button><span id="railPos"></span><button type="button" data-rail="1" aria-label="More dishes">→</button></div>
         </div>
         <div class="rail" id="rail">${list.map((d) => `
           <div class="sig-card dish-el reveal-r" data-k="${d.k}" style="--d:${d.i * 70}ms">
             <div class="ph">${photo(d, { alt: false })}</div>
-            <div class="row"><button class="hit name" type="button">${esc(d.en)}</button><span class="price">${esc(priceLabel(d))}</span></div>
+            <button class="hit name" type="button">${esc(d.en)}</button>
             <span class="zh" lang="zh-Hant">${esc(d.zh)}</span><p class="desc">${esc(d.desc)}</p><div class="tags">${tagHtml(d)}</div>
+            <div class="foot"><span class="price">${esc(priceLabel(d))}</span>${addBtn(d)}</div>
           </div>`).join("")}
         </div>
-        <div class="sig-progress"><i id="railBar"></i></div>
       </section>`;
     const flip = si % 2 === 0;
     return `
@@ -560,7 +637,7 @@
             <div class="dish dish-el reveal-r" data-k="${d.k}" style="--d:${(d.i % 6) * 50}ms">
               <div class="ph mini">${photo(d, { code: false, alt: false })}</div>
               <div class="body"><span class="name"><button class="hit" type="button">${esc(d.en)}</button><span class="zh" lang="zh-Hant">${esc(d.zh)}</span></span><p class="desc">${esc(d.desc)}</p><div class="tags">${tagHtml(d)}</div></div>
-              <div class="side"><span class="price">${esc(priceLabel(d))}</span></div>
+              <div class="side"><span class="price">${esc(priceLabel(d))}</span>${addBtn(d)}</div>
             </div>`).join("")}
           </div>
         </div>
@@ -601,7 +678,7 @@
     });
     $("count").textContent = terms.length ? `${matches.length} dish${matches.length === 1 ? "" : "es"} found` : "";
     $("empty").hidden = matches.length > 0;
-    rail.scrollLeft = 0; railUpdate(); spy();
+    spy();
   }
   const q = $("q"), box = $("searchBox"), bar = document.querySelector(".bar"), sOpen = $("searchOpen");
   let qt;
@@ -617,38 +694,61 @@
   q.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); closeSearch(); } });
   function toTop() { const y = $("menu").getBoundingClientRect().top + scrollY - bar.offsetHeight - 64; if (scrollY > y) scrollTo({ top: y }); }
 
-  // ---- Signature rail: arrows, counter, progress
-  const rail = document.getElementById("rail");
-  function railUpdate() {
-    const cs = [...rail.children].filter((c) => !c.hidden), max = rail.scrollWidth - rail.clientWidth;
-    const p = max > 0 ? rail.scrollLeft / max : 0, w = Math.min(1, rail.clientWidth / rail.scrollWidth);
-    const bar = document.getElementById("railBar"); bar.style.width = `${w * 100}%`; bar.style.left = `${p * (1 - w) * 100}%`;
-    const first = cs.findIndex((c) => c.offsetLeft + c.offsetWidth / 2 >= rail.scrollLeft + 60);
-    document.getElementById("railPos").textContent = cs.length ? `${pad(Math.max(first, 0) + 1)} / ${pad(cs.length)}` : "";
-  }
-  rail.addEventListener("scroll", railUpdate, { passive: true });
-  document.querySelectorAll("[data-rail]").forEach((b) => b.addEventListener("click", () => rail.scrollBy({ left: +b.dataset.rail * 388, behavior: "smooth" })));
-  addEventListener("resize", railUpdate);
-
   // ---- Detail view with previous / next through the current results
   const dlg = $("dlg");
-  let cur = -1, lastFocus;
+  let cur = -1, curK = 0, lastFocus;
   function show(k, swap) {
-    const d = dishes[k]; cur = matches.findIndex((m) => m.k === k);
+    const d = dishes[k]; curK = k; cur = matches.findIndex((m) => m.k === k);
     $("dlgPh").className = "ph"; $("dlgPh").innerHTML = photo(d, { code: false });
     $("dlgSec").textContent = `${d.s.en} · ${d.s.zh}`;
     $("dlgName").textContent = d.en; $("dlgZh").textContent = d.zh; $("dlgPrice").textContent = d.price;
     $("dlgDesc").textContent = d.desc; $("dlgTags").innerHTML = tagHtml(d);
-    $("dlgFile").textContent = `${d.code.replace("·", "-")} — ${d.photo}`;
+    $("dlgFile").textContent = `${d.code.replace("·", "-")}: ${d.photo}`;
     $("pos").textContent = `${cur + 1} / ${matches.length}`;
+    const o = opts(d); pick = 0;
+    $("dlgOpts").hidden = o.length < 2;
+    $("dlgOpts").innerHTML = o.length < 2 ? "" : `<span class="dlg-ol">Choose</span>` + o.map((x, i) => `<button type="button" role="radio" aria-checked="${i === 0}" data-opt="${i}">${esc(x.opt)} <span>${x.price == null ? "" : "$" + x.price.toFixed(2).replace(/\.00$/, "")}</span></button>`).join("");
+    addLabel();
     $("dlgPrice").textContent = priceLabel(d);
     $("dlgMp").hidden = d.price !== "Seasonal";
     if (swap) { const b = $("dlgBody"); b.classList.remove("swap"); void b.offsetWidth; b.classList.add("swap"); }
   }
-  const open = (k) => { lastFocus = document.activeElement; show(k); dlg.classList.add("open"); document.documentElement.style.overflow = "hidden"; dlg.querySelector(".dlg-x").focus(); };
+  let pick = 0, addedT;
+  function addLabel(done) {
+    const d = dishes[curK], o = opts(d)[pick], n = ZYOrder.qtyOf(d.en);
+    $("dlgAdd").innerHTML = done ? `Added <span>· ${n} in order</span>` : `Add to order <span>· ${o.price == null ? "Market price" : "$" + o.price.toFixed(2)}</span>`;
+    $("dlgAdd").classList.toggle("done", !!done);
+  }
+  const item = (d, i = 0) => { const o = opts(d)[i]; return { en: d.en, zh: d.zh, opt: o.opt, price: o.price }; };
+  function quickAdd(d) { ZYOrder.add(item(d)); }
+  $("dlgOpts").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-opt]"); if (!b) return;
+    pick = +b.dataset.opt;
+    $("dlgOpts").querySelectorAll("[data-opt]").forEach((x) => x.setAttribute("aria-checked", String(x === b)));
+    addLabel();
+  });
+  $("dlgAdd").addEventListener("click", () => {
+    ZYOrder.add(item(dishes[curK], pick));
+    addLabel(true); clearTimeout(addedT); addedT = setTimeout(() => addLabel(), 1600);
+  });
+  // Show how many of each dish are in the order on its + button
+  function badges() {
+    menu.querySelectorAll("[data-add]").forEach((b) => {
+      const d = dishes[+b.dataset.add], n = ZYOrder.qtyOf(d.en);
+      b.classList.toggle("in", n > 0);
+      b.querySelector(".add-n").textContent = n || "";
+      b.setAttribute("aria-label", n ? `Add another ${d.en}. ${n} in your order` : `Add ${d.en} to your order`);
+    });
+  }
+  document.addEventListener("zy-order", badges); badges();
+  const open = (k, focusOpts) => { lastFocus = document.activeElement; show(k); dlg.classList.add("open"); document.documentElement.style.overflow = "hidden"; (focusOpts && $("dlgOpts").querySelector("button") || dlg.querySelector(".dlg-x")).focus(); };
   const close = () => { dlg.classList.remove("open"); document.documentElement.style.overflow = ""; lastFocus && lastFocus.focus(); };
-  const step = (n) => show(matches[(cur + n + matches.length) % matches.length].k, true);
-  menu.addEventListener("click", (e) => { const c = e.target.closest(".dish-el"); if (c) open(+c.dataset.k); });
+  const step = (n) => { if (!matches.length) return; show(matches[(cur + n + matches.length) % matches.length].k, true); };
+  menu.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-add]");
+    if (a) { const d = dishes[+a.dataset.add]; if (d.sizes.length) open(d.k, true); else quickAdd(d); return; }
+    const c = e.target.closest(".dish-el"); if (c) open(+c.dataset.k);
+  });
   dlg.addEventListener("click", (e) => { if (e.target === dlg) close(); });
   dlg.querySelector(".dlg-x").addEventListener("click", close);
   $("prev").addEventListener("click", () => step(-1)); $("next").addEventListener("click", () => step(1));
@@ -680,7 +780,7 @@
   }
   addEventListener("scroll", spy, { passive: true });
   document.addEventListener("click", (e) => {
-    const a = e.target.closest("#catNav a, #wineNav a, #toc a"); if (!a) return;
+    const a = e.target.closest("#catNav a, #wineNav a, #toc a, .pair-guide a"); if (!a) return;
     e.preventDefault(); document.querySelector(a.getAttribute("href")).scrollIntoView({ behavior: "smooth" });
   });
 
@@ -708,11 +808,12 @@
       ["Aged Shaoxing Rice Wine, 5 years", "Zhejiang, China", "Nutty and mellow; served warm.", "Dong Po Pork Shoulder", "$10", "$42"],
       ["Junmai Ginjo Sake", "Japan", "Clean, with melon and steamed rice.", "Steamed Pork Dumplings", "$14", "$60"] ] },
   ];
+  const glassFrom = (c) => { const g = c.items.map((w) => parseFloat(w[4].slice(1))).filter((n) => n > 0); return g.length ? "$" + Math.min(...g) : ""; };
   const wineId = (c) => "wine-" + c.en.toLowerCase().replace(/[^a-z]+/g, "-").replace(/-$/, "");
   $("wineNav").innerHTML = WINE.map((c) => `<li><a href="#${wineId(c)}">${esc(c.en)}</a></li>`).join("");
   document.getElementById("wineList").innerHTML = WINE.map((c) => `
     <section class="wine-cat" id="${wineId(c)}">
-      <div class="hd"><h3>${esc(c.en)}</h3><span class="zh" lang="zh-Hant">${esc(c.zh)}</span></div>
+      <div class="hd"><h3>${esc(c.en)}</h3><span class="zh" lang="zh-Hant">${esc(c.zh)}</span><span class="meta">${c.items.length} ${c.items.length > 1 ? "wines" : "wine"}${glassFrom(c) ? ` · Glass from ${glassFrom(c)}` : ""}</span></div>
       <div>
         <div class="wine-head" aria-hidden="true"><span>Wine</span><span>Glass</span><span>Bottle</span></div>
         ${c.items.map(([n, r, t, p, g, b]) => `
@@ -731,7 +832,6 @@
     if (name === "wine") closeSearch();
     history.replaceState(null, "", name === "wine" ? "#wine" : location.pathname);
     if (scroll) { const y = $("barAnchor").getBoundingClientRect().top + scrollY - 64; if (scrollY > y) scrollTo({ top: y, behavior: "instant" }); }
-    if (name === "food") railUpdate();
     spy();
   }
   $("tabFood").addEventListener("click", () => view("food", true));

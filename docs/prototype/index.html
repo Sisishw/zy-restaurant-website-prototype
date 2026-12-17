@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Z&amp;Y Restaurant — A Taste of Szechuan</title>
+<title>Z&amp;Y Restaurant | A Taste of Szechuan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -22,47 +22,121 @@
   .about-band .inner { width: 800px; display: flex; flex-direction: column; align-items: center; gap: 32px; text-align: center; }
   .about-band .rule { width: 60px; height: 1px; background: #fff; transform: scaleX(0); transition: transform 1.2s var(--ease-out) .3s; }
   .about-band .rule.in { transform: scaleX(1); }
-  .about-band a { text-decoration: underline; text-underline-offset: 4px; }
-
-  .three-row { display: flex; gap: 32px; padding: 144px var(--gutter) 72px; }
-  .three-row a { flex: 1; height: 300px; overflow: hidden; background: var(--border); }
-  .three-row img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
-  .three-row a:hover img { transform: scale(1.04); }
-
-  .reserve { background: var(--paper); display: flex; flex-direction: column; align-items: center; gap: 32px; padding: 96px 24px 96px; border-bottom: 1px solid var(--border); }
-  .reserve .text { width: 640px; max-width: 100%; text-align: center; display: flex; flex-direction: column; gap: 16px; }
-  .reserve .text .head-3 { color: var(--text-1); }
-  .reserve .text .body-3 { color: var(--text-2); }
+  .about-band p a { text-decoration: underline; text-underline-offset: 4px; }
 
   .band { height: 400px; overflow: hidden; }
   .band img { width: 100%; height: calc(100% + 120px); margin-top: -60px; object-fit: cover; transform: translateY(var(--py, 0)); will-change: transform; }
   .band.flip img { transform: translateY(var(--py, 0)) scaleX(-1); object-position: 50% 61%; }
 
-  .cuisine { display: flex; gap: 96px; align-items: center; padding: 144px var(--gutter); }
-  .menu-tile { position: relative; width: 620px; aspect-ratio: 1; flex-shrink: 0; overflow: hidden; background: var(--border); display: block; }
-  .menu-tile .layer { position: absolute; inset: 0; opacity: .4; transition: opacity .6s var(--ease); }
-  .menu-tile .layer img { transition: transform 1.4s var(--ease-out); }
-  .menu-tile:hover .layer img { transform: scale(1.06); }
-  .menu-tile .layer img { width: 100%; height: 100%; object-fit: cover; }
-  .menu-tile .layer::after { content: ""; position: absolute; inset: 0; background: rgba(190, 17, 39, .65); }
-  .menu-tile:hover .layer { opacity: .6; }
-  .menu-tile .cta { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px; color: #fff; font-size: 32px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; }
-  .menu-tile .cta img { width: 30px; height: 30px; transition: transform .4s var(--ease-out); }
-  .menu-tile:hover .cta img { transform: translateX(6px); }
-  .cuisine-pane { flex: 1; max-width: 620px; display: flex; flex-direction: column; justify-content: flex-end; gap: 40px; align-self: stretch; }
-  .cuisine-pane .head-3 { color: var(--text-1); }
-  .cuisine-pane .body-3 { color: var(--text-2); }
-  .subs { display: flex; gap: 20px; }
-  .subs a { flex: 1; aspect-ratio: 1; overflow: hidden; background: var(--border); }
-  .subs img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
-  .subs a:hover img { transform: scale(1.04); }
+  /* Feature rows: one per main page, photo beside text and an action */
+  .feat.alt { background: var(--paper); }
+  .feat-in { max-width: 1440px; margin: 0 auto; padding: 128px var(--gutter); display: grid; grid-template-columns: 6fr 5fr; gap: 96px; align-items: center; }
+  .feat.flip .feat-in { grid-template-columns: 5fr 6fr; }
+  .feat.flip .feat-pic { order: 2; }
+  .feat-pic { display: block; overflow: hidden; }
+  .feat-pic img { width: 100%; height: auto; transition: transform 1.2s var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) { a.feat-pic:hover img { transform: scale(1.03); } }
+  .feat-txt { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; max-width: 520px; }
+  .feat-txt h2 { margin: 6px 0 0; font-size: 56px; line-height: 1.05; font-weight: 400; letter-spacing: -.015em; }
+  .feat-txt .zh { font-size: 18px; letter-spacing: .5em; color: var(--zny-prim); }
+  .feat-txt p { margin: 10px 0 0; font-size: 20px; line-height: 1.55; color: var(--text-2); }
+  .acts { margin-top: 18px; }
+
+  /* Placeholder for photos we don't have yet */
+  .photo-ph { aspect-ratio: 4 / 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 16px; background: var(--paper); border: 1px dashed var(--border); text-align: center; }
+  .feat.alt .photo-ph { background: #fff; }
+  .photo-ph b { font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--zny-prim); }
+  .photo-ph span { font-size: 16px; font-style: italic; color: var(--secondary-400); }
+
+  /* Explore: editorial rows, a large photo beside a smaller one, alternating */
+  .more-in { max-width: 1440px; margin: 0 auto; padding: 128px var(--gutter) 120px; }
+  .more-head { display: grid; grid-template-columns: 7fr 5fr; gap: 48px; align-items: end; margin-bottom: 56px; }
+  .more-head > div { display: flex; flex-direction: column; gap: 8px; }
+  .more-head h2, .visit-head h2 { margin: 0; font-size: 48px; line-height: 1.1; font-weight: 400; }
+  .more-head p { margin: 0; font-size: 19px; line-height: 1.55; color: var(--text-2); }
+  .ex-row { display: grid; grid-template-columns: 7fr 5fr; column-gap: 32px; row-gap: 22px; }
+  .ex-row.flip { grid-template-columns: 5fr 7fr; margin-top: 80px; }
+  .ex-pic { display: block; overflow: hidden; background: var(--paper); }
+  .ex-pic.big img, .ex-pic.big .photo-ph { width: 100%; height: auto; aspect-ratio: 4 / 3; }
+  .ex-pic:not(.big) .photo-ph { height: 100%; aspect-ratio: auto; }
+  .ex-pic img { transition: transform 1.2s var(--ease-out); }
+  .ex-txt { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 18px; padding-bottom: 20px; border-bottom: 1px solid var(--hairline); }
+  .ex-n { align-self: start; padding-top: 6px; font-size: 13px; font-weight: 600; letter-spacing: .2em; color: var(--zny-prim); font-variant-numeric: lining-nums; }
+  .ex-copy { min-width: 0; }
+  .ex-copy h3 { margin: 0; font-size: 26px; line-height: 1.2; font-weight: 400; }
+  .ex-copy p { margin: 4px 0 0; font-size: 16px; line-height: 1.45; color: var(--text-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .ex-txt .btn { width: 224px; }
+
+  /* Visit: storefront photo beside the details */
+  .visit { background: var(--paper); border-top: 1px solid var(--hairline); }
+  .visit-in { max-width: 1440px; margin: 0 auto; padding: 120px var(--gutter); display: grid; grid-template-columns: 6fr 5fr; gap: 80px; align-items: center; }
+  .visit-pic .photo-ph { background: #fff; }
+  .visit-info { display: flex; flex-direction: column; gap: 36px; }
+  .visit-head { display: flex; flex-direction: column; gap: 8px; }
+  .visit-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 32px; }
+  .visit-col h3 { margin: 0 0 8px; font-size: 13px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--secondary-400); }
+  .visit-col p { margin: 0; font-size: 19px; line-height: 1.55; }
+  .visit .btn-pair { grid-auto-columns: minmax(220px, 1fr); }
+  @media (hover: hover) and (pointer: fine) { .visit-col p a:hover { color: var(--zny-prim); } a.ex-pic:hover img { transform: scale(1.04); } }
+
+  .about-band .btn { margin-top: 8px; }
+
+  /* Photo breaks between sections: placeholders until the photography is ready */
+  /* Same column as every section (1440px max, page gutter), so photo edges line up */
+  .ph-band { height: 520px; max-width: 1440px; margin-inline: auto; padding: 0 var(--gutter); }
+  .ph-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 1440px; margin-inline: auto; padding: 0 var(--gutter); }
+  .ph-duo .ph-frame { aspect-ratio: 4 / 5; }
+  .ph-frame { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px; background: var(--paper); border: 1px dashed var(--border); text-align: center; }
+  .ph-frame b { font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--zny-prim); }
+  .ph-frame span { font-size: 17px; font-style: italic; color: var(--secondary-400); }
+  /* breathing room where a photo meets a coloured section */
+  .about-band + .ph-band, .feat.alt + .ph-band { margin-top: var(--ph-gap, 120px); }
+  .ph-duo, .more + .ph-band { margin-bottom: var(--ph-gap, 120px); }
 
   @media (max-width: 1100px) {
     .hero-img { padding: 0 24px; } .hero-img img { height: 50vw; }
-    .three-row { flex-direction: column; padding: 60px 24px; }
-    .cuisine { flex-direction: column; padding: 60px 24px; gap: 40px; }
-    .menu-tile { width: 100%; }
-    .cuisine-pane { max-width: none; }
+    .feat-in, .feat.flip .feat-in { grid-template-columns: 1fr 1fr; gap: 48px; padding: 96px 24px; }
+    .feat-txt h2 { font-size: 44px; }
+    .more-in { padding: 96px 24px; }
+    .more-head { grid-template-columns: 1fr; gap: 16px; }
+    .ex-row, .ex-row.flip { column-gap: 20px; }
+    .ex-txt { grid-template-columns: auto 1fr; }
+    .ex-txt .btn { grid-column: 1 / -1; width: 100%; margin-top: 10px; }
+    .ex-copy p { white-space: normal; }
+    .visit-in { grid-template-columns: 1fr; gap: 40px; padding: 88px 24px; }
+    .ph-band { height: 400px; padding: 0 24px; }
+    .ph-duo { gap: 20px; padding: 0 24px; }
+  }
+  @media (max-width: 760px) {
+    .feat-in, .feat.flip .feat-in { grid-template-columns: 1fr; gap: 28px; padding: 72px 20px; }
+    .feat.flip .feat-pic { order: 0; }
+    .feat-txt { gap: 10px; }
+    .feat-txt .zh { font-size: 15px; }
+    .feat-txt p { font-size: 17px; margin-top: 6px; }
+    .acts { margin-top: 14px; }
+    .more-in { padding: 72px 20px; }
+    .more-head { margin-bottom: 32px; }
+    .more-head p { font-size: 17px; }
+    /* One column: photo, then its title and button */
+    .ex-row, .ex-row.flip { display: flex; flex-direction: column; gap: 0; margin-top: 0; }
+    .ex-row.flip { margin-top: 40px; }
+    .ex-row > :nth-child(1) { order: 1; } .ex-row > :nth-child(3) { order: 2; }
+    .ex-row > :nth-child(2) { order: 3; } .ex-row > :nth-child(4) { order: 4; }
+    .ex-row > :nth-child(2) { margin-top: 40px; }
+    .ex-pic .photo-ph, .ex-pic:not(.big) .photo-ph { height: auto; aspect-ratio: 4 / 3; }
+    .ex-txt { padding: 16px 0 20px; gap: 2px 14px; }
+    .ex-copy h3 { font-size: 24px; }
+    .ex-copy p { font-size: 15px; }
+    .ex-txt .btn { min-height: 48px; margin-top: 14px; }
+    .visit-in { gap: 32px; padding: 72px 20px; }
+    .visit-info { gap: 28px; }
+    .visit-cols { grid-template-columns: 1fr; gap: 20px; }
+    .visit-col p { font-size: 18px; }
+    .about-band { padding: 80px 20px; }
+    .ph-band { height: 260px; padding: 0 20px; }
+    main { --ph-gap: 64px; }
+    .ph-duo { gap: 12px; padding: 0 20px; }
+    .ph-frame span { font-size: 14px; }
   }
 </style>
 </head>
@@ -85,45 +159,95 @@
       <h2 class="head-3">A Lifelong Dedication to the Art and Tradition of Szechuan Cuisine</h2>
       <div class="rule"></div>
       <p class="body-3">Chef Han has served two Chinese presidents and was the former executive chef at the Chinese Consulate-General in San Francisco. With his experience, Chef Han utilizes skillful culinary techniques to showcase compelling Szechuan dishes, which has earned the restaurant a Bib Gourmand Michelin ranking in 2012 and has retained the status since.</p>
+      <a class="btn light sm" href="about.html">Our story</a>
     </div>
   </section>
 
-  <section class="three-row">
-    <a href="gallery.html"><img src="assets/home/row1.png" alt="Dining room interior"></a>
-    <a href="gallery.html"><img src="assets/home/row2.png" alt="Dining room"></a>
-    <a href="gallery.html"><img src="assets/home/row3.png" alt="Bar seating"></a>
+  <div class="ph-band" aria-hidden="true"><div class="ph-frame"><b>Photo placeholder</b><span>Chef Han at the wok</span></div></div>
+
+  <!-- Every page in the nav has a home on the home page, each with its own action -->
+  <section class="feat" aria-labelledby="fMenu">
+    <div class="feat-in">
+      <a class="feat-pic" href="menu.html" tabindex="-1" aria-hidden="true"><img src="assets/home/band2.png" alt="" loading="lazy"></a>
+      <div class="feat-txt" data-reveal>
+        <span class="eyebrow">Our cuisine</span>
+        <h2 id="fMenu">The Menu</h2><span class="zh" lang="zh-Hant">菜單</span>
+        <p>Beloved Szechuan classics and Chef Han’s signature dishes, from numbing ma po tofu to fish in flaming chili oil, with a wine list chosen to stand up to the heat.</p>
+        <div class="acts btn-pair"><a class="btn solid" href="menu.html">View the menu</a><a class="btn" href="menu.html#wine">Wine list</a></div>
+      </div>
+    </div>
   </section>
 
-  <section class="reserve">
-    <div class="text">
-      <span class="eyebrow center-rule" style="align-self:center">Dine with us</span>
-      <h2 class="head-3">Reserve a Table</h2>
-      <div class="body-3"><p>Please reserve your table at least one day in advance. We only accept advanced reservations for groups of 4 people or more.</p><p>For smaller groups please call +1 415 981 8988.</p></div>
+  <div class="ph-duo" aria-hidden="true">
+    <div class="ph-frame"><b>Photo placeholder</b><span>Hand-cut noodles in the kitchen</span></div>
+    <div class="ph-frame"><b>Photo placeholder</b><span>Dried chilies and Sichuan peppercorns</span></div>
+  </div>
+
+  <section class="feat flip alt" aria-labelledby="fOrder">
+    <div class="feat-in">
+      <div class="feat-pic"><div class="photo-ph"><b>Photo placeholder</b><span>Takeout bags ready at the pickup counter</span></div></div>
+      <div class="feat-txt" data-reveal>
+        <span class="eyebrow">Takeout</span>
+        <h2 id="fOrder">Pickup &amp; Delivery</h2><span class="zh" lang="zh-Hant">外賣</span>
+        <p>Choose your dishes on our menu, then pick pickup or delivery. Your order goes straight to checkout, so you only choose your dishes once.</p>
+        <div class="acts btn-pair"><a class="btn solid" href="menu.html">Start your order</a><a class="btn" href="order.html">How it works</a></div>
+      </div>
     </div>
-    <a class="btn sm" href="reservations.html">Make a reservation</a>
+  </section>
+
+  <div class="ph-band" aria-hidden="true"><div class="ph-frame"><b>Photo placeholder</b><span>The dining room during dinner service</span></div></div>
+
+  <section class="feat" aria-labelledby="fReserve">
+    <div class="feat-in">
+      <a class="feat-pic" href="reservations.html" tabindex="-1" aria-hidden="true"><img src="assets/home/row1.png" alt="" loading="lazy"></a>
+      <div class="feat-txt" data-reveal>
+        <span class="eyebrow">Dine with us</span>
+        <h2 id="fReserve">Reservations</h2><span class="zh" lang="zh-Hant">訂位</span>
+        <p>Please reserve at least one day in advance. We accept reservations for groups of 4 or more; for smaller groups, please call us.</p>
+        <div class="acts btn-pair"><a class="btn solid" href="reservations.html">Make a reservation</a><a class="btn" href="tel:+14159818988">Call (415) 981-8988</a></div>
+      </div>
+    </div>
   </section>
 
   <div class="band flip" data-parallax><img src="assets/home/band1.png" alt="Mapo tofu"></div>
 
-  <section class="cuisine">
-    <a class="menu-tile" href="menu.html">
-      <div class="layer"><img src="assets/home/menu-tile.png" alt=""></div>
-      <div class="cta">Our menu <img src="assets/home/chevron-right.svg" alt=""></div>
-    </a>
-    <div class="cuisine-pane">
-      <div>
-        <span class="eyebrow">Our cuisine</span>
-        <h2 class="head-3">Explore More</h2>
-        <p class="body-3" style="margin-top:24px">Discover the flavors of Z&amp;Y, from beloved Szechuan classics to signature dishes, available to enjoy at the restaurant or from the comfort of home.</p>
+  <section class="more" aria-labelledby="moreTitle">
+    <div class="more-in">
+      <div class="more-head" data-reveal>
+        <div><span class="eyebrow">More from Z&amp;Y</span><h2 id="moreTitle">Explore</h2></div>
+        <p>Beyond the table: our story in pictures, gifts for friends, and a place in the kitchen.</p>
       </div>
-      <div class="subs">
-        <a href="order.html" aria-label="Order online"><img src="assets/home/sub1.png" alt="Chef at work"></a>
-        <a href="gallery.html" aria-label="Gallery"><img src="assets/home/sub2.png" alt="Signature dish"></a>
+      <div class="ex-row">
+        <a class="ex-pic big" href="gallery.html" tabindex="-1" aria-hidden="true" data-reveal><img src="assets/about/experience.png" alt="" loading="lazy"></a>
+        <a class="ex-pic" href="gift-cards.html" tabindex="-1" aria-hidden="true" data-reveal style="--d:80ms"><div class="photo-ph"><b>Photo placeholder</b><span>A Z&amp;Y gift card on the table</span></div></a>
+        <div class="ex-txt" data-reveal><span class="ex-n">01</span><div class="ex-copy"><h3>Gallery</h3><p>The table, the room and the evenings.</p></div><a class="btn sm" href="gallery.html">View the gallery</a></div>
+        <div class="ex-txt" data-reveal><span class="ex-n">02</span><div class="ex-copy"><h3>Gift Cards</h3><p>The gift of Szechuan, sent by email.</p></div><a class="btn sm" href="gift-cards.html">Buy a gift card</a></div>
+      </div>
+      <div class="ex-row flip">
+        <a class="ex-pic" href="careers.html" tabindex="-1" aria-hidden="true" data-reveal><div class="photo-ph"><b>Photo placeholder</b><span>The kitchen team at work</span></div></a>
+        <a class="ex-pic big" href="press.html" tabindex="-1" aria-hidden="true" data-reveal style="--d:80ms"><div class="photo-ph"><b>Photo placeholder</b><span>Press clippings and the Michelin plaque</span></div></a>
+        <div class="ex-txt" data-reveal><span class="ex-n">03</span><div class="ex-copy"><h3>Careers</h3><p>Join Chef Han’s kitchen and dining room team.</p></div><a class="btn sm" href="careers.html">See open roles</a></div>
+        <div class="ex-txt" data-reveal><span class="ex-n">04</span><div class="ex-copy"><h3>Press</h3><p>Michelin Bib Gourmand every year since 2012.</p></div><a class="btn sm" href="press.html">Read the press</a></div>
       </div>
     </div>
   </section>
 
-  <div class="band" data-parallax><img src="assets/home/band2.png" alt="Chicken with explosive chili pepper"></div>
+  <div class="ph-band" aria-hidden="true"><div class="ph-frame"><b>Photo placeholder</b><span>Lanterns over Chinatown at night</span></div></div>
+
+  <section class="visit" aria-labelledby="visitTitle">
+    <div class="visit-in">
+      <div class="visit-pic" data-reveal><div class="photo-ph"><b>Photo placeholder</b><span>The Z&amp;Y storefront on Jackson Street</span></div></div>
+      <div class="visit-info">
+        <div class="visit-head" data-reveal><span class="eyebrow">Visit</span><h2 id="visitTitle">Find Us in Chinatown</h2></div>
+        <div class="visit-cols">
+          <div class="visit-col" data-reveal><h3>Address</h3><p>655 Jackson Street<br>San Francisco, CA 94133</p></div>
+          <div class="visit-col" data-reveal style="--d:80ms"><h3>Hours</h3><p>Lunch 11:30am to 3pm<br>Dinner 4:30 to 9pm<br>Closed Tuesdays</p></div>
+          <div class="visit-col" data-reveal style="--d:160ms"><h3>Phone</h3><p><a href="tel:+14159818988">(415) 981-8988</a></p></div>
+        </div>
+        <div class="btn-pair" data-reveal><a class="btn solid" href="#" data-toast="Placeholder: opens directions in Maps">Get directions</a><a class="btn" href="contact.html">Send us a message</a></div>
+      </div>
+    </div>
+  </section>
 </main>
 </div>
 <script src="assets/site.js"></script>

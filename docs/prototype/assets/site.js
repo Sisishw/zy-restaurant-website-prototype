@@ -10,6 +10,7 @@
     ["Careers", "careers.html", "careers"],
     ["Contact", "contact.html", "contact"],
     ["Press", "press.html", "press"],
+    ["Gift Cards", "gift-cards.html", "gift-cards"],
   ];
   const current = document.body.dataset.page;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -20,7 +21,6 @@
   drawer.setAttribute("aria-label", "Main");
   drawer.id = "siteNav";
   drawer.innerHTML =
-    `<button type="button" class="drawer-x" aria-label="Close menu"><img src="assets/icons/close.svg" alt=""></button>` +
     PAGES.map(([label, href, key], i) =>
       `<a href="${href}" style="--i:${i}"${key === current ? ' aria-current="page"' : ""}><span>${label}</span></a>`
     ).join("") +
@@ -41,35 +41,48 @@
   const header = document.createElement("header");
   header.className = "header";
   header.innerHTML = `
-    <button class="icon-btn" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">
-      <img class="ico-open" src="assets/home/hamburger.svg" alt="">
-      <img class="ico-close" src="assets/icons/close.svg" alt="">
+    <button class="icon-btn nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">
+      <span class="nt-ico" aria-hidden="true"><img class="ico-open" src="assets/home/hamburger.svg" alt=""></span>
     </button>
     <a class="logo" href="index.html" aria-label="Z&amp;Y Restaurant home"><img src="assets/home/logo.png" alt="Z &amp; Y Restaurant"></a>
     <a class="header-cta" href="reservations.html"><span class="cta-long">Reservations</span><span class="cta-short">Reserve</span></a>`;
   shell.prepend(header);
 
   const toggle = header.querySelector("#navToggle");
+  // Close button: sits exactly where the menu button is, on top of the red drawer, so the menu opens
+  // and closes from the same spot. The hamburger turns into the × as the drawer slides in.
+  const closeBtn = document.createElement("button");
+  closeBtn.type = "button";
+  closeBtn.className = "nav-close";
+  closeBtn.setAttribute("aria-label", "Close menu");
+  closeBtn.innerHTML = '<img src="assets/icons/close.svg" alt="">';
+  document.body.append(closeBtn);
+  const placeClose = () => {
+    const r = toggle.getBoundingClientRect();
+    closeBtn.style.left = r.left + "px"; closeBtn.style.top = Math.max(r.top, 0) + "px";
+    closeBtn.style.width = r.width + "px"; closeBtn.style.height = r.height + "px";
+  };
   // While the nav is open, everything else is inert (not clickable or focusable) and the page doesn't scroll
   const setNav = (open) => {
     if (open === document.body.classList.contains("nav-open")) return;
+    if (open) { document.body.classList.remove("hdr-hide"); placeClose(); }
     document.body.classList.toggle("nav-open", open);
     toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     document.documentElement.style.overflow = open ? "hidden" : "";
-    [...document.body.children].forEach((el) => { if (el !== drawer && el !== scrim && el.tagName !== "SCRIPT") el.inert = open; });
-    if (open) drawer.querySelector(".drawer-x").focus(); else toggle.focus();
+    [...document.body.children].forEach((el) => { if (el !== drawer && el !== scrim && el !== closeBtn && el.tagName !== "SCRIPT") el.inert = open; });
+    (open ? closeBtn : toggle).focus();
   };
   toggle.addEventListener("click", () => setNav(true));
-  drawer.querySelector(".drawer-x").addEventListener("click", () => setNav(false));
+  closeBtn.addEventListener("click", () => setNav(false));
   scrim.addEventListener("click", () => setNav(false));
+  addEventListener("resize", () => { if (document.body.classList.contains("nav-open")) placeClose(); });
   document.addEventListener("keydown", (e) => {
     if (!document.body.classList.contains("nav-open")) return;
     if (e.key === "Escape") setNav(false);
-    if (e.key === "Tab") { // keep focus inside the nav
-      const f = [...drawer.querySelectorAll("button, a[href]")];
-      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
-      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    if (e.key === "Tab") { // keep focus on the close button and the nav links
+      const f = [closeBtn, ...drawer.querySelectorAll("a[href]")], i = f.indexOf(document.activeElement);
+      e.preventDefault();
+      f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
     }
   });
 
@@ -92,7 +105,7 @@
       </form>
       <div class="footer-hours">
         <div class="title">Opening Hours</div>
-        <div class="lines">Mon: 11:30am - 3pm | 4:30 - 9pm<br>Tue: Closed<br>Wed: 11:30am - 3pm | 4:30 - 9pm<br>Thu: 11:30am - 3pm | 4:30 - 9pm<br>Fri: 11:30am - 3pm | 4:30 - 9pm<br>Sat: 11:30am - 3pm | 4:30 - 9pm<br>Sun: 11:30am - 3pm | 4:30 - 9pm</div>
+        <div class="lines">Mon: 11:30am to 3pm | 4:30 to 9pm<br>Tue: Closed<br>Wed: 11:30am to 3pm | 4:30 to 9pm<br>Thu: 11:30am to 3pm | 4:30 to 9pm<br>Fri: 11:30am to 3pm | 4:30 to 9pm<br>Sat: 11:30am to 3pm | 4:30 to 9pm<br>Sun: 11:30am to 3pm | 4:30 to 9pm</div>
       </div>
     </div>
     <div class="footer-bottom">
@@ -101,7 +114,7 @@
       </div>
       <div class="footer-legal">
         <p>655 Jackson Street, San Francisco, CA 94133 | (415) 981-8988</p>
-        <p class="faint">Privacy And Cookie Policy | Z &amp; Y Restaurant © 2008-2026 - All rights reserved</p>
+        <p class="faint">Privacy And Cookie Policy | Z &amp; Y Restaurant © 2026 · All rights reserved</p>
       </div>
     </div>`;
   shell.append(footer);

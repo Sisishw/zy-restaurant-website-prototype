@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Order Online — Z&amp;Y Restaurant</title>
+<title>Order Online | Z&amp;Y Restaurant</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -14,29 +14,31 @@
   .o-head .zh { display: block; margin-top: 14px; font-size: 18px; letter-spacing: .5em; color: var(--zny-prim); }
   .o-intro { display: flex; flex-direction: column; gap: 18px; }
   .o-intro p { margin: 0; font-size: 20px; line-height: 1.55; color: var(--text-2); }
-  .o-ways { display: grid; grid-template-columns: 1fr 1fr; gap: 0 72px; }
-  .o-way { padding: 40px 0; border-top: 1px solid var(--text-1); display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
-  .o-way h2 { margin: 0; font-size: 40px; line-height: 1.05; font-weight: 400; }
-  .o-way p { margin: 0; font-size: 18px; line-height: 1.5; color: var(--text-2); }
-  .o-way .btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
-  .o-ext { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--text-2); }
+  .o-cta { display: flex; flex-direction: column; gap: 14px; }
+  .o-sum { font-size: 19px; color: var(--text-2); font-variant-numeric: lining-nums; }
+  .o-sum b { font-weight: 600; color: var(--text-1); }
+  .o-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 56px; }
+  .o-steps li { padding: 32px 0 40px; border-top: 1px solid var(--text-1); display: flex; flex-direction: column; gap: 12px; }
+  .o-steps .n { font-size: 14px; font-weight: 600; letter-spacing: .2em; color: var(--zny-prim); }
+  .o-steps h2 { margin: 0; font-size: 32px; line-height: 1.1; font-weight: 400; }
+  .o-steps p { margin: 0; font-size: 18px; line-height: 1.5; color: var(--text-2); }
+  .o-plus { display: inline-grid; place-items: center; width: 24px; height: 24px; border: 1px solid var(--text-1); border-radius: 50%; font-weight: 400; font-size: 17px; line-height: 1; vertical-align: 1px; color: var(--text-1); }
   .o-allergy { margin: 24px 0 0; padding: 20px 24px; background: var(--paper); font-size: 18px; line-height: 1.5; color: var(--text-2); }
   .o-allergy a { color: var(--zny-prim); white-space: nowrap; }
 
   @media (max-width: 1000px) {
     .order { padding: 64px 24px 80px; }
-    .o-head, .o-ways { grid-template-columns: 1fr; gap: 28px; }
+    .o-head, .o-steps { grid-template-columns: 1fr; gap: 28px; }
+    .o-steps { gap: 0; }
   }
   @media (max-width: 700px) {
     .order { padding: 80px 20px 96px; }
     .o-head { gap: 24px; padding-bottom: 48px; }
     .o-head h1 { font-size: 44px; }
     .o-intro p { font-size: 17px; }
-    .o-way { padding: 40px 0; gap: 14px; align-items: stretch; }
-    .o-way h2 { font-size: 30px; }
-    .o-way p { font-size: 16px; }
-    .o-way .btns { flex-direction: column; }
-    .o-way .btn { width: 100%; min-height: 52px; }
+    .o-steps li { padding: 24px 0 28px; gap: 8px; }
+    .o-steps h2 { font-size: 26px; }
+    .o-steps p { font-size: 16px; }
     .o-allergy { margin: 8px -20px 0; padding: 18px 20px; font-size: 16px; }
   }
 </style>
@@ -47,37 +49,35 @@
   <header class="o-head">
     <div><span class="eyebrow">Takeout</span><h1>Order online</h1><span class="zh" lang="zh-Hant">網上訂餐</span></div>
     <div class="o-intro">
-      <p>Pickup and delivery orders are placed on Z&amp;Y’s online ordering website, which has the full menu, prices and payment.</p>
-      <div class="placeholder"><b>Placeholder</b><span>In the live site, these buttons open Z&amp;Y’s online ordering website or the delivery apps in a new tab. They aren’t connected in this prototype.</span></div>
+      <p>Choose your dishes from our menu, then pick pickup or delivery. Your dishes go straight to checkout, so you only choose them once.</p>
+      <div class="o-cta" id="oCta"></div>
+      <div class="placeholder"><b>Placeholder</b><span>Checkout happens on Z&amp;Y’s online ordering website or a delivery app. That hand-off isn’t connected in this prototype.</span></div>
     </div>
   </header>
 
-  <div class="o-ways">
-    <section class="o-way">
-      <span class="eyebrow">Pick up</span>
-      <h2>Order for pickup</h2>
-      <p>Ready at 655 Jackson Street, Chinatown. Let a staff member know if you need chopsticks, napkins or utensils when you arrive.</p>
-      <div class="btns">
-        <button class="btn" type="button" data-toast="Placeholder: opens Z&amp;Y’s online ordering website">Order for pickup</button>
-      </div>
-      <span class="o-ext">Opens the online ordering website</span>
-    </section>
-
-    <section class="o-way">
-      <span class="eyebrow">Delivered to you</span>
-      <h2>Order for delivery</h2>
-      <p>Order through a delivery app. Add a note to your order if you need chopsticks, napkins or utensils.</p>
-      <div class="btns">
-        <button class="btn" type="button" data-toast="Placeholder: opens Z&amp;Y on Uber Eats">Uber Eats</button>
-        <button class="btn" type="button" data-toast="Placeholder: opens Z&amp;Y on DoorDash">DoorDash</button>
-      </div>
-      <span class="o-ext">Opens the delivery app</span>
-    </section>
-  </div>
+  <ol class="o-steps">
+    <li><span class="n">01</span><h2>Choose dishes</h2><p>Tap <b class="o-plus" aria-hidden="true">+</b> on any dish in the menu. Open a dish to pick a size.</p></li>
+    <li><span class="n">02</span><h2>Pickup or delivery</h2><p>Pickup is ready at 655 Jackson Street, Chinatown. Delivery is by Uber Eats or DoorDash.</p></li>
+    <li><span class="n">03</span><h2>Check out</h2><p>Your order carries over to checkout. Add a note there if you need chopsticks, napkins or utensils.</p></li>
+  </ol>
 
   <p class="o-allergy">For food allergies or dietary restrictions, please call <a href="tel:+14159818988">(415) 981-8988</a> to confirm with our staff before placing your order.</p>
 </main>
 </div>
 <script src="assets/site.js"></script>
+<script src="assets/order.js"></script>
+<script>
+(() => {
+  const cta = document.getElementById("oCta");
+  function render() {
+    const n = ZYOrder.count();
+    cta.innerHTML = n
+      ? `<div class="o-sum"><span><b>${n} item${n === 1 ? "" : "s"}</b> in your order · ${ZYOrder.money(ZYOrder.subtotal())}</span></div><div class="o-btns btn-pair"><button type="button" class="btn solid" id="oReview">Review &amp; check out</button><a class="btn" href="menu.html">Add more dishes</a></div>`
+      : `<div class="o-btns btn-pair"><a class="btn solid" href="menu.html">Start your order</a></div>`;
+    const r = document.getElementById("oReview"); if (r) r.addEventListener("click", ZYOrder.open);
+  }
+  document.addEventListener("zy-order", render); render();
+})();
+</script>
 </body>
 </html>
