@@ -11,16 +11,25 @@
   :root { --wine: #BE1127; --wine-2: #800817; --gold: var(--gold-lt); }
 
   /* ---------- Hero: split panel ---------- */
-  .m-hero { display: grid; grid-template-columns: 5fr 7fr; min-height: 640px; background: var(--wine); color: #fff; overflow: hidden; }
-  .m-hero .txt { padding: 120px 72px 88px var(--gutter); display: flex; flex-direction: column; justify-content: flex-end; gap: 18px; }
-  .m-hero h1 { font-size: 104px; line-height: .95; font-weight: 400; letter-spacing: -.03em; margin: 0; }
-  .m-hero .zh-name { font-size: 22px; letter-spacing: .4em; color: rgba(255,255,255,.8); }
-  .m-hero .lede { font-size: 22px; line-height: 1.45; color: rgba(255,255,255,.85); max-width: 420px; margin-top: 12px; }
-  .m-hero .note-line { margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.25); font-size: 15px; font-style: italic; color: rgba(255,255,255,.75); }
-  .m-hero .pic { position: relative; overflow: hidden; }
-  .m-hero .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); transition: transform 2.8s var(--ease-out); }
-  body.is-loaded .m-hero .pic img { transform: scale(1); }
-  .m-hero .pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--wine) 0, rgba(190,17,39,0) 28%); }
+  .m-hero { background: var(--paper); }
+  .mh-banner { position: relative; height: 520px; overflow: hidden; display: grid; place-items: center; background: var(--footer-bg); color: #fff; text-align: center; }
+  .mh-banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; transform: scale(1.08); transition: transform 2.4s var(--ease-out); }
+  body.is-loaded .mh-banner img { transform: scale(1); }
+  .mh-banner::after { content: ""; position: absolute; inset: 0; background: rgba(22,17,15,.62); }
+  .mh-in { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 0 24px; }
+  .mh-crumb { display: flex; gap: 10px; font-size: 12px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: rgba(255,255,255,.75); }
+  .mh-crumb a { color: rgba(255,255,255,.75); }
+  @media (hover: hover) and (pointer: fine) { .mh-crumb a:hover { color: #fff; } }
+  .mh-crumb [aria-current] { color: var(--gold); }
+  .m-hero h1 { margin: 10px 0 0; font-size: 104px; line-height: 1; font-weight: 400; letter-spacing: -.02em; color: #fff; }
+  .m-hero .zh-name { font-size: 22px; letter-spacing: .5em; padding-left: .5em; color: var(--gold); }
+  .mh-rule { display: block; width: 56px; height: 1px; margin: 8px 0 4px; background: var(--gold); }
+  .m-hero .lede { max-width: 640px; font-size: 21px; line-height: 1.5; font-style: italic; color: rgba(255,255,255,.88); }
+  .mh-facts { max-width: 1440px; margin: 0 auto; padding: 26px var(--gutter); display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; }
+  .mh-facts div { display: flex; flex-direction: column; gap: 4px; padding: 0 16px; }
+  .mh-facts div + div { border-left: 1px solid var(--hairline); }
+  .mh-facts dt { font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--zny-prim); }
+  .mh-facts dd { margin: 0; font-size: 18px; }
 
   /* ---------- Contents (table of contents) ---------- */
   .contents { max-width: 1440px; margin: 0 auto; padding: 136px var(--gutter) 88px; display: grid; grid-template-columns: 4fr 7fr; gap: 96px; }
@@ -280,11 +289,8 @@
   }
 
   @media (max-width: 1100px) {
-    .m-hero { grid-template-columns: 1fr; }
-    .m-hero .txt { padding: 72px 24px 40px; }
-    .m-hero h1 { font-size: 72px; }
-    .m-hero .pic { height: 320px; }
-    .m-hero .pic::after { background: linear-gradient(180deg, var(--wine) 0, rgba(190,17,39,0) 30%); }
+    .mh-banner { height: 440px; }
+    .m-hero h1 { font-size: 84px; }
     .contents { grid-template-columns: 1fr; gap: 48px; padding: 72px 24px 48px; }
     .toc { columns: 1; }
     /* Two rows: Food / Wine switch + search, then the section tabs */
@@ -349,12 +355,15 @@
 
   /* ---------- Phone ---------- */
   @media (max-width: 760px) {
-    .m-hero { min-height: 0; }
-    .m-hero .txt { padding: 80px 20px 40px; gap: 12px; }
+    .mh-banner { height: 340px; }
+    .mh-in { gap: 10px; }
+    .m-hero h1 { font-size: 60px; margin-top: 6px; }
     .m-hero .zh-name { font-size: 16px; }
-    .m-hero .lede { font-size: 18px; margin-top: 4px; }
-    .m-hero .note-line { margin-top: 12px; padding-top: 12px; font-size: 14px; }
-    .m-hero .pic { height: 220px; }
+    .m-hero .lede { font-size: 17px; }
+    .mh-facts { padding: 18px 12px; }
+    .mh-facts div { padding: 0 6px; }
+    .mh-facts dt { font-size: 11px; letter-spacing: .16em; }
+    .mh-facts dd { font-size: 15px; }
 
     .contents { padding: 40px 20px 32px; gap: 0; }
     .contents .note { gap: 16px; }
@@ -443,14 +452,23 @@
 <body data-page="menu">
 <div class="shell">
 <main>
-  <section class="m-hero">
-    <div class="txt">
-      <h1>Menu</h1>
-      <span class="zh-name">御食園 · 川菜館</span>
-      <p class="lede">Szechuan classics and Chef Han’s signature dishes, cooked to order every day with fresh ingredients.</p>
-      <p class="note-line">Michelin Bib Gourmand, 2012 to present</p>
+  <!-- Menu header: full-width photo banner with the page title centred, then a slim info strip -->
+  <section class="m-hero" aria-labelledby="menuTitle">
+    <div class="mh-banner">
+      <img src="assets/home/band2.png" alt="" width="1200" height="800">
+      <div class="mh-in">
+        <nav class="mh-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Menu</span></nav>
+        <h1 id="menuTitle">Menu</h1>
+        <span class="zh-name" lang="zh-Hant">菜 單</span>
+        <i class="mh-rule" aria-hidden="true"></i>
+        <p class="lede">Szechuan classics and Chef Han’s signature dishes, cooked to order every day.</p>
+      </div>
     </div>
-    <div class="pic"><img src="assets/home/band2.png" alt=""></div>
+    <dl class="mh-facts">
+      <div><dt>Lunch</dt><dd>11:30am to 3pm</dd></div>
+      <div><dt>Dinner</dt><dd>4:30 to 9pm</dd></div>
+      <div><dt>Closed</dt><dd>Tuesdays</dd></div>
+    </dl>
   </section>
 
   <div id="barAnchor"></div>
