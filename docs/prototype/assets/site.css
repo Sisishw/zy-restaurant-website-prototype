@@ -401,3 +401,29 @@ a, button { -webkit-tap-highlight-color: transparent; }
 
 /* Phone: single main buttons run full width, like the button pairs */
 @media (max-width: 700px) { .btn-row:not(.btn-pair) { padding-inline: 24px; } .btn-row.btn-pair { justify-content: stretch; padding-inline: 24px; } .btn-row > .btn { width: 100%; min-height: 52px; } }
+
+
+/* ---------- Phone quick-action bar (bottom of the screen) ---------- */
+.quickbar { display: none; }
+@media (max-width: 760px) {
+  :root { --qb-h: 64px; }
+  /* Reserve lives in the bottom bar on phones, so the header keeps just the menu button and the logo */
+  .header-cta { display: none; }
+  .logo { width: 200px; height: 26.2px; }
+  .quickbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; display: grid; grid-template-columns: repeat(4, 1fr); padding-bottom: env(safe-area-inset-bottom); background: #fff; border-top: 1px solid var(--hairline); box-shadow: 0 0 13px rgba(0,0,0,.12); }
+  .quickbar a { position: relative; height: var(--qb-h); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--text-1); font-size: 11px; line-height: 1; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+  .quickbar svg { width: 26px; height: 26px; stroke: var(--zny-prim); }
+  .quickbar a[aria-current="page"] { color: var(--zny-prim); }
+  .quickbar a[aria-current="page"]::before { content: ""; position: absolute; top: -1px; left: 28%; right: 28%; height: 2px; background: var(--zny-prim); }
+  .quickbar a:active svg { transform: scale(.92); }
+  .quickbar a:focus-visible { outline: 2px solid var(--zny-prim); outline-offset: -4px; }
+  .qb-n { position: absolute; top: 8px; left: calc(50% + 6px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--zny-prim); color: #fff; font-size: 11px; font-weight: 600; letter-spacing: 0; line-height: 18px; text-align: center; }
+  .qb-n.bump { animation: qbBump .45s var(--ease-out); }
+  @keyframes qbBump { 40% { transform: scale(1.35); } }
+  body { padding-bottom: calc(var(--qb-h) + env(safe-area-inset-bottom)); }
+  body.nav-open .quickbar { visibility: hidden; }
+  /* The Order item replaces the separate order bar on phones */
+  body.has-order .order-bar { display: none; }
+  .concept-note, body.has-order .concept-note { bottom: calc(var(--qb-h) + 10px + env(safe-area-inset-bottom)); }
+  .toast, body.has-order .toast { bottom: calc(var(--qb-h) + 72px + env(safe-area-inset-bottom)); }
+}

@@ -119,6 +119,41 @@
     </div>`;
   shell.append(footer);
 
+  // Phone: quick-action bar fixed to the bottom of the screen (Call, Menu, Order, Reserve).
+  // Shown only on phones by CSS. The Order item carries the takeout count and opens the order when there is one.
+  const ico = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const QUICK = [
+    ["Call", "tel:+14159818988", "", ico('<path d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.1 6.1l1.3-2 4 1.5v3a1.6 1.6 0 0 1-1.7 1.6A16.5 16.5 0 0 1 5 5.2a1.6 1.6 0 0 1 1.6-1.7z"/>')],
+    ["Menu", "menu.html", "menu", ico('<path d="M4 5.5c2.6-.9 5.3-.6 8 1v13c-2.7-1.6-5.4-1.9-8-1z"/><path d="M20 5.5c-2.6-.9-5.3-.6-8 1v13c2.7-1.6 5.4-1.9 8-1z"/>')],
+    ["Order", "order.html", "order", ico('<path d="M5 8h14l-1 12H6z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/>')],
+    ["Reserve", "reservations.html", "reservations", ico('<rect x="4" y="5.5" width="16" height="14.5" rx="1"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>')],
+  ];
+  const quick = document.createElement("nav");
+  quick.className = "quickbar";
+  quick.setAttribute("aria-label", "Quick actions");
+  quick.innerHTML = QUICK.map(([label, href, key, svg]) =>
+    `<a href="${href}"${key && key === current ? ' aria-current="page"' : ""}${key === "order" ? ' class="qb-order"' : ""}>${svg}<span>${label}</span>${key === "order" ? '<b class="qb-n" hidden></b>' : ""}</a>`
+  ).join("");
+  document.body.append(quick);
+  const qOrder = quick.querySelector(".qb-order"), qN = quick.querySelector(".qb-n");
+  let lastN = -1;
+  const orderCount = () => {
+    if (window.ZYOrder) return window.ZYOrder.count();
+    try { return (JSON.parse(localStorage.getItem("zy-order")) || { items: [] }).items.reduce((n, i) => n + (i.qty || 0), 0); } catch (e) { return 0; }
+  };
+  const syncQuick = () => {
+    const n = orderCount();
+    qN.hidden = n < 1; qN.textContent = n;
+    qOrder.setAttribute("aria-label", n ? `Order, ${n} ${n > 1 ? "items" : "item"}` : "Order");
+    if (lastN >= 0 && n > lastN) { qN.classList.remove("bump"); void qN.offsetWidth; qN.classList.add("bump"); }
+    lastN = n;
+  };
+  qOrder.addEventListener("click", (e) => { if (window.ZYOrder && window.ZYOrder.count() > 0) { e.preventDefault(); window.ZYOrder.open(); } });
+  document.addEventListener("zy-order", syncQuick);
+  addEventListener("storage", (e) => { if (e.key === "zy-order") syncQuick(); });
+  addEventListener("DOMContentLoaded", syncQuick);
+  syncQuick();
+
   // Concept label: shown on every page so visitors know this is a design prototype, not the official site.
   // Hidden only inside the project page's preview frames.
   // It can be closed; it stays closed for the rest of the visit.
