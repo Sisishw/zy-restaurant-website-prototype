@@ -16,13 +16,15 @@
   --grey-500: #685d5d; --grey-600: #443c3c; --grey-700: #231e1e;
   /* semantic */
   --zny-prim: var(--primary-500);
-  --text-1: #111111;
-  --text-2: #4b5563;
+  --text-1: #1c1714;           /* warm ink */
+  --text-2: #5c534c;
   --input: #9ca3af;
-  --border: #d0d0d0;
-  --hairline: rgba(17, 17, 17, .12);
-  --paper: #fbfaf8;            /* warm off-white for alternating sections */
-  --footer-bg: #222222;
+  --border: #ddd3c6;
+  --hairline: rgba(28, 23, 20, .14);
+  --paper: #f6f0e6;            /* rice paper for alternating sections */
+  --footer-bg: #16110f;        /* lacquer black */
+  --gold: #c9a66b;             /* soft gold, accents on dark */
+  --gold-lt: #efd9a7;          /* pale gold, accents on red */
   --nav-w: clamp(400px, 32vw, 520px);
   --font: "Crimson Text", Georgia, serif;
   --ease: cubic-bezier(.22, .61, .36, 1);
@@ -57,7 +59,7 @@ p { margin: 0; }
   display: inline-flex; align-items: center; gap: 14px;
   font-size: 13px; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: var(--zny-prim);
 }
-.eyebrow.light { color: #fff; }
+.eyebrow.light { color: var(--gold-lt); }
 
 /* ---------- Page enter / leave ---------- */
 .shell { opacity: 0; transition: opacity .6s var(--ease), margin-left .5s var(--ease-out); min-height: 100vh; }
@@ -154,16 +156,16 @@ body.nav-open .nav-close { opacity: 1; pointer-events: auto; transform: none; tr
 @media (hover: hover) and (pointer: fine) { .zoom:hover img { transform: scale(1.05); } }
 
 /* ---------- Footer ---------- */
-.footer { background: var(--footer-bg); color: #fff; padding: 120px var(--gutter) 48px; display: flex; flex-direction: column; gap: 40px; }
+.footer { background: var(--footer-bg); color: #fff; border-top: 3px solid var(--zny-prim); padding: 120px var(--gutter) 48px; display: flex; flex-direction: column; gap: 40px; }
 .footer-cols { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; }
 .footer-brand { display: flex; flex-direction: column; gap: 20px; align-self: stretch; }
 .footer-brand .name { font-size: 40px; line-height: 1.05; text-transform: uppercase; letter-spacing: .04em; }
 .footer-brand .awards { width: 256px; background: transparent; }
 .footer-nav { width: 200px; display: flex; flex-direction: column; gap: 6px; font-size: 20px; line-height: 1.6; }
 .footer-nav a { width: fit-content; opacity: .85; transition: opacity .2s, transform .3s var(--ease); }
-@media (hover: hover) and (pointer: fine) { .footer-nav a:hover { opacity: 1; transform: translateX(4px); color: var(--primary-200); } }
+@media (hover: hover) and (pointer: fine) { .footer-nav a:hover { opacity: 1; transform: translateX(4px); color: var(--gold); } }
 .footer-signup { width: 340px; display: flex; flex-direction: column; gap: 16px; }
-.footer-signup .title, .footer-hours .title { font-size: 13px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: #e5e7eb; margin-bottom: 4px; }
+.footer-signup .title, .footer-hours .title, .footer-parking .title { font-size: 13px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
 .footer-signup input {
   width: 340px; height: 44px; border: 0; border-bottom: 1px solid rgba(255,255,255,.45); background: transparent; color: #fff;
   padding: 0 4px; font-size: 17px; outline: none; transition: border-color .3s;
@@ -177,7 +179,15 @@ body.nav-open .nav-close { opacity: 1; pointer-events: auto; transform: none; tr
 @media (hover: hover) and (pointer: fine) { .footer-signup button:hover { background: #fff; color: var(--footer-bg); } }
 .footer-hours { width: 230px; display: flex; flex-direction: column; color: #e5e7eb; }
 .footer-hours .lines { font-size: 16px; line-height: 32px; }
-.footer-bottom { display: flex; flex-direction: column; gap: 24px; border-top: 1px solid rgba(255,255,255,.12); padding-top: 28px; }
+.footer-info { display: flex; flex-direction: column; gap: 40px; }
+.footer-parking { width: 260px; display: flex; flex-direction: column; color: #e5e7eb; }
+.footer-parking ul { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.footer-parking li { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; row-gap: 2px; padding-left: 14px; border-left: 2px solid var(--zny-prim); }
+.footer-parking b { flex-basis: 100%; font-size: 17px; font-weight: 600; color: #fff; }
+.footer-parking span { font-size: 15px; color: rgba(255,255,255,.7); }
+.footer-parking em { font-size: 13px; font-style: normal; letter-spacing: .06em; color: var(--gold); white-space: nowrap; }
+.footer-parking p { margin-top: 16px; font-size: 14px; font-style: italic; color: rgba(255,255,255,.6); }
+.footer-bottom { display: flex; flex-direction: column; gap: 24px; border-top: 1px solid rgba(201,166,107,.35); padding-top: 28px; }
 .socials { display: flex; gap: 14px; }
 .socials a { opacity: .75; transition: opacity .2s, transform .3s var(--ease); }
 @media (hover: hover) and (pointer: fine) { .socials a:hover { opacity: 1; transform: translateY(-2px); } }
@@ -287,6 +297,8 @@ textarea.field.tall { height: 160px; }
 .concept-note a:focus-visible, .concept-x:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 4px; }
 .concept-x { width: 36px; height: 36px; flex: none; border: 0; border-radius: 50%; background: none; color: rgba(255,255,255,.8); font-size: 22px; line-height: 1; cursor: pointer; }
 @media (hover: hover) and (pointer: fine) { .concept-x:hover { background: rgba(255,255,255,.14); color: #fff; } }
+/* Leave room so the concept label never covers the footer's last lines */
+body:has(.concept-note) .footer { padding-bottom: 104px; }
 @media (max-width: 700px) { .concept-note { left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); justify-content: space-between; padding-left: 14px; } .concept-x { width: 44px; height: 44px; } .concept-note span { display: none; } .concept-note em { border: 0; padding: 0; } .concept-note em::before { content: "Design concept · "; } }
 
 /* Placeholder note: marks content that stands in for something real (sample data, external services) */

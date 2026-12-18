@@ -103,9 +103,20 @@
         <input type="email" placeholder="Email address" aria-label="Email address">
         <button type="submit">Sign Up</button>
       </form>
-      <div class="footer-hours">
-        <div class="title">Opening Hours</div>
-        <div class="lines">Mon: 11:30am to 3pm | 4:30 to 9pm<br>Tue: Closed<br>Wed: 11:30am to 3pm | 4:30 to 9pm<br>Thu: 11:30am to 3pm | 4:30 to 9pm<br>Fri: 11:30am to 3pm | 4:30 to 9pm<br>Sat: 11:30am to 3pm | 4:30 to 9pm<br>Sun: 11:30am to 3pm | 4:30 to 9pm</div>
+      <div class="footer-info">
+        <div class="footer-hours">
+          <div class="title">Opening Hours</div>
+          <div class="lines">Mon: 11:30am to 3pm | 4:30 to 9pm<br>Tue: Closed<br>Wed: 11:30am to 3pm | 4:30 to 9pm<br>Thu: 11:30am to 3pm | 4:30 to 9pm<br>Fri: 11:30am to 3pm | 4:30 to 9pm<br>Sat: 11:30am to 3pm | 4:30 to 9pm<br>Sun: 11:30am to 3pm | 4:30 to 9pm</div>
+        </div>
+        <div class="footer-parking">
+          <div class="title">Parking</div>
+          <ul>
+            <li><b>Portsmouth Square Garage</b><span>733 Kearny Street</span><em>2 min walk</em></li>
+            <li><b>North Beach Garage</b><span>735 Vallejo Street</span><em>6 min walk</em></li>
+            <li><b>Vallejo Street Garage</b><span>766 Vallejo Street</span><em>6 min walk</em></li>
+          </ul>
+          <p>Street parking on Jackson Street is metered and limited.</p>
+        </div>
       </div>
     </div>
     <div class="footer-bottom">
@@ -114,7 +125,7 @@
       </div>
       <div class="footer-legal">
         <p>655 Jackson Street, San Francisco, CA 94133 | (415) 981-8988</p>
-        <p class="faint">Privacy And Cookie Policy | Z &amp; Y Restaurant © 2026 · All rights reserved</p>
+        <p class="faint">Privacy And Cookie Policy | <a href="credits.html">Photo credits</a> | Z &amp; Y Restaurant © 2026 · All rights reserved</p>
       </div>
     </div>`;
   shell.append(footer);

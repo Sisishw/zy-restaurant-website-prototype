@@ -85,7 +85,7 @@
   .chap-wrap.red { background: var(--zny-prim); color: #fff; }
   .chap.flip { grid-template-columns: 8fr 4fr; }
   .chap.flip .chap-head { order: 2; }
-  .red .chap-head .num, .red .chap-head .zh, .red .plate .no { color: #fdc0c3; }
+  .red .chap-head .num, .red .chap-head .zh, .red .plate .no { color: var(--gold-lt); }
   .red .chap-head p, .red .chap-head .count, .red .plate .cap { color: rgba(255,255,255,.82); }
   .red .frame { background: rgba(255,255,255,.08); }
   .red .plate button:focus-visible { outline-color: #fff; }
@@ -102,9 +102,7 @@
 
   /* ---------- Closing ---------- */
   .g-close { max-width: 1440px; margin: 0 auto; padding: 144px var(--gutter); display: grid; grid-template-columns: 7fr 5fr; gap: 88px; align-items: center; }
-  .gc-pic { aspect-ratio: 4 / 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px; background: var(--paper); border: 1px dashed var(--border); text-align: center; }
-  .gc-pic b { font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--zny-prim); }
-  .gc-pic span { font-size: 17px; font-style: italic; color: var(--secondary-400); }
+  .gc-pic img { display: block; width: 100%; height: auto; }
   .gc-txt { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
   .gc-txt .zh { font-size: 16px; letter-spacing: .5em; color: var(--zny-prim); }
   .gc-txt h2 { margin: 0; font-size: 52px; line-height: 1.05; font-weight: 400; letter-spacing: -.015em; }
@@ -193,7 +191,7 @@
   <div id="chaps"></div>
 
   <section class="g-close">
-    <div class="gc-pic" aria-hidden="true" data-reveal><b>Photo placeholder</b><span>Guests sharing dishes around a round table</span></div>
+    <div class="gc-pic" data-reveal><img src="assets/photos/shared-table.jpg" alt="Dishes shared on a round table with a lazy susan" width="1280" height="964" loading="lazy"></div>
     <div class="gc-txt" data-reveal style="--d:80ms">
       <span class="zh" lang="zh-Hant">歡迎光臨</span>
       <h2>Join us at the table</h2>

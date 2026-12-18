@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <style>
-  :root { --wine: #BE1127; --wine-2: #800817; --gold: #fdc0c3; }
+  :root { --wine: #BE1127; --wine-2: #800817; --gold: var(--gold-lt); }
 
   /* ---------- Hero: split panel ---------- */
   .m-hero { display: grid; grid-template-columns: 5fr 7fr; min-height: 640px; background: var(--wine); color: #fff; overflow: hidden; }
@@ -75,7 +75,11 @@
   /* ---------- Shared photo slot / placeholder ---------- */
   .ph { position: relative; overflow: hidden; background: #f1f0f0 radial-gradient(circle at 30% 20%, #fff 0, transparent 60%); display: grid; place-items: center; }
   .ph::before { content: ""; position: absolute; inset: 12px; border: 1px solid rgba(190,17,39,.16); pointer-events: none; z-index: 1; transition: inset .5s var(--ease-out); }
-  .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+  /* Dish photos are shown whole (never cropped) on a soft backdrop; the frame line and Chinese name show only when a photo is missing */
+  .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); z-index: 1; }
+  .ph:has(img) { background: var(--paper); }
+  .ph:has(img)::before, .ph:has(img) .ph-cam, .ph:has(img) .ph-code { display: none; }
+  .sig-card .ph:has(img) { background: rgba(0,0,0,.14); }
   .ph-zh { font-size: 34px; letter-spacing: .25em; color: rgba(190,17,39,.38); text-align: center; padding: 0 24px 0 calc(24px + .25em); line-height: 1.3; }
   .ph-code { position: absolute; left: 22px; bottom: 18px; font-size: 11px; font-weight: 600; letter-spacing: .2em; color: rgba(36,36,36,.42); }
   .ph-cam { position: absolute; right: 20px; bottom: 16px; width: 18px; height: 18px; stroke: rgba(36,36,36,.32); }
@@ -94,11 +98,11 @@
   .sig-card[hidden] { display: none; }
   .sig-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; }
   .sig-card .ph { height: auto; aspect-ratio: 1; background: var(--wine-2); }
-  .sig-card .ph::before { border-color: rgba(253,192,195,.28); }
-  .sig-card .ph-zh { color: rgba(253,192,195,.55); font-size: 32px; padding: 0 16px; }
+  .sig-card .ph::before { border-color: rgba(239,217,167,.28); }
+  .sig-card .ph-zh { color: rgba(239,217,167,.55); font-size: 32px; padding: 0 16px; }
   .sig-card .ph-code { color: rgba(255,255,255,.4); }
   .sig-card .ph-cam { stroke: rgba(255,255,255,.35); }
-  .sig-card .big { position: absolute; left: 22px; top: 14px; z-index: 2; font-size: 80px; line-height: 1; font-weight: 700; color: transparent; -webkit-text-stroke: 1px rgba(253,192,195,.7); }
+  .sig-card .big { position: absolute; left: 22px; top: 14px; z-index: 2; font-size: 80px; line-height: 1; font-weight: 700; color: transparent; -webkit-text-stroke: 1px rgba(239,217,167,.7); }
   @media (hover: hover) and (pointer: fine) { .sig-card:hover .ph img { transform: scale(1.05); } }
   @media (hover: hover) and (pointer: fine) { .sig-card:hover .ph::before { inset: 18px; } }
   .sig-card .row { display: flex; align-items: baseline; gap: 14px; }
@@ -145,7 +149,7 @@
   .tag { padding: 3px 10px; border: 1px solid var(--primary-300); color: var(--zny-prim); font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
   .tag.spicy { border-color: transparent; background: var(--primary-100); }
   .tag.soft { border-color: var(--hairline); color: var(--text-2); }
-  .sig .tag { border-color: rgba(253,192,195,.5); color: var(--gold); }
+  .sig .tag { border-color: rgba(239,217,167,.55); color: var(--gold); }
   .sig .tag.spicy { background: rgba(255,255,255,.18); border-color: transparent; color: #fff; }
   .sig .tag.soft { border-color: rgba(255,255,255,.2); color: rgba(255,255,255,.7); }
   .reveal-r { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease-out) var(--d, 0ms), transform .8s var(--ease-out) var(--d, 0ms), background .35s, padding .45s var(--ease-out); }
@@ -201,7 +205,7 @@
   @keyframes swapIn { from { opacity: 0; transform: translateX(12px); } }
   /* Join us at the table: red band, title on the left, two large action tiles on the right */
   .table-cta { background: var(--wine); color: #fff; }
-  .tc-in { max-width: 1440px; margin: 0 auto; padding: 120px var(--gutter); display: grid; grid-template-columns: 5fr 7fr; gap: 80px; align-items: end; }
+  .tc-in { max-width: 1440px; margin: 0 auto; padding: 120px var(--gutter); display: grid; grid-template-columns: 5fr 7fr; gap: 80px; align-items: start; }
   .tc-head { display: flex; flex-direction: column; gap: 20px; }
   .tc-head .zh { font-size: 16px; letter-spacing: .5em; color: var(--gold); }
   .tc-head h2 { margin: 0; font-size: 56px; line-height: 1.05; font-weight: 400; letter-spacing: -.015em; }
@@ -221,18 +225,10 @@
   }
 
   /* Wine: pairing guide, three clickable tiles that jump to a section */
-  .wine-pic { aspect-ratio: 4 / 3; }
+  .wine-pic img { display: block; width: 100%; height: auto; }
   .ph-frame { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px; background: var(--paper); border: 1px dashed var(--border); text-align: center; }
   .ph-frame b { font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--zny-prim); }
   .ph-frame span { font-size: 17px; font-style: italic; color: var(--secondary-400); }
-  .pair-guide { list-style: none; margin: 0 0 72px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; counter-reset: pg; }
-  .pair-guide a { display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 32px; background: var(--wine); color: #fff; transition: background .35s var(--ease); }
-  .pair-guide .n { font-size: 13px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
-  .pair-guide b { font-size: 30px; line-height: 1.15; font-weight: 400; }
-  .pair-guide .w { font-size: 17px; font-style: italic; color: rgba(255,255,255,.82); }
-  .pair-guide .go { margin-top: auto; padding-top: 18px; font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
-  .pair-guide a:focus-visible { outline: 2px solid var(--wine); outline-offset: 4px; }
-  @media (hover: hover) and (pointer: fine) { .pair-guide a:hover { background: var(--wine-2); } }
   .wine-cat .hd .meta { margin-top: 10px; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--secondary-400); }
 
   [data-view][hidden] { display: none; }
@@ -280,8 +276,7 @@
     .wine { padding: 64px 24px 24px; }
     .wine-intro, .wine-cat { grid-template-columns: 1fr; gap: 28px; }
     .tc-in { grid-template-columns: 1fr; gap: 48px; padding: 96px 24px; }
-    .pair-guide a { padding: 28px 24px; }
-    .wine-cat .hd { position: static; flex-direction: row; align-items: baseline; gap: 14px; }
+      .wine-cat .hd { position: static; flex-direction: row; align-items: baseline; gap: 14px; }
   }
 
   @media (max-width: 1100px) {
@@ -441,10 +436,7 @@
     .tc-card { min-height: 0; padding: 28px 24px 24px; }
     .tc-card b { margin-top: 20px; font-size: 26px; }
     .tc-card .go { top: 24px; right: 22px; }
-    .pair-guide { grid-template-columns: 1fr; gap: 12px; margin-bottom: 40px; }
-    .pair-guide a { padding: 24px; }
-    .pair-guide b { font-size: 24px; }
-    .wine-cat .hd .meta { margin: 0 0 0 auto; font-size: 11px; }
+          .wine-cat .hd .meta { margin: 0 0 0 auto; font-size: 11px; }
   }
 </style>
 </head>
@@ -508,13 +500,8 @@
           <div><dt>Service</dt><dd>Dine-in only. Wine isn’t available for pickup or delivery.</dd></div>
         </dl>
       </div>
-      <div class="wine-pic ph-frame" aria-hidden="true"><b>Photo placeholder</b><span>A glass of Riesling beside fish in flaming chili oil</span></div>
+      <div class="wine-pic"><img src="assets/photos/white-wine.jpg" alt="A glass of white wine raised at a lively table" width="1280" height="854" loading="lazy"></div>
     </div>
-    <ol class="pair-guide" aria-label="How to pair wine with Szechuan food">
-      <li><a href="#wine-white"><span class="n">For chili heat</span><b>Off-dry whites</b><span class="w">Riesling, Gewürztraminer</span><span class="go">See whites →</span></a></li>
-      <li><a href="#wine-red"><span class="n">For duck and cumin</span><b>Light, juicy reds</b><span class="w">Gamay, Pinot Noir</span><span class="go">See reds →</span></a></li>
-      <li><a href="#wine-rice-wine-sake"><span class="n">For braised dishes</span><b>Warm rice wine</b><span class="w">Aged Shaoxing, served warm</span><span class="go">See rice wine →</span></a></li>
-    </ol>
   </section>
 
   <div data-view="food">
@@ -780,7 +767,7 @@
   }
   addEventListener("scroll", spy, { passive: true });
   document.addEventListener("click", (e) => {
-    const a = e.target.closest("#catNav a, #wineNav a, #toc a, .pair-guide a"); if (!a) return;
+    const a = e.target.closest("#catNav a, #wineNav a, #toc a"); if (!a) return;
     e.preventDefault(); document.querySelector(a.getAttribute("href")).scrollIntoView({ behavior: "smooth" });
   });
 

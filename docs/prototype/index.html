@@ -13,10 +13,32 @@
   .hero-text .mark { width: 40px; height: 37px; object-fit: cover; }
   .hero-img { width: 100%; padding: 0 var(--gutter); }
   .hero-img { overflow: hidden; }
-  .hero-img .frame { overflow: hidden; height: 680px; background: var(--border); clip-path: inset(6% 4% 6% 4%); transition: clip-path 1.6s var(--ease-out); }
+  .hero-img .frame { clip-path: inset(6% 4% 6% 4%); transition: clip-path 1.6s var(--ease-out); }
+  .hero-img figure { margin: 0; min-width: 0; overflow: hidden; }
   body.is-loaded .hero-img .frame { clip-path: inset(0 0 0 0); }
-  .hero-img img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); transition: transform 2.4s var(--ease-out); }
+  .hero-img img { display: block; width: 100%; height: auto; transform: scale(1.12); transition: transform 2.4s var(--ease-out); }
   body.is-loaded .hero-img img { transform: scale(1); }
+  /* Laptop and tablet: same 680px box as the original header */
+  @media (min-width: 761px) {
+    .hero-img figure { height: 680px; }
+    .hero-img img { height: 100%; object-fit: cover; object-position: 50% 45%; }
+  }
+
+  /* Recognition band: lacquer black, soft gold, cinnabar seal */
+  .honors { --lac: var(--footer-bg); background: var(--lac); color: #fff; padding: 20px var(--gutter); }
+  .honors-in { max-width: 1440px; margin: 0 auto; padding: 72px 40px 64px; border-top: 1px solid rgba(201,166,107,.55); border-bottom: 1px solid rgba(201,166,107,.55); position: relative; display: flex; flex-direction: column; align-items: center; gap: 44px; text-align: center; }
+  .honors-in::before, .honors-in::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; background: rgba(201,166,107,.25); }
+  .honors-in::before { top: 5px; } .honors-in::after { bottom: 5px; }
+  .honors-head { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .seal { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 6px; background: var(--zny-prim); color: #fff; font-size: 26px; line-height: 1; border-radius: 4px; box-shadow: inset 0 0 0 3px var(--zny-prim), inset 0 0 0 4px rgba(255,255,255,.6); }
+  .honors-head h2 { margin: 0; font-size: 44px; line-height: 1.1; font-weight: 400; letter-spacing: -.01em; color: #fff; }
+  .honors-head .zh { font-size: 16px; letter-spacing: .6em; color: var(--gold); padding-left: .6em; }
+  .honors-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, 104px); gap: 28px; justify-content: center; }
+  .honors-list li { display: grid; place-items: center; width: 104px; height: 104px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(201,166,107,.45); transition: transform .5s var(--ease-out), box-shadow .5s var(--ease); }
+  .honors-list img { width: 88px; height: 88px; object-fit: contain; }
+  @media (hover: hover) and (pointer: fine) { .honors-list li:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px var(--gold), 0 12px 28px rgba(0,0,0,.45); } }
+  .honors-note { margin: 0; font-size: 18px; font-style: italic; color: rgba(255,255,255,.72); }
+  .honors-note i { font-style: normal; color: var(--gold); padding: 0 10px; }
 
   .about-band { background: var(--zny-prim); color: #fff; padding: 120px 24px; display: flex; justify-content: center; }
   .about-band .inner { width: 800px; display: flex; flex-direction: column; align-items: center; gap: 32px; text-align: center; }
@@ -34,6 +56,23 @@
   .feat.flip .feat-in { grid-template-columns: 5fr 6fr; }
   .feat.flip .feat-pic { order: 2; }
   .feat-pic { display: block; overflow: hidden; }
+  /* Menu: photo bleeds to the left edge of the screen */
+  .feat.bleed .feat-in { max-width: none; padding: 128px var(--gutter) 128px 0; grid-template-columns: 1fr 1fr; gap: 96px; }
+  .feat.bleed .feat-txt { max-width: 560px; }
+  .feat.bleed.right .feat-in { padding: 128px 0 128px var(--gutter); }
+  .feat.bleed.right .feat-pic { order: 2; }
+  .feat.bleed.right + .resv, .feat.bleed + .feat.bleed .feat-in { padding-top: 0; }
+  /* Pickup & Delivery: heading row, then one big photo with two stacked beside it (column widths keep the heights matched) */
+  /* Reservations: photo across eight columns, a white card overlapping the last two */
+  .resv { background: var(--paper); }
+  .resv-in { max-width: 1440px; margin: 0 auto; padding: 128px var(--gutter); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; }
+  .resv-pic { grid-column: 1 / 9; grid-row: 1; display: block; overflow: hidden; }
+  .resv-pic img { display: block; width: 100%; height: auto; transition: transform 1.2s var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) { .resv-pic:hover img { transform: scale(1.03); } }
+  .resv-card { grid-column: 7 / 13; grid-row: 1; position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 56px; background: #fff; box-shadow: 0 30px 60px rgba(17,17,17,.08); }
+  .resv-card h2 { margin: 6px 0 0; font-size: 56px; line-height: 1.05; font-weight: 400; letter-spacing: -.015em; }
+  .resv-card .zh { font-size: 18px; letter-spacing: .5em; color: var(--zny-prim); }
+  .resv-card p { margin: 10px 0 14px; font-size: 20px; line-height: 1.55; color: var(--text-2); }
   .feat-pic img { width: 100%; height: auto; transition: transform 1.2s var(--ease-out); }
   @media (hover: hover) and (pointer: fine) { a.feat-pic:hover img { transform: scale(1.03); } }
   .feat-txt { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; max-width: 520px; }
@@ -57,8 +96,8 @@
   .ex-row { display: grid; grid-template-columns: 7fr 5fr; column-gap: 32px; row-gap: 22px; }
   .ex-row.flip { grid-template-columns: 5fr 7fr; margin-top: 80px; }
   .ex-pic { display: block; overflow: hidden; background: var(--paper); }
-  .ex-pic.big img, .ex-pic.big .photo-ph { width: 100%; height: auto; aspect-ratio: 4 / 3; }
-  .ex-pic:not(.big) .photo-ph { height: 100%; aspect-ratio: auto; }
+  .ex-pic { align-self: start; }
+  .ex-pic img { display: block; width: 100%; height: auto; }
   .ex-pic img { transition: transform 1.2s var(--ease-out); }
   .ex-txt { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 18px; padding-bottom: 20px; border-bottom: 1px solid var(--hairline); }
   .ex-n { align-self: start; padding-top: 6px; font-size: 13px; font-weight: 600; letter-spacing: .2em; color: var(--zny-prim); font-variant-numeric: lining-nums; }
@@ -70,7 +109,6 @@
   /* Visit: storefront photo beside the details */
   .visit { background: var(--paper); border-top: 1px solid var(--hairline); }
   .visit-in { max-width: 1440px; margin: 0 auto; padding: 120px var(--gutter); display: grid; grid-template-columns: 6fr 5fr; gap: 80px; align-items: center; }
-  .visit-pic .photo-ph { background: #fff; }
   .visit-info { display: flex; flex-direction: column; gap: 36px; }
   .visit-head { display: flex; flex-direction: column; gap: 8px; }
   .visit-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 32px; }
@@ -84,6 +122,15 @@
   /* Photo breaks between sections: placeholders until the photography is ready */
   /* Same column as every section (1440px max, page gutter), so photo edges line up */
   .ph-band { height: 520px; max-width: 1440px; margin-inline: auto; padding: 0 var(--gutter); }
+  /* Photo rows: each photo keeps its own shape; widths follow each photo's ratio so the row shares one height */
+  .ph-row { display: flex; gap: 32px; max-width: 1440px; margin: 0 auto; padding: 0 var(--gutter); }
+  .ph-row figure { margin: 0; min-width: 0; overflow: hidden; }
+  .ph-row img { display: block; width: 100%; height: auto; }
+  .about-band + .ph-row, .feat.alt + .ph-row { margin-top: var(--ph-gap, 120px); }
+  .feat:not(.alt) + .ph-row, .more + .ph-row { margin-bottom: var(--ph-gap, 120px); }
+  .visit-map { position: relative; aspect-ratio: 3 / 2; background: var(--border); }
+  .visit-map img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .visit-map small { position: absolute; right: 0; bottom: 0; padding: 4px 8px; background: rgba(255,255,255,.85); font: 400 11px/1.3 system-ui, sans-serif; color: #444; }
   .ph-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 1440px; margin-inline: auto; padding: 0 var(--gutter); }
   .ph-duo .ph-frame { aspect-ratio: 4 / 5; }
   .ph-frame { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px; background: var(--paper); border: 1px dashed var(--border); text-align: center; }
@@ -94,7 +141,9 @@
   .ph-duo, .more + .ph-band { margin-bottom: var(--ph-gap, 120px); }
 
   @media (max-width: 1100px) {
-    .hero-img { padding: 0 24px; } .hero-img img { height: 50vw; }
+    .honors { padding: 16px 24px; }
+    .honors-list { grid-template-columns: repeat(4, 104px); gap: 28px 40px; }
+    .hero-img { padding: 0 24px; }
     .feat-in, .feat.flip .feat-in { grid-template-columns: 1fr 1fr; gap: 48px; padding: 96px 24px; }
     .feat-txt h2 { font-size: 44px; }
     .more-in { padding: 96px 24px; }
@@ -105,9 +154,26 @@
     .ex-copy p { white-space: normal; }
     .visit-in { grid-template-columns: 1fr; gap: 40px; padding: 88px 24px; }
     .ph-band { height: 400px; padding: 0 24px; }
+    .ph-row { gap: 20px; padding: 0 24px; }
     .ph-duo { gap: 20px; padding: 0 24px; }
+    .feat.bleed .feat-in { padding: 96px 24px 96px 0; gap: 48px; }
+    .feat.bleed.right .feat-in { padding: 96px 0 96px 24px; }
+    .feat.bleed + .feat.bleed .feat-in { padding-top: 0; }
+    .resv-card h2 { font-size: 44px; }
+    .resv-in { padding: 96px 24px; }
+    .resv-pic { grid-column: 1 / 10; }
+    .resv-card { grid-column: 6 / 13; padding: 40px; }
   }
   @media (max-width: 760px) {
+    .honors { padding: 12px 12px; }
+    .honors-in { padding: 48px 12px 40px; gap: 32px; }
+    .honors-head h2 { font-size: 30px; }
+    .seal { width: 38px; height: 38px; font-size: 22px; }
+    .honors-list { grid-template-columns: repeat(4, 1fr); gap: 16px 12px; width: 100%; }
+    .honors-list li { width: 100%; height: auto; aspect-ratio: 1; }
+    .honors-list img { width: 84%; height: 84%; }
+    .honors-note { font-size: 15px; }
+    .honors-note i { display: block; height: 0; overflow: hidden; }
     .feat-in, .feat.flip .feat-in { grid-template-columns: 1fr; gap: 28px; padding: 72px 20px; }
     .feat.flip .feat-pic { order: 0; }
     .feat-txt { gap: 10px; }
@@ -123,7 +189,6 @@
     .ex-row > :nth-child(1) { order: 1; } .ex-row > :nth-child(3) { order: 2; }
     .ex-row > :nth-child(2) { order: 3; } .ex-row > :nth-child(4) { order: 4; }
     .ex-row > :nth-child(2) { margin-top: 40px; }
-    .ex-pic .photo-ph, .ex-pic:not(.big) .photo-ph { height: auto; aspect-ratio: 4 / 3; }
     .ex-txt { padding: 16px 0 20px; gap: 2px 14px; }
     .ex-copy h3 { font-size: 24px; }
     .ex-copy p { font-size: 15px; }
@@ -132,11 +197,23 @@
     .visit-info { gap: 28px; }
     .visit-cols { grid-template-columns: 1fr; gap: 20px; }
     .visit-col p { font-size: 18px; }
+    main .visit-col h3 { font-size: 12px !important; line-height: 1.3 !important; margin-bottom: 6px; }
+    .visit-map { aspect-ratio: 4 / 3; }
     .about-band { padding: 80px 20px; }
     .ph-band { height: 260px; padding: 0 20px; }
+    .ph-row { gap: 12px; padding: 0 20px; }
     main { --ph-gap: 64px; }
     .ph-duo { gap: 12px; padding: 0 20px; }
     .ph-frame span { font-size: 14px; }
+    /* Photo sits inside the same 20px margins as every other photo, one photo gap below the row above */
+    .feat.bleed .feat-in { grid-template-columns: 1fr; gap: 28px; padding: var(--ph-gap) 20px 72px; }
+    .feat.bleed .feat-txt { padding: 0; }
+    .feat.bleed.right .feat-in, .feat.bleed + .feat.bleed .feat-in { padding: 0 20px 72px; }
+    .feat.bleed.right .feat-pic { order: 0; }
+    .hero-img { padding: 0 20px; }
+    .resv-in { display: block; padding: 72px 20px; }
+    .resv-card { margin: -48px 14px 0; padding: 28px 22px; gap: 10px; }
+    .resv-card p { font-size: 17px; }
   }
 </style>
 </head>
@@ -150,7 +227,29 @@
       <h1 class="head-1">A Taste of Szechuan</h1>
       <p class="head-caption">Founded in 2008, Z&amp;Y Restaurant, the award-winning Chinese culinary destination in San Francisco’s historic Chinatown, offers authentic Szechuan dishes created by Owner and Executive Chef Lijun Han.</p>
     </div>
-    <div class="hero-img"><div class="frame"><img src="assets/home/hero.png" alt="Szechuan dishes on the table"></div></div>
+    <div class="hero-img"><div class="frame"><figure><img src="assets/home/hero.png" alt="Szechuan dishes on the table" width="1352" height="1080"></figure></div></div>
+  </section>
+
+  <!-- Recognition: lacquer-black band with gold rules and a red seal -->
+  <section class="honors" aria-labelledby="honorsTitle">
+    <div class="honors-in">
+      <div class="honors-head" data-reveal>
+        <span class="seal" lang="zh-Hant" aria-hidden="true">譽</span>
+        <h2 id="honorsTitle">Recognised Across the Bay</h2>
+        <span class="zh" lang="zh-Hant">名店榮譽</span>
+      </div>
+      <ul class="honors-list" data-reveal style="--d:80ms">
+        <li><img src="assets/awards/michelin.png" alt="Michelin Bib Gourmand" width="116" height="116"></li>
+        <li><img src="assets/awards/thrillist.png" alt="Thrillist" width="116" height="116"></li>
+        <li><img src="assets/awards/lonely-planet.png" alt="Lonely Planet" width="116" height="116"></li>
+        <li><img src="assets/awards/sf-standard.png" alt="The San Francisco Standard" width="116" height="116"></li>
+        <li><img src="assets/awards/opentable.png" alt="OpenTable" width="116" height="116"></li>
+        <li><img src="assets/awards/sfchron-top100.png" alt="San Francisco Chronicle Top 100 Restaurants in the Bay Area, 2025" width="116" height="116"></li>
+        <li><img src="assets/awards/sf-badge.png" alt="San Francisco local press award" width="116" height="116"></li>
+        <li><img src="assets/awards/sfchron-top-chinese.png" alt="San Francisco Chronicle Top Chinese Restaurants in the Bay Area, 2025" width="116" height="116"></li>
+      </ul>
+      <p class="honors-note" data-reveal style="--d:160ms">Michelin Bib Gourmand every year since 2012 <i aria-hidden="true">·</i> San Francisco Chronicle Top 100, 2025</p>
+    </div>
   </section>
 
   <section class="about-band">
@@ -163,12 +262,13 @@
     </div>
   </section>
 
-  <div class="ph-band" aria-hidden="true"><div class="ph-frame"><b>Photo placeholder</b><span>Chef Han at the wok</span></div></div>
+  <div class="ph-row" data-reveal><figure style="flex:1.502"><img src="assets/photos/kitchen-team.jpg" alt="Cooks at work in a busy kitchen" width="1280" height="852" loading="lazy"></figure><figure style="flex:1.375"><img src="assets/photos/noodles.jpg" alt="A cook stretching hand-pulled noodles" width="1280" height="931" loading="lazy"></figure></div>
 
   <!-- Every page in the nav has a home on the home page, each with its own action -->
-  <section class="feat" aria-labelledby="fMenu">
+  <!-- Menu: the photo runs to the edge of the screen, text beside it -->
+  <section class="feat bleed" aria-labelledby="fMenu">
     <div class="feat-in">
-      <a class="feat-pic" href="menu.html" tabindex="-1" aria-hidden="true"><img src="assets/home/band2.png" alt="" loading="lazy"></a>
+      <a class="feat-pic" href="menu.html" tabindex="-1" aria-hidden="true"><img src="assets/home/band2.png" alt="" width="1200" height="800" loading="lazy"></a>
       <div class="feat-txt" data-reveal>
         <span class="eyebrow">Our cuisine</span>
         <h2 id="fMenu">The Menu</h2><span class="zh" lang="zh-Hant">菜單</span>
@@ -178,14 +278,10 @@
     </div>
   </section>
 
-  <div class="ph-duo" aria-hidden="true">
-    <div class="ph-frame"><b>Photo placeholder</b><span>Hand-cut noodles in the kitchen</span></div>
-    <div class="ph-frame"><b>Photo placeholder</b><span>Dried chilies and Sichuan peppercorns</span></div>
-  </div>
-
-  <section class="feat flip alt" aria-labelledby="fOrder">
+  <!-- Pickup & Delivery: mirror of the menu split, photo bleeding off the right edge -->
+  <section class="feat bleed right" aria-labelledby="fOrder">
     <div class="feat-in">
-      <div class="feat-pic"><div class="photo-ph"><b>Photo placeholder</b><span>Takeout bags ready at the pickup counter</span></div></div>
+      <a class="feat-pic" href="order.html" tabindex="-1" aria-hidden="true"><img src="assets/photos/takeout-bag.jpg" alt="" width="1920" height="1280" loading="lazy"></a>
       <div class="feat-txt" data-reveal>
         <span class="eyebrow">Takeout</span>
         <h2 id="fOrder">Pickup &amp; Delivery</h2><span class="zh" lang="zh-Hant">外賣</span>
@@ -195,16 +291,15 @@
     </div>
   </section>
 
-  <div class="ph-band" aria-hidden="true"><div class="ph-frame"><b>Photo placeholder</b><span>The dining room during dinner service</span></div></div>
-
-  <section class="feat" aria-labelledby="fReserve">
-    <div class="feat-in">
-      <a class="feat-pic" href="reservations.html" tabindex="-1" aria-hidden="true"><img src="assets/home/row1.png" alt="" loading="lazy"></a>
-      <div class="feat-txt" data-reveal>
+  <!-- Reservations: photo with a text card overlapping its edge -->
+  <section class="resv" aria-labelledby="fReserve">
+    <div class="resv-in">
+      <a class="resv-pic" href="reservations.html" tabindex="-1" aria-hidden="true"><img src="assets/home/row1.png" alt="" width="3840" height="2880" loading="lazy"></a>
+      <div class="resv-card" data-reveal>
         <span class="eyebrow">Dine with us</span>
         <h2 id="fReserve">Reservations</h2><span class="zh" lang="zh-Hant">訂位</span>
         <p>Please reserve at least one day in advance. We accept reservations for groups of 4 or more; for smaller groups, please call us.</p>
-        <div class="acts btn-pair"><a class="btn solid" href="reservations.html">Make a reservation</a><a class="btn" href="tel:+14159818988">Call (415) 981-8988</a></div>
+        <div class="acts btn-pair stack"><a class="btn solid" href="reservations.html">Make a reservation</a><a class="btn" href="tel:+14159818988">Call (415) 981-8988</a></div>
       </div>
     </div>
   </section>
@@ -219,30 +314,34 @@
       </div>
       <div class="ex-row">
         <a class="ex-pic big" href="gallery.html" tabindex="-1" aria-hidden="true" data-reveal><img src="assets/about/experience.png" alt="" loading="lazy"></a>
-        <a class="ex-pic" href="gift-cards.html" tabindex="-1" aria-hidden="true" data-reveal style="--d:80ms"><div class="photo-ph"><b>Photo placeholder</b><span>A Z&amp;Y gift card on the table</span></div></a>
+        <a class="ex-pic" href="gift-cards.html" tabindex="-1" aria-hidden="true" data-reveal style="--d:80ms"><img src="assets/photos/red-envelopes.jpg" alt="" width="1280" height="1379" loading="lazy"></a>
         <div class="ex-txt" data-reveal><span class="ex-n">01</span><div class="ex-copy"><h3>Gallery</h3><p>The table, the room and the evenings.</p></div><a class="btn sm" href="gallery.html">View the gallery</a></div>
         <div class="ex-txt" data-reveal><span class="ex-n">02</span><div class="ex-copy"><h3>Gift Cards</h3><p>The gift of Szechuan, sent by email.</p></div><a class="btn sm" href="gift-cards.html">Buy a gift card</a></div>
       </div>
       <div class="ex-row flip">
-        <a class="ex-pic" href="careers.html" tabindex="-1" aria-hidden="true" data-reveal><div class="photo-ph"><b>Photo placeholder</b><span>The kitchen team at work</span></div></a>
-        <a class="ex-pic big" href="press.html" tabindex="-1" aria-hidden="true" data-reveal style="--d:80ms"><div class="photo-ph"><b>Photo placeholder</b><span>Press clippings and the Michelin plaque</span></div></a>
+        <a class="ex-pic" href="careers.html" tabindex="-1" aria-hidden="true" data-reveal><img src="assets/photos/wok-fire.jpg" alt="" width="1280" height="1210" loading="lazy"></a>
+        <a class="ex-pic big" href="press.html" tabindex="-1" aria-hidden="true" data-reveal style="--d:80ms"><img src="assets/photos/newspaper.jpg" alt="" width="1280" height="852" loading="lazy"></a>
         <div class="ex-txt" data-reveal><span class="ex-n">03</span><div class="ex-copy"><h3>Careers</h3><p>Join Chef Han’s kitchen and dining room team.</p></div><a class="btn sm" href="careers.html">See open roles</a></div>
         <div class="ex-txt" data-reveal><span class="ex-n">04</span><div class="ex-copy"><h3>Press</h3><p>Michelin Bib Gourmand every year since 2012.</p></div><a class="btn sm" href="press.html">Read the press</a></div>
       </div>
     </div>
   </section>
 
-  <div class="ph-band" aria-hidden="true"><div class="ph-frame"><b>Photo placeholder</b><span>Lanterns over Chinatown at night</span></div></div>
+  <div class="ph-row" data-reveal><figure style="flex:1.934"><img src="assets/photos/lanterns.jpg" alt="Red lanterns strung over a Chinatown street" width="1280" height="662" loading="lazy"></figure></div>
 
   <section class="visit" aria-labelledby="visitTitle">
     <div class="visit-in">
-      <div class="visit-pic" data-reveal><div class="photo-ph"><b>Photo placeholder</b><span>The Z&amp;Y storefront on Jackson Street</span></div></div>
+      <div class="visit-map" data-reveal>
+        <img src="assets/photos/map-655-jackson.jpg" alt="Map of Chinatown with a pin on Z&amp;Y Restaurant at 655 Jackson Street, two blocks north of Portsmouth Square" width="1200" height="800" loading="lazy">
+        <small>Map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</small>
+      </div>
       <div class="visit-info">
         <div class="visit-head" data-reveal><span class="eyebrow">Visit</span><h2 id="visitTitle">Find Us in Chinatown</h2></div>
         <div class="visit-cols">
           <div class="visit-col" data-reveal><h3>Address</h3><p>655 Jackson Street<br>San Francisco, CA 94133</p></div>
           <div class="visit-col" data-reveal style="--d:80ms"><h3>Hours</h3><p>Lunch 11:30am to 3pm<br>Dinner 4:30 to 9pm<br>Closed Tuesdays</p></div>
           <div class="visit-col" data-reveal style="--d:160ms"><h3>Phone</h3><p><a href="tel:+14159818988">(415) 981-8988</a></p></div>
+          <div class="visit-col" data-reveal style="--d:240ms"><h3>Parking</h3><p>Portsmouth Square Garage<br>733 Kearny Street, 2 blocks away</p></div>
         </div>
         <div class="btn-pair" data-reveal><a class="btn solid" href="#" data-toast="Placeholder: opens directions in Maps">Get directions</a><a class="btn" href="contact.html">Send us a message</a></div>
       </div>

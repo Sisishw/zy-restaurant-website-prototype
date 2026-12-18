@@ -8,7 +8,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <style>
-  /* Image slots are grey placeholders in the Figma file; kept as-is. */
   .ph { background: var(--input); transition: transform .8s var(--ease-out), filter .4s; }
   @media (hover: hover) and (pointer: fine) { a:hover > .ph { transform: scale(.985); filter: brightness(1.08); } }
   .stories { padding: 120px 0 84px; display: flex; flex-direction: column; gap: 16px; }
@@ -19,12 +18,15 @@
   .track-wrap { overflow: hidden; padding: 20px 0 40px; }
   .track { display: flex; gap: 24px; width: max-content; animation: scroll 30s linear infinite; }
   .track.paused { animation-play-state: paused; }
-  .track .ph { width: 362px; height: 502px; border-radius: 20px; flex-shrink: 0; }
+  /* Photos keep their own shape: one shared height, natural widths. The second copy makes the loop seamless. */
+  .track img { display: block; flex-shrink: 0; height: 502px; width: auto; border-radius: 20px; }
+  .track .dup { display: contents; }
   @keyframes scroll { to { transform: translateX(calc(-50% - 12px)); } }
 
-  :root { --wine: #BE1127; --gold: #fdc0c3; }
+  :root { --wine: #BE1127; --gold: var(--gold-lt); }
+  .p-ph img { display: block; width: 100%; height: auto; }
   .ph-note { position: absolute; inset: 0; display: grid; place-items: center; font-size: 11px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: rgba(255,255,255,.85); }
-  .p-ph { position: relative; background: var(--input); overflow: hidden; transition: transform .8s var(--ease-out), filter .4s; }
+  .p-ph { position: relative; overflow: hidden; transition: transform .8s var(--ease-out), filter .4s; }
   @media (hover: hover) and (pointer: fine) { a:hover .p-ph { transform: scale(.985); filter: brightness(1.08); } }
   .meta { font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; }
   .read { font-size: 13px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; display: inline-flex; gap: 10px; align-items: center; }
@@ -43,7 +45,6 @@
   .pr { background: var(--wine); color: #fff; padding: 136px var(--gutter) 144px; }
   .pr .eyebrow { color: var(--gold); }
   .lead { max-width: calc(1440px - 2 * var(--gutter)); margin: 0 auto; display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: center; }
-  .lead .p-ph { aspect-ratio: 16 / 10; }
   .lead .txt { display: flex; flex-direction: column; gap: 20px; }
   .lead .meta { color: var(--gold); }
   .lead .ttl { font-size: 44px; line-height: 1.12; }
@@ -52,9 +53,8 @@
   .pr-item { display: flex; flex-direction: column; gap: 16px; padding: 36px 0 8px; position: relative; }
   .pr-item + .pr-item::before { content: ""; position: absolute; left: -36px; top: 0; bottom: 0; width: 1px; background: rgba(255,255,255,.18); }
   .pr-item .top { display: flex; justify-content: space-between; align-items: baseline; }
-  .pr-item .idx { font-size: 44px; line-height: 1; font-weight: 700; color: transparent; -webkit-text-stroke: 1px rgba(253,192,195,.7); }
+  .pr-item .idx { font-size: 44px; line-height: 1; font-weight: 700; color: transparent; -webkit-text-stroke: 1px rgba(239,217,167,.7); }
   .pr-item .meta { color: rgba(255,255,255,.55); }
-  .pr-item .p-ph { aspect-ratio: 3 / 2; }
   .pr-item .ttl { font-size: 26px; }
   .pr-item .dsc { color: rgba(255,255,255,.66); font-size: 17px; }
 
@@ -75,10 +75,8 @@
   @media (hover: hover) and (pointer: fine) { .story-card:hover .ttl { color: var(--zny-prim); } }
   .s-a { grid-column: span 7; }
   .s-b { grid-column: span 5; }
-  .s-a .p-ph, .s-b .p-ph { height: 440px; }
   .s-a .ttl { font-size: 36px; line-height: 1.12; }
   .s-c, .s-d, .s-e { grid-column: span 4; padding-top: 32px; border-top: 1px solid var(--hairline); }
-  .s-d .p-ph, .s-e .p-ph { aspect-ratio: 3 / 2; }
   .s-c { background: var(--paper); padding: 40px 36px; border-top: 2px solid var(--zny-prim); }
   .s-c .ttl { font-size: 30px; font-style: italic; line-height: 1.2; }
   .s-c .read { margin-top: auto; }
@@ -91,6 +89,7 @@
   .media-in { max-width: calc(1440px - 2 * var(--gutter)); margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 40px; }
   .media-in p { max-width: 640px; }
 
+  @media (max-width: 760px) { .track img { height: 340px; border-radius: 14px; } }
   @media (max-width: 1100px) {
     .pr, .news, .media { padding-left: 24px; padding-right: 24px; }
     .s-head { flex-direction: column; align-items: flex-start; } .s-head h2 { font-size: 44px; }
@@ -98,7 +97,6 @@
     .pr-item + .pr-item { border-top: 1px solid rgba(255,255,255,.18); } .pr-item + .pr-item::before { display: none; }
     .mag { row-gap: 48px; }
     .mag > * { grid-column: 1 / -1 !important; }
-    .s-a .p-ph, .s-b .p-ph { height: auto; aspect-ratio: 3 / 2; }
     .pull q { font-size: 28px; }
     .media-in { flex-direction: column; align-items: flex-start; }
   }
@@ -111,8 +109,8 @@
     <div class="form-head" data-reveal><span class="eyebrow center-rule">In the press</span><h1 class="head-1 center">The Stories Behind The Spice</h1></div>
     <div class="ctrl"><button id="pause" aria-label="Pause carousel"><img src="assets/icons/press-arrow.svg" alt=""></button></div>
     <div class="track-wrap"><div class="track" id="track">
-      <div class="ph"></div><div class="ph"></div><div class="ph"></div><div class="ph"></div><div class="ph"></div>
-      <div class="ph"></div><div class="ph"></div><div class="ph"></div><div class="ph"></div><div class="ph"></div>
+      <img src="assets/home/sub2.png" alt="" width="1125" height="1398" loading="lazy"><img src="assets/home/band1.png" alt="" width="1080" height="1080" loading="lazy"><img src="assets/about/chef-han.png" alt="" width="489" height="640" loading="lazy"><img src="assets/home/row2.png" alt="" width="684" height="1024" loading="lazy"><img src="assets/photos/shared-table.jpg" alt="" width="1280" height="964" loading="lazy">
+      <span class="dup" aria-hidden="true"><img src="assets/home/sub2.png" alt="" width="1125" height="1398" loading="lazy"><img src="assets/home/band1.png" alt="" width="1080" height="1080" loading="lazy"><img src="assets/about/chef-han.png" alt="" width="489" height="640" loading="lazy"><img src="assets/home/row2.png" alt="" width="684" height="1024" loading="lazy"><img src="assets/photos/shared-table.jpg" alt="" width="1280" height="964" loading="lazy"></span>
     </div></div>
   </section>
 
@@ -122,7 +120,7 @@
       <a class="read all" href="#" data-toast="Opens the press release archive">All releases <i>→</i></a>
     </div>
     <a class="lead" href="#" data-toast="Opens the press release" data-reveal>
-      <div class="p-ph"><span class="ph-note">Image</span></div>
+      <div class="p-ph"><img src="assets/home/hero.png" alt="" width="1352" height="1080" loading="lazy"></div>
       <div class="txt">
         <span class="meta">Month DD, YYYY · Featured release</span>
         <h3 class="ttl">Featured press release title, up to two lines long</h3>
@@ -133,21 +131,21 @@
     <div class="pr-list">
       <a class="pr-item" href="#" data-toast="Opens the press release" data-reveal style="--d:0ms">
         <div class="top"><span class="idx">02</span><span class="meta">Month DD, YYYY</span></div>
-        <div class="p-ph"><span class="ph-note">Image</span></div>
+        <div class="p-ph"><img src="assets/home/band2.png" alt="" width="1200" height="800" loading="lazy"></div>
         <h3 class="ttl">Press release title</h3>
         <p class="dsc">A one- or two-sentence summary of the announcement goes here.</p>
         <span class="read">Read <i>→</i></span>
       </a>
       <a class="pr-item" href="#" data-toast="Opens the press release" data-reveal style="--d:90ms">
         <div class="top"><span class="idx">03</span><span class="meta">Month DD, YYYY</span></div>
-        <div class="p-ph"><span class="ph-note">Image</span></div>
+        <div class="p-ph"><img src="assets/photos/kitchen-team.jpg" alt="" width="1280" height="852" loading="lazy"></div>
         <h3 class="ttl">Press release title</h3>
         <p class="dsc">A one- or two-sentence summary of the announcement goes here.</p>
         <span class="read">Read <i>→</i></span>
       </a>
       <a class="pr-item" href="#" data-toast="Opens the press release" data-reveal style="--d:180ms">
         <div class="top"><span class="idx">04</span><span class="meta">Month DD, YYYY</span></div>
-        <div class="p-ph"><span class="ph-note">Image</span></div>
+        <div class="p-ph"><img src="assets/photos/white-wine.jpg" alt="" width="1280" height="854" loading="lazy"></div>
         <h3 class="ttl">Press release title</h3>
         <p class="dsc">A one- or two-sentence summary of the announcement goes here.</p>
         <span class="read">Read <i>→</i></span>
@@ -159,17 +157,16 @@
     <div class="s-head" data-reveal>
       <div class="t"><span class="eyebrow">Coverage</span><h2>In the News</h2></div>
     </div>
-    <div class="outlets" data-reveal><span class="lbl">As featured in</span><p class="names">Michelin Guide<i>·</i>Forbes<i>·</i>SF Chronicle<i>·</i>Eater SF<i>·</i>Thrillist</p></div>
     <div class="mag">
       <a class="story-card s-a" href="#" data-toast="Opens the article" data-reveal>
-        <div class="p-ph"><span class="ph-note">Image</span></div>
+        <div class="p-ph"><img src="assets/home/row1.png" alt="" width="3840" height="2880" loading="lazy"></div>
         <span class="meta">Publication · Month YYYY</span>
         <h3 class="ttl">Feature headline, the biggest story about Z&amp;Y</h3>
         <p class="dsc">Two or three sentences describing the article, with a line or two quoted from the writer.</p>
         <span class="read">Read the article <i>→</i></span>
       </a>
       <a class="story-card s-b" href="#" data-toast="Opens the article" data-reveal>
-        <div class="p-ph"><span class="ph-note">Image</span></div>
+        <div class="p-ph"><img src="assets/photos/red-envelopes.jpg" alt="" width="1280" height="1379" loading="lazy"></div>
         <span class="meta">Publication · Month YYYY</span>
         <h3 class="ttl">Article headline goes here</h3>
         <p class="dsc">A short description of what the article says about Z&amp;Y.</p>
@@ -181,13 +178,13 @@
         <span class="read">Read <i>→</i></span>
       </a>
       <a class="story-card s-d" href="#" data-toast="Opens the article" data-reveal>
-        <div class="p-ph"><span class="ph-note">Image</span></div>
+        <div class="p-ph"><img src="assets/home/sub1.png" alt="" width="1254" height="1254" loading="lazy"></div>
         <span class="meta">Publication · Month YYYY</span>
         <h3 class="ttl">Article headline goes here</h3>
         <p class="dsc">A short description of the article, with the main point the writer made.</p>
       </a>
       <a class="story-card s-e" href="#" data-toast="Opens the article" data-reveal>
-        <div class="p-ph"><span class="ph-note">Image</span></div>
+        <div class="p-ph"><img src="assets/home/menu-tile.png" alt="" width="1254" height="1254" loading="lazy"></div>
         <span class="meta">Publication · Month YYYY</span>
         <h3 class="ttl">Article headline goes here</h3>
         <p class="dsc">A short description of the article.</p>
